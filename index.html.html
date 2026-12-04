@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeuLar+ OS // Centro de Comando & Telemetria do Lar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Orbitron (Futurista), Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#050811',
+                            surface: '#0b1120',
+                            panel: '#11192e',
+                            border: '#1e2d4a',
+                            cyan: '#00f0ff',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 20px rgba(0, 240, 255, 0.22)',
+                        'neon-purple': '0 0 20px rgba(139, 92, 246, 0.25)',
+                        'neon-emerald': '0 0 18px rgba(16, 185, 129, 0.22)',
+                        'hud': '0 8px 32px rgba(2, 6, 23, 0.75)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fundo Técnico Futurista com Grade Sutil e Brilho Radial */
+        body {
+            background-color: #050811;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.09), transparent 40%),
+                linear-gradient(to right, rgba(30, 45, 74, 0.22) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 45, 74, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Painel Glassmorphism HUD */
+        .hud-card {
+            background: rgba(11, 17, 32, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+
+        .hud-card:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+        }
+
+        /* Scrollbar Customizada Dark Tech */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #laudoPrintableArea, #laudoPrintableArea * { visibility: visible; }
+            #laudoPrintableArea { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ===================================================================== -->
+    <!-- TELA 0: TELA DE APRESENTAÇÃO / LOGIN & CADASTRO MEULAR+ OS            -->
+    <!-- ===================================================================== -->
+    <section id="viewSplash" class="fixed inset-0 z-50 bg-[#050811] flex flex-col items-center justify-center p-6 overflow-y-auto">
+        <div class="absolute top-1/4 left-1/4 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-2xl w-full hud-card rounded-3xl p-6 sm:p-9 text-center shadow-neon-cyan border border-cyan-500/30 space-y-5 my-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-300">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>Plataforma Inteligente de Gestão & Manutenção</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center text-slate-950 shadow-neon-cyan border border-cyan-200/60 mb-3">
+                    <i class="fa-solid fa-house-shield text-3xl"></i>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-black tracking-wider text-white">
+                    MEULAR<span class="text-cyan-400">+</span> <span class="text-lg sm:text-2xl font-bold text-slate-400">OS</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-cyan-300 font-medium mt-1.5">
+                    Tecnologia para proteger o que realmente importa: o seu lar e o seu patrimônio.
+                </p>
+            </div>
+
+            <!-- Caixa de Autenticação & Cadastro (Abas Entrar / Criar Conta) -->
+            <div class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 text-left space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <!-- Seletor de Abas Login / Cadastro -->
+                    <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <button type="button" id="tabAuthLogin" onclick="switchAuthTab('login')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 shadow-neon-cyan transition">
+                            <i class="fa-solid fa-right-to-bracket mr-1"></i> Entrar
+                        </button>
+                        <button type="button" id="tabAuthRegister" onclick="switchAuthTab('register')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            <i class="fa-solid fa-user-plus mr-1"></i> Criar Conta
+                        </button>
+                    </div>
+                    <span id="loginApiBadge" class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">API CLOUD</span>
+                </div>
+
+                <!-- FORMULÁRIO 1: LOGIN EXISTENTE -->
+                <form id="loginForm" onsubmit="handleRealLogin(event)" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">E-mail de Acesso</label>
+                            <input id="loginEmail" type="email" value="jonathan@meularplus.com.br" required class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Senha</label>
+                            <input id="loginSenha" type="password" value="meular2026" required class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                        <button type="submit" id="btnRealLogin" class="w-full sm:flex-1 py-3 px-6 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-display font-extrabold text-xs tracking-wider rounded-xl shadow-neon-cyan flex items-center justify-center gap-2 transition transform active:scale-95">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>AUTENTICAR & ENTRAR NA API</span>
+                        </button>
+                        <button type="button" onclick="enterApp('desktop')" class="w-full sm:w-auto px-4 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-xs rounded-xl transition" title="Entrar sem backend rodando">
+                            Modo Demo
+                        </button>
+                    </div>
+                </form>
+
+                <!-- FORMULÁRIO 2: CADASTRO DE NOVO USUÁRIO -->
+                <form id="registerForm" onsubmit="handleRealRegister(event)" class="hidden space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Nome Completo *</label>
+                            <input id="regNome" type="text" required placeholder="Ex: Carlos Eduardo" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Perfil de Acesso *</label>
+                            <select id="regPerfil" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
+                                <option value="MORADOR_PROPRIETARIO">🏠 Morador / Proprietário</option>
+                                <option value="TECNICO_CAMPO">🛠️ Técnico de Campo</option>
+                                <option value="ADMIN_GESTOR">🏢 Síndico / Gestor Predial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">E-mail *</label>
+                            <input id="regEmail" type="email" required placeholder="seuemail@dominio.com" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Criar Senha (mín. 6 dígitos) *</label>
+                            <input id="regSenha" type="password" minlength="6" required placeholder="••••••" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Nome da Residência ou Condomínio (Opcional)</label>
+                        <input id="regImovel" type="text" placeholder="Deixe vazio para vincular ao ecossistema principal ou digite o nome do seu imóvel" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div class="pt-1">
+                        <button type="submit" id="btnRealRegister" class="w-full py-3 px-6 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-display font-extrabold text-xs tracking-wider rounded-xl shadow-neon-emerald flex items-center justify-center gap-2 transition transform active:scale-95">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span>FINALIZAR CADASTRO & ACESSAR SISTEMA</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Resumo das 3 Telas Principais -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+                <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-2xl">
+                    <h3 class="font-display text-[11px] font-bold text-cyan-300"><i class="fa-solid fa-grid-2 mr-1"></i> 1. Comando Central</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Ordens de serviço, elétrica, hidráulica, civil e estoque.</p>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-2xl">
+                    <h3 class="font-display text-[11px] font-bold text-emerald-300"><i class="fa-solid fa-house-signal mr-1"></i> 2. MeuLar+ Home</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Prevenção residencial, scanner QR e lista de compras.</p>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-2xl">
+                    <h3 class="font-display text-[11px] font-bold text-purple-300"><i class="fa-solid fa-chart-pie mr-1"></i> 3. Relatórios & BI</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Indicadores de SLA, estoque e laudos executivos.</p>
+                </div>
+            </div>
+
+            <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                Idealizado por Jonathan Elias • PCM, Gestão de Ativos & Tecnologia
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA SUPERIOR HUD (NAVEGAÇÃO ENXUTA EM 3 TELAS + USUÁRIO LOGADO)     -->
+    <!-- ===================================================================== -->
+    <header class="bg-[#070c18]/90 backdrop-blur-xl border-b border-cyan-500/20 sticky top-0 z-30 shadow-hud">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo e Botão para Voltar à Apresentação -->
+            <div onclick="openSplashScreen()" title="Voltar para Tela de Login / Cadastro" class="flex items-center gap-3 cursor-pointer group">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center text-slate-950 shadow-neon-cyan border border-cyan-300/50 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-house-shield text-lg"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-cyan-300 animate-ping"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-white">MEULAR<span class="text-cyan-400">+</span></span>
+                        <span class="hidden sm:inline-block font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">OS v4.0</span>
+                    </div>
+                    <p id="headerUserSubtitle" class="text-[11px] text-slate-400 hidden sm:block tracking-wide">Usuário: Jonathan Elias</p>
+                </div>
+            </div>
+
+            <!-- Navegação Principal: As 3 Telas do Sistema -->
+            <nav class="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800/90 shadow-inner">
+                <button id="btnViewDesktop" onclick="switchMainView('desktop')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-neon-cyan transition">
+                    <i class="fa-solid fa-grid-2"></i>
+                    <span>1. Comando Central</span>
+                </button>
+                <button id="btnViewResidencial" onclick="switchMainView('residencial')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 text-slate-400 hover:text-cyan-300 transition">
+                    <i class="fa-solid fa-house-signal"></i>
+                    <span>2. MeuLar+ Home & Campo</span>
+                </button>
+                <button id="btnViewRelatorios" onclick="switchMainView('relatorios')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 text-slate-400 hover:text-cyan-300 transition">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>3. Relatórios & BI</span>
+                </button>
+            </nav>
+
+            <!-- Status de Telemetria / Sair -->
+            <div class="flex items-center gap-2">
+                <button id="btnSyncNow" onclick="sincronizarDadosEmTempoReal()" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-300 transition" title="Sincronizar agora com PostgreSQL">
+                    <i id="syncSpinnerIcon" class="fa-solid fa-arrows-rotate"></i>
+                    <span class="hidden lg:inline">SYNC DB</span>
+                </button>
+                <button id="btnApiStatus" onclick="testarConexaoBackend()" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 transition" title="Status da conexão com Backend Fastify">
+                    <i class="fa-solid fa-server"></i>
+                    <span id="apiModeLabel" class="hidden md:inline">API: VERIFICANDO...</span>
+                </button>
+                <button onclick="logoutUsuario()" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5 bg-slate-900 text-slate-300 border border-slate-700 hover:border-rose-500/50 hover:text-rose-300 transition" title="Sair / Trocar Conta">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">SAIR</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 1: PAINEL DE COMANDO CENTRAL (ORDENS DE SERVIÇO & TELEMETRIA)   -->
+    <!-- ===================================================================== -->
+    <main id="viewDesktop" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- KPIs de Telemetria Operacional -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="hud-card p-5 rounded-2xl shadow-hud relative overflow-hidden group transition">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-400 to-blue-600"></div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-cyan-400/80">OS Ativas // Fila</p>
+                        <p id="kpiAbertas" class="font-display text-3xl font-extrabold text-white mt-1.5 tracking-tight">4</p>
+                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-bolt text-cyan-400 mr-1"></i>Elétrica, Hidráulica & Civil</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-xl shadow-neon-cyan">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-card p-5 rounded-2xl shadow-hud relative overflow-hidden group transition">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-emerald-400 to-teal-600"></div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400/80">Índice Preventivo</p>
+                        <p class="font-display text-3xl font-extrabold text-emerald-400 mt-1.5 tracking-tight">96.4%</p>
+                        <p class="text-xs text-slate-400 mt-1">SLA alvo: 95.0% nominal</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl shadow-neon-emerald">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-card p-5 rounded-2xl shadow-hud relative overflow-hidden group transition">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-purple-400 to-indigo-600"></div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-purple-400/80">MTTR Médio</p>
+                        <p class="font-display text-3xl font-extrabold text-white mt-1.5 tracking-tight">02:15<span class="text-sm text-purple-400 ml-1">h</span></p>
+                        <p class="text-xs text-emerald-400 font-medium mt-1"><i class="fa-solid fa-arrow-trend-down mr-1"></i>-18% tempo de resposta</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl shadow-neon-purple">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-card p-5 rounded-2xl shadow-hud relative overflow-hidden group transition">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-amber-400 to-orange-600"></div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-amber-400/80">Alerta Estoque</p>
+                        <p id="kpiEstoqueBaixo" class="font-display text-3xl font-extrabold text-amber-400 mt-1.5 tracking-tight">2 itens</p>
+                        <p class="text-xs text-slate-400 mt-1">Reposição crítica pendente</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Filtros HUD e Emissão de Nova OS -->
+        <section class="hud-card p-4 rounded-2xl shadow-hud flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400/70 text-xs"></i>
+                    <input id="searchInput" oninput="renderOSTable()" type="text" placeholder="Rastrear OS, ativo, serviço..." class="w-full pl-8 pr-3 py-2 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
+                </div>
+
+                <select id="filterEspecialidade" onchange="renderOSTable()" class="px-3 py-2 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-400">
+                    <option value="TODAS">Disciplina: Todas</option>
+                    <option value="ELETRICA">⚡ Elétrica</option>
+                    <option value="HIDRAULICA">💧 Hidráulica</option>
+                    <option value="CIVIL">🧱 Civil</option>
+                    <option value="CLIMATIZACAO">❄️ Climatização (PMOC)</option>
+                </select>
+
+                <select id="filterTipo" onchange="renderOSTable()" class="px-3 py-2 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-cyan-400">
+                    <option value="TODOS">Tipo: Todos</option>
+                    <option value="PREVENTIVA">Preventiva (PMOC)</option>
+                    <option value="CORRETIVA">Corretiva</option>
+                </select>
+
+                <select id="filterStatus" onchange="renderOSTable()" class="px-3 py-2 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-cyan-400">
+                    <option value="TODOS">Status: Todos</option>
+                    <option value="ABERTA">Aberta</option>
+                    <option value="EM_ANDAMENTO">Em Andamento</option>
+                    <option value="AGUARDANDO_PECA">Aguardando Peça</option>
+                    <option value="CONCLUIDA">Concluída</option>
+                </select>
+
+                <select id="filterPrioridade" onchange="renderOSTable()" class="px-3 py-2 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-cyan-400">
+                    <option value="TODOS">Prioridade: Todas</option>
+                    <option value="CRITICA">Crítica</option>
+                    <option value="ALTA">Alta</option>
+                    <option value="MEDIA">Média</option>
+                </select>
+            </div>
+
+            <button onclick="openNewOSModal()" class="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 rounded-xl text-xs font-bold tracking-wide shadow-neon-cyan flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-plus"></i>
+                <span>EMITIR ORDEM DE SERVIÇO</span>
+            </button>
+        </section>
+
+        <!-- Matriz de Ordens de Serviço -->
+        <section class="hud-card rounded-2xl shadow-hud overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/80 border-b border-cyan-500/20 font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-300/80">
+                            <th class="py-3.5 px-4">Código // Tipo</th>
+                            <th class="py-3.5 px-4">Disciplina & Escopo</th>
+                            <th class="py-3.5 px-4">Ativo & Setor</th>
+                            <th class="py-3.5 px-4">Telemetria / Descrição</th>
+                            <th class="py-3.5 px-4">Nível</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4">Operador / SLA</th>
+                            <th class="py-3.5 px-4 text-right">Comando</th>
+                        </tr>
+                    </thead>
+                    <tbody id="osTableBody" class="divide-y divide-slate-800/70 text-sm">
+                        <!-- Renderizado via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="hidden py-12 text-center text-slate-500">
+                <i class="fa-solid fa-satellite-dish text-3xl text-slate-600 mb-2"></i>
+                <p class="text-sm font-medium">Nenhum registro localizado com os parâmetros atuais.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 2: MODO "MEULAR+ HOME & CAMPO" (RESIDENCIAL + QR SCANNER)       -->
+    <!-- ===================================================================== -->
+    <section id="viewResidencial" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <div class="hud-card p-6 rounded-2xl shadow-hud relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-cyan-500/30">
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Tela 2 // MeuLar+ Home & Campo</span>
+                    <span class="text-xs text-slate-400">Casa, Apartamento & Scanner QR</span>
+                </div>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-2 tracking-wide">MEULAR<span class="text-cyan-400">+</span> • Protocolo Preventivo, QR & Suprimentos</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Tecnologia para proteger o seu lar: manutenção preventiva, leitura de etiquetas QR Code e lista automática de materiais.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="openSOSModal()" class="px-4 py-2.5 bg-rose-600/90 hover:bg-rose-500 text-white rounded-xl text-xs font-bold border border-rose-400/50 shadow-lg shadow-rose-600/30 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+                    <span>PROTOCOLO SOS EMERGÊNCIA</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra Rápida de Leitura QR Code em Campo integrada -->
+        <div class="hud-card p-4 rounded-2xl shadow-hud flex flex-col md:flex-row items-center justify-between gap-3 border-cyan-500/20">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 flex items-center justify-center text-lg shadow-neon-cyan">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-white">Leitor Rápido de Etiqueta QR Code (Ativos & Residência)</p>
+                    <p class="text-[11px] text-slate-400">Simule o escaneamento de um equipamento para abrir sua Ordem de Serviço imediatamente:</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="simulateQRScan('QGBT-01')" class="px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 rounded-xl text-xs font-semibold transition">
+                    <i class="fa-solid fa-bolt mr-1"></i> Quadro QGBT-01
+                </button>
+                <button onclick="simulateQRScan('BOMBA-02')" class="px-3 py-1.5 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/40 text-blue-300 rounded-xl text-xs font-semibold transition">
+                    <i class="fa-solid fa-water mr-1"></i> Motobomba 02
+                </button>
+                <button onclick="simulateQRScan('CIVIL-HALL')" class="px-3 py-1.5 bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-orange-300 rounded-xl text-xs font-semibold transition">
+                    <i class="fa-solid fa-trowel-bricks mr-1"></i> Hall Bloco B
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros por Disciplina Doméstica -->
+        <div class="hud-card flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl shadow-hud">
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterHomeTasks('TODAS')" id="homeFilterTODAS" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 shadow-neon-cyan transition">Todas as Áreas</button>
+                <button onclick="filterHomeTasks('ELETRICA')" id="homeFilterELETRICA" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition"><i class="fa-solid fa-bolt mr-1"></i>Elétrica</button>
+                <button onclick="filterHomeTasks('HIDRAULICA')" id="homeFilterHIDRAULICA" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/30 hover:bg-blue-500/20 transition"><i class="fa-solid fa-droplet mr-1"></i>Hidráulica</button>
+                <button onclick="filterHomeTasks('CIVIL')" id="homeFilterCIVIL" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-orange-500/10 text-orange-300 border border-orange-500/30 hover:bg-orange-500/20 transition"><i class="fa-solid fa-trowel-bricks mr-1"></i>Civil & Pintura</button>
+            </div>
+            <div class="font-mono text-xs font-semibold text-slate-400">
+                <span id="homeCompletedStats" class="text-emerald-400 font-bold">0/0</span> sistemas residenciais verificados
+            </div>
+        </div>
+
+        <!-- Grid Principal: Lista Preventiva Doméstica + Gerador de Lista de Compras -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div id="homeTasksGrid" class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Renderizado via JS -->
+            </div>
+
+            <div class="hud-card rounded-2xl shadow-hud p-5 flex flex-col justify-between h-fit sticky top-20 border-cyan-500/25">
+                <div class="space-y-4">
+                    <div class="border-b border-slate-800 pb-3">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-400">Suprimentos Inteligentes</span>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 mt-0.5">
+                            <i class="fa-solid fa-cart-shopping text-cyan-400"></i>
+                            <span>Lista de Compras Automática</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Selecione o reparo ou reforma para calcular os insumos necessários.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Projeto / Reparo Residencial</label>
+                        <select id="selectHomeProject" onchange="generateShoppingList()" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none">
+                            <option value="PINTURA_QUARTO">🧱 Pintura e Emassamento de Quarto (12m²)</option>
+                            <option value="TROCA_TOMADA">⚡ Troca de Tomadas 110/220V e Disjuntor</option>
+                            <option value="RETROFIT_LED">⚡ Retrofit de Iluminação Residencial (LED)</option>
+                            <option value="REPARO_HIDRAULICO">💧 Reparo de Vazamento, Sifão e Torneira</option>
+                            <option value="MANUTENCAO_BOMBA">💧 Revisão de Caixa d'Água e Boia</option>
+                        </select>
+                    </div>
+
+                    <div id="shoppingListContainer" class="bg-slate-950/90 rounded-xl p-3.5 border border-slate-800 space-y-2">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-800 space-y-2">
+                    <button onclick="copyShoppingListToClipboard()" class="w-full py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-bold shadow-neon-emerald flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>COPIAR LISTA PARA WHATSAPP</span>
+                    </button>
+                    <button onclick="convertHomeTaskToOS()" class="w-full py-2 px-4 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <span>Acionar Técnico / Gerar OS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 3: RELATÓRIOS GERENCIAIS & INDICADORES DE PERFORMANCE (BI)      -->
+    <!-- ===================================================================== -->
+    <section id="viewRelatorios" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <div class="hud-card p-6 rounded-2xl shadow-hud flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-cyan-500/30">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2.5 py-0.5 rounded-full">Tela 3 // Relatórios & Business Intelligence</span>
+                    <span class="text-xs text-slate-400">Consolidado Operacional</span>
+                </div>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-2 tracking-wide">Relatórios Executivos & Telemetria MeuLar+</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Acompanhamento de Ordens de Serviço por especialidade, conformidade preventiva, consumo de estoque e histórico auditável.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <select id="reportPeriodFilter" onchange="renderReportsView()" class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 focus:border-cyan-400 focus:outline-none">
+                    <option value="MES_ATUAL">Período: Dezembro / 2026</option>
+                    <option value="TRIMESTRE">Último Trimestre (Q4)</option>
+                    <option value="ANUAL">Consolidado Anual 2026</option>
+                </select>
+                <button onclick="exportExecutiveReport()" class="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 rounded-xl text-xs font-bold shadow-neon-cyan flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>EXPORTAR RELATÓRIO</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="hud-card p-5 rounded-2xl shadow-hud">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">Total de OS no Período</p>
+                <p id="repTotalOS" class="font-display text-3xl font-extrabold text-white mt-1.5">4</p>
+                <p class="text-xs text-slate-400 mt-1">100% rastreadas com checklist</p>
+            </div>
+            <div class="hud-card p-5 rounded-2xl shadow-hud">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">Taxa de Conclusão</p>
+                <p id="repTaxaConclusao" class="font-display text-3xl font-extrabold text-emerald-400 mt-1.5">25%</p>
+                <p class="text-xs text-slate-400 mt-1">Meta operacional: &ge; 90%</p>
+            </div>
+            <div class="hud-card p-5 rounded-2xl shadow-hud">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-amber-400">Preventivas vs Corretivas</p>
+                <p id="repPrevVsCorr" class="font-display text-3xl font-extrabold text-white mt-1.5">50% / 50%</p>
+                <p class="text-xs text-slate-400 mt-1">Equilíbrio de confiabilidade</p>
+            </div>
+            <div class="hud-card p-5 rounded-2xl shadow-hud">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-purple-400">Saúde Preventiva Lar</p>
+                <p id="repSaudeLar" class="font-display text-3xl font-extrabold text-purple-300 mt-1.5">33%</p>
+                <p class="text-xs text-slate-400 mt-1">Checklist residencial ativo</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="hud-card p-6 rounded-2xl shadow-hud space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <h3 class="font-display text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                        <span>Demandas por Especialidade Técnica</span>
+                    </h3>
+                    <span class="font-mono text-[11px] text-slate-400">Tempo Real</span>
+                </div>
+                <div id="repEspecialidadesBars" class="space-y-4">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+
+            <div class="hud-card p-6 rounded-2xl shadow-hud space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <h3 class="font-display text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-boxes-stacked text-amber-400"></i>
+                        <span>Auditoria de Suprimentos & Estoque Mínimo</span>
+                    </h3>
+                    <span class="font-mono text-[11px] text-amber-300">Almoxarifado</span>
+                </div>
+                <div id="repEstoqueTable" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-card rounded-2xl shadow-hud overflow-hidden">
+            <div class="px-6 py-4 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="font-display text-sm font-bold text-white">Detalhamento Analítico das Ordens de Serviço</h3>
+                <span class="font-mono text-xs text-cyan-400">Laudos & Rastreabilidade</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/60 border-b border-slate-800 font-mono text-[11px] uppercase text-slate-400">
+                            <th class="py-3 px-4">OS</th>
+                            <th class="py-3 px-4">Especialidade</th>
+                            <th class="py-3 px-4">Ativo / Local</th>
+                            <th class="py-3 px-4">Tipo</th>
+                            <th class="py-3 px-4">Checklist</th>
+                            <th class="py-3 px-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="repAnalyticBody" class="divide-y divide-slate-800/70 text-xs">
+                        <!-- Renderizado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: LAUDO TÉCNICO DIGITAL & EXPORTAÇÃO PDF                         -->
+    <!-- ===================================================================== -->
+    <div id="laudoModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#0b1120] rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-neon-cyan border border-cyan-500/40 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm tracking-wide">LAUDO TÉCNICO DE MANUTENÇÃO • MEULAR+ OS</h3>
+                        <p class="font-mono text-[10px] text-cyan-400">Documento Auditável com Assinatura Digital</p>
+                    </div>
+                </div>
+                <button onclick="closeLaudoModal()" class="text-slate-400 hover:text-cyan-400">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="laudoPrintableArea" class="flex-1 overflow-y-auto p-6 bg-white text-slate-900 space-y-5 text-xs">
+                <div class="flex items-start justify-between border-b-2 border-slate-900 pb-4">
+                    <div>
+                        <h2 class="font-display text-xl font-black text-slate-900 tracking-tight">MEULAR<span class="text-cyan-600">+</span> OS</h2>
+                        <p class="text-[11px] font-semibold text-slate-600">Plataforma Inteligente de Gestão Predial & Residencial</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Responsável Técnico: Jonathan Elias Nascimento Silva • PCM & Ativos</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="laudoBadgeCodigo" class="font-mono font-bold text-sm bg-slate-900 text-white px-3 py-1 rounded-md">OS-2026-101</span>
+                        <p id="laudoDataEmissao" class="text-[10px] text-slate-500 mt-1.5">Emitido em: 04/12/2026</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 bg-slate-100 p-3.5 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Equipamento / Ativo</span>
+                        <p id="laudoAtivo" class="font-bold text-slate-900 text-sm">Quadro Geral QGBT-01</p>
+                        <p id="laudoLocal" class="text-slate-600">Térreo • Subestação</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Disciplina & Tipo</span>
+                        <p id="laudoEspecialidade" class="font-bold text-slate-900">Elétrica • Troca de Disjuntor</p>
+                        <p id="laudoTecnico" class="text-slate-600">Executante: Carlos Eduardo</p>
+                    </div>
+                    <div class="col-span-2 pt-2 border-t border-slate-200">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Escopo Executado</span>
+                        <p id="laudoDescricao" class="text-slate-800 mt-0.5 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-[11px] tracking-wider text-slate-700 mb-2">1. Inspeções & Medições Técnicas Realizadas</h4>
+                    <table class="w-full border-collapse border border-slate-300 text-left">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-800 text-[10px] uppercase">
+                                <th class="border border-slate-300 py-1.5 px-2.5">Item Verificado</th>
+                                <th class="border border-slate-300 py-1.5 px-2.5 w-32">Valor / Telemetria</th>
+                                <th class="border border-slate-300 py-1.5 px-2.5 w-24 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="laudoChecklistBody">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-[11px] tracking-wider text-slate-700 mb-2">2. Peças e Suprimentos Aplicados (Almoxarifado)</h4>
+                    <div id="laudoMateriaisContainer" class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-[10px] text-slate-500 max-w-xs">
+                        <p class="font-bold text-slate-700">Autenticação Digital MeuLar+ OS</p>
+                        <p>Este laudo técnico comprova a execução conforme normas técnicas vigentes (NBR 5410 / PMOC) e possui rastreabilidade digital.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-56 h-20 border border-slate-300 rounded-lg bg-slate-900 flex items-center justify-center overflow-hidden">
+                            <img id="laudoAssinaturaImg" src="" alt="Assinatura Digital" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <p id="laudoAssinanteNome" class="text-[10px] font-bold text-slate-700 mt-1 border-t border-slate-400 pt-0.5">Assinatura do Responsável Técnico</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-3">
+                <button onclick="closeLaudoModal()" class="px-4 py-2 bg-slate-900 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-800">
+                    Fechar Laudo
+                </button>
+                <button onclick="window.print()" class="px-5 py-2.5 bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 rounded-xl text-xs font-extrabold shadow-neon-cyan flex items-center gap-2 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>IMPRIMIR / SALVAR PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER LATERAL HUD: EXECUÇÃO DE ORDEM DE SERVIÇO                      -->
+    <!-- ===================================================================== -->
+    <div id="drawerBackdrop" onclick="closeOSDrawer()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 hidden transition-opacity"></div>
+
+    <aside id="osDrawer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-[#090f1d] border-l border-cyan-500/30 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-4 bg-slate-950/95 text-white flex items-center justify-between border-b border-cyan-500/20">
+            <div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="drawerOSCode" class="font-mono font-bold text-cyan-400 text-sm">OS-2026-001</span>
+                    <span id="drawerOSTypeBadge" class="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">PREVENTIVA</span>
+                    <span id="drawerEspecialidadeBadge" class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚡ Elétrica</span>
+                </div>
+                <h2 id="drawerOSTitle" class="text-lg font-bold text-white mt-1">Ativo Predial</h2>
+            </div>
+            <button onclick="closeOSDrawer()" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-cyan-400 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-400/80">Ativo / Setor</span>
+                    <p id="drawerAtivo" class="text-sm font-bold text-white mt-0.5">Quadro Geral QGBT-01</p>
+                    <p id="drawerLocal" class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i> Térreo</p>
+                </div>
+                <div>
+                    <label class="block font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-400/80 mb-1">Status Operacional</label>
+                    <select id="drawerStatusSelect" onchange="updateOSStatus()" class="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none">
+                        <option value="ABERTA">Aberta</option>
+                        <option value="EM_ANDAMENTO">Em Andamento</option>
+                        <option value="AGUARDANDO_PECA">Aguardando Peça</option>
+                        <option value="CONCLUIDA">Concluída</option>
+                    </select>
+                    <p id="drawerTecnico" class="text-xs text-slate-400 mt-1.5"><i class="fa-solid fa-user-gear text-cyan-400 mr-1"></i> Técnico: Jonathan Silva</p>
+                </div>
+                <div class="sm:col-span-2 pt-2 border-t border-slate-800">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Escopo Técnico</span>
+                    <p id="drawerDescricao" class="text-xs text-slate-300 mt-1 leading-relaxed">Descrição detalhada.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-cyan-400"></i>
+                        <span>Checklist de Verificação Técnica</span>
+                    </h3>
+                    <span id="checklistProgressText" class="font-mono text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1 rounded-full">0/0 concluídos</span>
+                </div>
+                <div id="drawerChecklistContainer" class="space-y-2.5">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+
+            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-3">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cubes text-amber-400"></i>
+                    <span>Baixa de Suprimentos (Almoxarifado)</span>
+                </h3>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <select id="selectAlmoxarifado" class="flex-1 p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200">
+                        <!-- Preenchido via JS -->
+                    </select>
+                    <input id="inputQtdMaterial" type="number" min="1" value="1" class="w-full sm:w-20 p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-center font-mono font-bold text-white">
+                    <button onclick="addMaterialToOS()" class="px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 rounded-xl text-xs font-bold transition">
+                        + Baixar
+                    </button>
+                </div>
+                <div id="drawerMateriaisList" class="space-y-1.5">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-signature text-cyan-400"></i>
+                        <span>Assinatura Digital Biométrica / Traço</span>
+                    </h3>
+                    <button onclick="clearSignatureCanvas()" class="text-xs font-semibold text-rose-400 hover:underline">Limpar Traço</button>
+                </div>
+                <div class="border border-dashed border-cyan-500/40 rounded-2xl bg-slate-950/90 p-2">
+                    <canvas id="signatureCanvas" class="w-full h-28 bg-[#050811] rounded-xl cursor-crosshair touch-none"></canvas>
+                </div>
+                <p id="signatureStatus" class="text-[11px] text-slate-400 mt-1">Assine no visor escuro acima com o mouse ou toque antes de encerrar.</p>
+            </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-950 border-t border-slate-800 flex items-center justify-between gap-3">
+            <button onclick="closeOSDrawer()" class="px-4 py-2.5 bg-slate-900 border border-slate-700 text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-800 transition">
+                Fechar Painel
+            </button>
+            <div class="flex items-center gap-2">
+                <button id="btnVerLaudoExistente" onclick="openLaudoModal(currentOSId)" class="hidden px-4 py-2.5 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Ver Laudo PDF</span>
+                </button>
+                <button onclick="finalizeCurrentOS()" class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 rounded-xl text-xs font-extrabold shadow-neon-emerald flex items-center gap-2 transition">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>CONCLUIR OS & EMITIR LAUDO</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: NOVA ORDEM DE SERVIÇO (DESKTOP HUD)                            -->
+    <!-- ===================================================================== -->
+    <div id="newOSModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#0b1120] rounded-2xl max-w-lg w-full shadow-neon-cyan border border-cyan-500/40 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800">
+                <h3 class="font-display font-bold text-sm tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-file-circle-plus text-cyan-400"></i>
+                    <span>EMITIR NOVA ORDEM DE SERVIÇO</span>
+                </h3>
+                <button onclick="closeNewOSModal()" class="text-slate-400 hover:text-cyan-400">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="createNewOSFromDesktop(event)" class="p-6 space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Disciplina</label>
+                        <select id="newOSEspecialidade" onchange="updateSubcategoriasDropdown('newOSEspecialidade', 'newOSSubcategoria')" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs font-semibold text-white">
+                            <option value="ELETRICA">⚡ Elétrica</option>
+                            <option value="HIDRAULICA">💧 Hidráulica</option>
+                            <option value="CIVIL">🧱 Civil</option>
+                            <option value="CLIMATIZACAO">❄️ Climatização (PMOC)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Subcategoria / Serviço</label>
+                        <select id="newOSSubcategoria" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200">
+                            <!-- Preenchido via JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Ativo / Setor Predial</label>
+                    <select id="newOSAtivo" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200">
+                        <option value="Quadro Geral QGBT-01|Térreo • Subestação">Quadro Geral QGBT-01 (Subestação)</option>
+                        <option value="Circuitos & Iluminação 3º Andar|Torre Sul • 3º Pavimento">Circuitos & Iluminação 3º Andar (Torre Sul)</option>
+                        <option value="Conjunto Motobomba 02 - 15CV|Subsolo 2 • Casa de Bombas">Conjunto Motobomba 02 - 15CV (Subsolo 2)</option>
+                        <option value="Barrilete & Coluna Água Fria|Cobertura • Reservatório">Barrilete & Coluna Água Fria (Cobertura)</option>
+                        <option value="Hall Social & Parede Interna|Bloco B • 2º Andar">Hall Social & Parede Interna (Bloco B)</option>
+                        <option value="Chiller Carrier 30XA - 250 TR|Cobertura • Casa de Máquinas 01">Chiller Carrier 30XA - 250 TR (Cobertura)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Tipo de Manutenção</label>
+                        <select id="newOSTipo" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200">
+                            <option value="CORRETIVA">Corretiva</option>
+                            <option value="PREVENTIVA">Preventiva (PMOC)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Nível de Prioridade</label>
+                        <select id="newOSPrioridade" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200">
+                            <option value="ALTA">Alta</option>
+                            <option value="CRITICA">Crítica</option>
+                            <option value="MEDIA">Média</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Operador / Profissional</label>
+                    <select id="newOSTecnico" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200">
+                        <option value="Carlos Eduardo">Carlos Eduardo (Eletrotécnico / HVAC)</option>
+                        <option value="Roberto Almeida">Roberto Almeida (Encanador / Hidráulica)</option>
+                        <option value="Marcos Vinícius">Marcos Vinícius (Oficial Civil / Pintura)</option>
+                        <option value="Mariana Costa">Mariana Costa (Engenharia / Predial)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Especificação Técnica</label>
+                    <textarea id="newOSDescricao" rows="3" required placeholder="Detalhe o serviço (ex: troca de disjuntor, circuito 110/220V, emassamento e pintura)..." class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewOSModal()" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 rounded-xl text-xs font-bold shadow-neon-cyan">Criar Ordem de Serviço</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: GUIA RÁPIDO SOS DE EMERGÊNCIA DOMÉSTICA                        -->
+    <!-- ===================================================================== -->
+    <div id="sosModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#0b1120] rounded-2xl max-w-lg w-full shadow-2xl border border-rose-500/50 overflow-hidden">
+            <div class="px-6 py-4 bg-rose-600/90 text-white flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-kit-medical"></i>
+                    <span>PROTOCOLO SOS MEULAR+ // CONTENÇÃO IMEDIATA</span>
+                </h3>
+                <button onclick="closeSOSModal()" class="text-rose-100 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                    <h4 class="font-bold text-amber-300 text-sm flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-400"></i> Cheiro de queimado na tomada ou disjuntor desarmando</h4>
+                    <p class="text-slate-300 mt-1 leading-relaxed">1. Não tente religar o disjuntor repetidamente.<br>2. Desligue o disjuntor específico do cômodo (ou o Geral no quadro QDC).<br>3. Retire aparelhos de alta potência (chuveiro, airfryer, aquecedor) da tomada.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30">
+                    <h4 class="font-bold text-blue-300 text-sm flex items-center gap-1.5"><i class="fa-solid fa-water text-blue-400"></i> Cano estourado ou vazamento intenso</h4>
+                    <p class="text-slate-300 mt-1 leading-relaxed">1. Feche imediatamente o <strong class="text-white">registro geral</strong> do banheiro/cozinha ou o registro do cavalete.<br>2. Abra uma torneira baixa para aliviar a pressão da tubulação.<br>3. Se a água atingir tomadas, desligue a energia no quadro geral.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-orange-500/10 border border-orange-500/30">
+                    <h4 class="font-bold text-orange-300 text-sm flex items-center gap-1.5"><i class="fa-solid fa-house-flood-water text-orange-400"></i> Infiltração súbita no teto ou parede</h4>
+                    <p class="text-slate-300 mt-1 leading-relaxed">1. Afaste móveis e eletrônicos da área molhada.<br>2. Fotografe a mancha com data/hora para acionar o seguro residencial ou síndico.<br>3. Não perfure bolhas de tinta próximas a pontos de iluminação.</p>
+                </div>
+                <div class="flex justify-end pt-2">
+                    <button onclick="closeSOSModal()" class="px-5 py-2 bg-cyan-500 text-slate-950 rounded-xl font-bold">Entendi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação HUD -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: DADOS INICIAIS, ESTADO E INTERATIVIDADE                   -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 0. DETECÇÃO AUTOMÁTICA LOCALHOST VS PRODUÇÃO (RAILWAY / VERCEL) ---
+        const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+        const PRODUCTION_API_URL = 'https://meular-plus-api-production.up.railway.app/api/v1';
+
+        const API_CONFIG = {
+            baseUrl: isLocalhost ? 'http://localhost:3333/api/v1' : PRODUCTION_API_URL,
+            token: localStorage.getItem('meular_jwt') || '',
+            imovelId: localStorage.getItem('meular_imovel_id') || '',
+            usuarioId: localStorage.getItem('meular_user_id') || '',
+            usuarioNome: localStorage.getItem('meular_user_nome') || 'Jonathan Elias',
+            onlineBackend: false,
+            pollingInterval: null
+        };
+
+        function switchAuthTab(mode) {
+            const tabLogin = document.getElementById('tabAuthLogin');
+            const tabRegister = document.getElementById('tabAuthRegister');
+            const formLogin = document.getElementById('loginForm');
+            const formRegister = document.getElementById('registerForm');
+
+            if (mode === 'login') {
+                tabLogin.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 shadow-neon-cyan transition';
+                tabRegister.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+                formLogin.classList.remove('hidden');
+                formRegister.classList.add('hidden');
+            } else {
+                tabRegister.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 shadow-neon-emerald transition';
+                tabLogin.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+                formRegister.classList.remove('hidden');
+                formLogin.classList.add('hidden');
+            }
+        }
+
+        function salvarSessaoEEntrar(data, mensagemBoasVindas) {
+            API_CONFIG.token = data.token;
+            API_CONFIG.imovelId = data.usuario.imovel.id;
+            API_CONFIG.usuarioId = data.usuario.id;
+            API_CONFIG.usuarioNome = data.usuario.nome;
+            API_CONFIG.onlineBackend = true;
+
+            localStorage.setItem('meular_jwt', data.token);
+            localStorage.setItem('meular_imovel_id', data.usuario.imovel.id);
+            localStorage.setItem('meular_user_id', data.usuario.id);
+            localStorage.setItem('meular_user_nome', data.usuario.nome);
+
+            const subtitleEl = document.getElementById('headerUserSubtitle');
+            if (subtitleEl) subtitleEl.textContent = `Operador: ${data.usuario.nome}`;
+
+            updateApiStatusBadge(true, 'API: TEMPO REAL');
+            showToast(mensagemBoasVindas, 'success');
+        }
+
+        function logoutUsuario() {
+            localStorage.removeItem('meular_jwt');
+            localStorage.removeItem('meular_imovel_id');
+            localStorage.removeItem('meular_user_id');
+            localStorage.removeItem('meular_user_nome');
+            API_CONFIG.token = '';
+            API_CONFIG.onlineBackend = false;
+            if (API_CONFIG.pollingInterval) clearInterval(API_CONFIG.pollingInterval);
+            openSplashScreen();
+            showToast('Sessão encerrada com segurança.', 'info');
+        }
+
+        async function handleRealRegister(e) {
+            e.preventDefault();
+            const nome = document.getElementById('regNome').value.trim();
+            const perfil = document.getElementById('regPerfil').value;
+            const email = document.getElementById('regEmail').value.trim();
+            const senha = document.getElementById('regSenha').value;
+            const nomeImovel = document.getElementById('regImovel').value.trim();
+            const btn = document.getElementById('btnRealRegister');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>CRIANDO CONTA NO POSTGRESQL...</span>';
+
+            try {
+                const res = await fetch(`${API_CONFIG.baseUrl}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha, perfil, nomeImovel })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || 'Não foi possível concluir o cadastro.');
+                }
+
+                salvarSessaoEEntrar(data, `Conta criada com sucesso! Bem-vindo(a), ${data.usuario.nome}!`);
+                await sincronizarDadosEmTempoReal(true);
+                iniciarPollingTempoReal();
+                enterApp('desktop');
+            } catch (err) {
+                showToast(`Erro no cadastro: ${err.message}`, 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-user-check"></i> <span>FINALIZAR CADASTRO & ACESSAR SISTEMA</span>';
+            }
+        }
+
+        async function handleRealLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const senha = document.getElementById('loginSenha').value;
+            const btn = document.getElementById('btnRealLogin');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>CONECTANDO AO POSTGRESQL...</span>';
+
+            try {
+                const res = await fetch(`${API_CONFIG.baseUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || 'Falha na autenticação.');
+                }
+
+                salvarSessaoEEntrar(data, `Bem-vindo, ${data.usuario.nome}! Sincronizando banco de dados...`);
+                await sincronizarDadosEmTempoReal();
+                iniciarPollingTempoReal();
+                enterApp('desktop');
+            } catch (err) {
+                showToast(`Erro no login: ${err.message}`, 'warning');
+                updateApiStatusBadge(false, 'API: ERRO LOGIN');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span>AUTENTICAR & ENTRAR NA API</span>';
+            }
+        }
+
+        async function apiRequest(endpoint, options = {}) {
+            if (isOffline) return null;
+            try {
+                const res = await fetch(`${API_CONFIG.baseUrl}${endpoint}`, {
+                    ...options,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(API_CONFIG.token ? { Authorization: `Bearer ${API_CONFIG.token}` } : {}),
+                        ...options.headers
+                    }
+                });
+                if (res.status === 401) {
+                    API_CONFIG.onlineBackend = false;
+                    updateApiStatusBadge(false, 'TOKEN EXPIRADO');
+                    return null;
+                }
+                if (!res.ok) {
+                    const errBody = await res.json().catch(() => ({}));
+                    throw new Error(errBody.error || `HTTP ${res.status}`);
+                }
+                API_CONFIG.onlineBackend = true;
+                updateApiStatusBadge(true, 'API: TEMPO REAL');
+                return await res.json();
+            } catch (err) {
+                console.warn('[MeuLar+ API]', err.message);
+                return null;
+            }
+        }
+
+        function updateApiStatusBadge(connected, customText) {
+            const label = document.getElementById('apiModeLabel');
+            const badgeSplash = document.getElementById('loginApiBadge');
+            const btn = document.getElementById('btnApiStatus');
+
+            if (connected) {
+                if (label) label.textContent = customText || 'API: TEMPO REAL';
+                if (badgeSplash) {
+                    badgeSplash.textContent = 'ONLINE • POSTGRESQL';
+                    badgeSplash.className = 'font-mono text-[10px] px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+                }
+                if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition';
+            } else {
+                if (label) label.textContent = customText || 'API: DEMO LOCAL';
+                if (badgeSplash) {
+                    badgeSplash.textContent = 'CLOUD CONECTADO';
+                    badgeSplash.className = 'font-mono text-[10px] px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/30';
+                }
+                if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 transition';
+            }
+        }
+
+        function mapPrismaOSToUI(osApi) {
+            return {
+                id: osApi.codigoExibicao || osApi.id,
+                dbId: osApi.id,
+                qrCode: osApi.ativo?.qrCodeTag || 'TAG-QR',
+                especialidade: osApi.especialidade?.codigo || 'ELETRICA',
+                subcategoria: osApi.subcategoria?.nome || 'Manutenção Geral',
+                tipo: osApi.tipo || 'CORRETIVA',
+                ativo: osApi.ativo?.nome || 'Ativo Predial / Residencial',
+                local: osApi.ativo?.local?.nome || 'Setor Geral',
+                descricao: osApi.descricao,
+                prioridade: osApi.prioridade || 'MEDIA',
+                status: osApi.status || 'ABERTA',
+                tecnico: osApi.tecnico?.nome || API_CONFIG.usuarioNome,
+                sla: osApi.status === 'CONCLUIDA' ? 'Concluída' : 'Monitorado em Tempo Real',
+                checklist: (osApi.checklistItens || []).map((c, i) => ({
+                    id: c.id || i + 1,
+                    texto: c.descricaoTarefa,
+                    medicao: c.valorMedido || '',
+                    feito: Boolean(c.conforme)
+                })),
+                materiais: (osApi.materiaisUsados || []).map(m => ({
+                    matId: m.itemId,
+                    nome: m.item?.nome || 'Material Almoxarifado',
+                    qtd: m.quantidade
+                })),
+                assinaturaSalva: Boolean(osApi.assinaturaUrl)
+            };
+        }
+
+        async function sincronizarDadosEmTempoReal(silencioso = false) {
+            if (!API_CONFIG.token || !API_CONFIG.imovelId || isOffline) return;
+
+            const icon = document.getElementById('syncSpinnerIcon');
+            if (icon) icon.classList.add('fa-spin');
+
+            try {
+                const [listaOSApi, listaChecklistHome, indicadoresBI] = await Promise.all([
+                    apiRequest(`/ordens-servico?imovelId=${API_CONFIG.imovelId}`),
+                    apiRequest(`/meular/checklist?imovelId=${API_CONFIG.imovelId}`),
+                    apiRequest(`/relatorios/bi?imovelId=${API_CONFIG.imovelId}`)
+                ]);
+
+                if (Array.isArray(listaOSApi)) {
+                    ordensServico.length = 0;
+                    listaOSApi.forEach(item => ordensServico.push(mapPrismaOSToUI(item)));
+                    renderOSTable();
+                }
+
+                if (Array.isArray(listaChecklistHome) && listaChecklistHome.length > 0) {
+                    homeMaintenanceTasks.length = 0;
+                    listaChecklistHome.forEach(t => {
+                        homeMaintenanceTasks.push({
+                            id: t.id,
+                            area: t.area,
+                            periodicidade: t.periodicidade,
+                            titulo: t.titulo,
+                            descricao: t.descricao,
+                            dica: t.insightDica,
+                            feito: t.concluido
+                        });
+                    });
+                    renderHomeTasks();
+                }
+
+                if (indicadoresBI && indicadoresBI.kpis) {
+                    const itensCriticos = indicadoresBI.kpis.itensAbaixoDoMinimo || [];
+                    const kpiEst = document.getElementById('kpiEstoqueBaixo');
+                    if (kpiEst) {
+                        kpiEst.textContent = `${itensCriticos.length} ${itensCriticos.length === 1 ? 'item' : 'itens'}`;
+                    }
+                }
+
+                renderReportsView();
+                if (!silencioso) {
+                    showToast('Dados sincronizados em tempo real com PostgreSQL!', 'success');
+                }
+            } finally {
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
+
+        function iniciarPollingTempoReal() {
+            if (API_CONFIG.pollingInterval) clearInterval(API_CONFIG.pollingInterval);
+            API_CONFIG.pollingInterval = setInterval(() => {
+                if (API_CONFIG.onlineBackend && !isOffline && !currentOSId) {
+                    sincronizarDadosEmTempoReal(true);
+                }
+            }, 10000);
+        }
+
+        async function testarConexaoBackend() {
+            try {
+                const healthUrl = API_CONFIG.baseUrl.replace('/api/v1', '/health');
+                const res = await fetch(healthUrl);
+                if (res.ok) {
+                    updateApiStatusBadge(Boolean(API_CONFIG.token), API_CONFIG.token ? 'API: TEMPO REAL' : 'CLOUD ONLINE');
+                }
+            } catch (e) {
+                API_CONFIG.onlineBackend = false;
+                updateApiStatusBadge(false, 'API: DEMO LOCAL');
+            }
+        }
+
+        // --- 1. CATÁLOGO DE ESPECIALIDADES & SUBCATEGORIAS ---
+        const catalogoEspecialidades = {
+            ELETRICA: {
+                nome: 'Elétrica',
+                icone: 'fa-bolt',
+                badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+                drawerBadgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/40',
+                subcategorias: [
+                    'Tomadas',
+                    'Circuito 110/220V',
+                    'Iluminação',
+                    'Quadro Elétrico',
+                    'Troca de Disjuntor',
+                    'Retrofit',
+                    'Manutenção Elétrica Geral'
+                ],
+                checklistPadrao: [
+                    'Verificar tensão de entrada e balanceamento das fases (110V/220V)',
+                    'Inspecionar aperto dos bornes, barramentos e disjuntores no quadro',
+                    'Medir corrente elétrica em carga e verificar aquecimento com termovisor',
+                    'Testar funcionamento de tomadas, iluminação e dispositivo DR/DPS'
+                ]
+            },
+            HIDRAULICA: {
+                nome: 'Hidráulica',
+                icone: 'fa-water',
+                badgeClass: 'bg-blue-500/15 text-blue-300 border-blue-500/40',
+                drawerBadgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-500/40',
+                subcategorias: [
+                    'Conexões',
+                    'Instalações Hidráulicas',
+                    'Bombas',
+                    'Manutenção Hidráulica Geral'
+                ],
+                checklistPadrao: [
+                    'Inspecionar estanqueidade de conexões, registros e válvulas de retenção',
+                    'Verificar pressão manométrica na linha de recalque/distribuição',
+                    'Checar nível de ruído, vibração e selo mecânico das motobombas',
+                    'Testar automação de boias de nível dos reservatórios superior/inferior'
+                ]
+            },
+            CIVIL: {
+                nome: 'Civil',
+                icone: 'fa-trowel-bricks',
+                badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
+                drawerBadgeClass: 'bg-orange-500/20 text-orange-300 border border-orange-500/40',
+                subcategorias: [
+                    'Pequenas Construções',
+                    'Reparos',
+                    'Pintura em Geral',
+                    'Emassamento',
+                    'Manutenção Civil Geral'
+                ],
+                checklistPadrao: [
+                    'Avaliar integridade da superfície, trincas, umidade ou desplacamento',
+                    'Preparar base, aplicar emassamento e lixar para nivelamento fino',
+                    'Aplicar demãos de tinta/acabamento respeitando tempo de secagem',
+                    'Realizar limpeza pós-obra e inspeção visual de acabamento'
+                ]
+            },
+            CLIMATIZACAO: {
+                nome: 'Climatização (PMOC)',
+                icone: 'fa-snowflake',
+                badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+                drawerBadgeClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40',
+                subcategorias: [
+                    'Manutenção Preventiva PMOC',
+                    'Chiller Central',
+                    'Split / VRF',
+                    'Qualidade do Ar Interior'
+                ],
+                checklistPadrao: [
+                    'Limpeza e higienização de filtros de ar e bandeja de condensado',
+                    'Medir pressões de sucção/descarga e temperatura de insuflamento',
+                    'Verificar corrente do compressor e ventiladores'
+                ]
+            }
+        };
+
+        // --- 2. ORDENS DE SERVIÇO & ALMOXARIFADO INICIAIS (MODO DEMO) ---
+        const ordensServico = [
+            {
+                id: 'OS-2026-101',
+                qrCode: 'QGBT-01',
+                especialidade: 'ELETRICA',
+                subcategoria: 'Troca de Disjuntor',
+                tipo: 'CORRETIVA',
+                ativo: 'Quadro Geral QGBT-01',
+                local: 'Térreo • Subestação',
+                descricao: 'Substituição de disjuntor tripolar 63A com desarme intermitente no circuito de alimentação 220V.',
+                prioridade: 'CRITICA',
+                status: 'EM_ANDAMENTO',
+                tecnico: 'Carlos Eduardo',
+                sla: 'Vence em 1h 30m',
+                checklist: [
+                    { id: 1, texto: 'Desenergizar circuito e aplicar bloqueio LOTO de segurança', medicao: '0V', feito: true },
+                    { id: 2, texto: 'Substituir disjuntor tripolar 63A Curva C e reapertar barramentos', medicao: 'Torque OK', feito: true },
+                    { id: 3, texto: 'Medir tensão fase-fase e fase-neutro após religamento', medicao: '220V / 127V', feito: false }
+                ],
+                materiais: [
+                    { matId: 'MAT-01', nome: 'Disjuntor Tripolar DIN 63A Curva C', qtd: 1 }
+                ],
+                assinaturaSalva: false
+            },
+            {
+                id: 'OS-2026-102',
+                qrCode: 'BOMBA-02',
+                especialidade: 'HIDRAULICA',
+                subcategoria: 'Bombas',
+                tipo: 'PREVENTIVA',
+                ativo: 'Conjunto Motobomba 02 - 15CV',
+                local: 'Subsolo 2 • Casa de Bombas',
+                descricao: 'Inspeção preventiva mensal de recalque, reaperto de conexões flangeadas e verificação do selo mecânico.',
+                prioridade: 'ALTA',
+                status: 'ABERTA',
+                tecnico: 'Roberto Almeida',
+                sla: 'Vence hoje às 17:00',
+                checklist: [
+                    { id: 1, texto: 'Verificar pressão no manômetro de recalque', medicao: '4.8 bar', feito: false },
+                    { id: 2, texto: 'Inspecionar vazamento no selo mecânico e conexões PVC/Ferro', medicao: '', feito: false },
+                    { id: 3, texto: 'Testar alternância automática entre Bomba 01 e Bomba 02', medicao: '', feito: false }
+                ],
+                materiais: [],
+                assinaturaSalva: false
+            },
+            {
+                id: 'OS-2026-103',
+                qrCode: 'CIVIL-HALL',
+                especialidade: 'CIVIL',
+                subcategoria: 'Pintura em Geral',
+                tipo: 'CORRETIVA',
+                ativo: 'Hall Social & Parede Interna',
+                local: 'Bloco B • 2º Andar',
+                descricao: 'Reparo de fissura superficial, emassamento corrido e pintura acrílica fosca (2 demãos) na parede do hall.',
+                prioridade: 'MEDIA',
+                status: 'ABERTA',
+                tecnico: 'Marcos Vinícius',
+                sla: 'Vence em 2 dias',
+                checklist: [
+                    { id: 1, texto: 'Raspagem de partes soltas e aplicação de fundo preparador', medicao: '', feito: true },
+                    { id: 2, texto: 'Aplicação de massa corrida PVA e lixamento fino', medicao: '', feito: false },
+                    { id: 3, texto: 'Aplicação de 2 demãos de tinta acrílica cor Branco Gelo', medicao: '', feito: false }
+                ],
+                materiais: [],
+                assinaturaSalva: false
+            },
+            {
+                id: 'OS-2026-104',
+                qrCode: 'CHILLER-01',
+                especialidade: 'CLIMATIZACAO',
+                subcategoria: 'Manutenção Preventiva PMOC',
+                tipo: 'PREVENTIVA',
+                ativo: 'Chiller Carrier 30XA - 250 TR',
+                local: 'Cobertura • Casa de Máquinas 01',
+                descricao: 'Execução do plano mensal PMOC: leitura de pressões, limpeza de condensadores e análise de corrente.',
+                prioridade: 'ALTA',
+                status: 'AGUARDANDO_PECA',
+                tecnico: 'Carlos Eduardo',
+                sla: 'Aguardando Filtro',
+                checklist: [
+                    { id: 1, texto: 'Registrar temperatura de entrada e saída da água gelada', medicao: '12°C / 7°C', feito: true },
+                    { id: 2, texto: 'Substituir filtro secador da linha de líquido', medicao: '', feito: false }
+                ],
+                materiais: [],
+                assinaturaSalva: false
+            }
+        ];
+
+        const almoxarifado = [
+            { id: 'MAT-01', categoria: 'Elétrica', nome: 'Disjuntor Tripolar DIN 63A Curva C', saldo: 4, min: 2, unidade: 'un' },
+            { id: 'MAT-02', categoria: 'Elétrica', nome: 'Conjunto Tomada 2P+T 20A (110/220V)', saldo: 12, min: 5, unidade: 'un' },
+            { id: 'MAT-03', categoria: 'Elétrica', nome: 'Painel LED Embutir 24W Bivolt (Retrofit)', saldo: 18, min: 6, unidade: 'un' },
+            { id: 'MAT-04', categoria: 'Hidráulica', nome: 'Selo Mecânico 1.1/4" Motobomba', saldo: 1, min: 2, unidade: 'un' },
+            { id: 'MAT-05', categoria: 'Hidráulica', nome: 'Joelho / Luva Soldável PVC 50mm', saldo: 15, min: 5, unidade: 'un' },
+            { id: 'MAT-06', categoria: 'Civil', nome: 'Massa Corrida PVA Lata 18L', saldo: 3, min: 2, unidade: 'lata' },
+            { id: 'MAT-07', categoria: 'Civil', nome: 'Tinta Acrílica Fosca Branco Gelo 18L', saldo: 2, min: 2, unidade: 'lata' },
+            { id: 'MAT-08', categoria: 'Climatização', nome: 'Filtro Secador Linha Líquida 5/8"', saldo: 1, min: 3, unidade: 'un' }
+        ];
+
+        let currentOSId = null;
+        let isOffline = false;
+        let currentHomeFilter = 'TODAS';
+
+        // --- DADOS DO MÓDULO MEULAR+ HOME ---
+        const homeMaintenanceTasks = [
+            {
+                id: 'HOME-01',
+                area: 'ELETRICA',
+                periodicidade: 'Mensal',
+                titulo: 'Teste do Botão "T" no Disjuntor DR',
+                descricao: 'Pressionar o botão de teste do dispositivo DR no quadro elétrico para garantir proteção contra choques em áreas molhadas.',
+                dica: 'Ao apertar, a chave deve desarmar imediatamente. Depois basta religar.',
+                feito: true
+            },
+            {
+                id: 'HOME-02',
+                area: 'ELETRICA',
+                periodicidade: 'Semestral',
+                titulo: 'Inspeção de Tomadas 110/220V e Chuveiro',
+                descricao: 'Verificar sinais de escurecimento, folga nos pinos ou aquecimento em tomadas de alta potência (airfryer, micro-ondas, ar-condicionado).',
+                dica: 'Nunca use adaptadores tipo "T" (benjamim) em aparelhos de 20A.',
+                feito: false
+            },
+            {
+                id: 'HOME-03',
+                area: 'ELETRICA',
+                periodicidade: 'Anual / Retrofit',
+                titulo: 'Retrofit de Iluminação LED & DPS',
+                descricao: 'Substituir lâmpadas antigas por LED de alta eficiência e conferir o indicador verde do protetor contra surtos (DPS) no quadro.',
+                dica: 'Se o visor do DPS estiver vermelho, o módulo precisa ser trocado.',
+                feito: false
+            },
+            {
+                id: 'HOME-04',
+                area: 'HIDRAULICA',
+                periodicidade: 'Trimestral',
+                titulo: 'Limpeza de Sifões, Ralos e Arejadores',
+                descricao: 'Remover resíduos acumulados nos sifões das pias, ralos de banheiro e telas arejadoras das torneiras para evitar entupimentos.',
+                dica: 'Aproveite para testar vazamentos silenciosos na caixa acoplada do vaso.',
+                feito: true
+            },
+            {
+                id: 'HOME-05',
+                area: 'HIDRAULICA',
+                periodicidade: 'Semestral',
+                titulo: 'Limpeza da Caixa d\'Água e Boia de Nível',
+                descricao: 'Higienizar o reservatório residencial e conferir se a torneira boia veda 100% sem transbordar pelo ladrão.',
+                dica: 'Verifique também a vedação da tampa contra insetos.',
+                feito: false
+            },
+            {
+                id: 'HOME-06',
+                area: 'HIDRAULICA',
+                periodicidade: 'Anual',
+                titulo: 'Manutenção de Registros e Pressurizador/Bomba',
+                descricao: 'Abrir e fechar completamente os registros de gaveta para não travarem e verificar ruídos ou vazamentos na bomba/pressurizador.',
+                dica: 'Engates flexíveis de pia e vaso devem ser trocados a cada 5 anos.',
+                feito: false
+            },
+            {
+                id: 'HOME-07',
+                area: 'CIVIL',
+                periodicidade: 'Pré-Chuvas (Sazonal)',
+                titulo: 'Limpeza de Calhas, Rufos e Ralos Externos',
+                descricao: 'Retirar folhas e terra das calhas e ralos de varanda/quintal para evitar transbordamento e infiltração no forro.',
+                dica: 'Ideal fazer antes do início do período chuvoso.',
+                feito: true
+            },
+            {
+                id: 'HOME-08',
+                area: 'CIVIL',
+                periodicidade: 'Semestral',
+                titulo: 'Revisão de Rejuntes em Áreas Molhadas',
+                descricao: 'Inspecionar falhas no rejunte do piso e paredes do box do banheiro, bancadas e áreas externas.',
+                dica: 'Rejunte falho é a principal causa de umidade na parede vizinha.',
+                feito: false
+            },
+            {
+                id: 'HOME-09',
+                area: 'CIVIL',
+                periodicidade: 'Anual / Sob Demanda',
+                titulo: 'Reparo de Fissuras, Emassamento e Pintura',
+                descricao: 'Corrigir microfissuras em paredes internas/fachada, aplicar massa corrida/acrílica, lixar e renovar a pintura.',
+                dica: 'Guarde o código da cor da tinta para retoques futuros sem diferença de tom.',
+                feito: false
+            }
+        ];
+
+        const homeShoppingTemplates = {
+            PINTURA_QUARTO: {
+                titulo: 'Pintura e Emassamento de Quarto (12m²)',
+                itens: [
+                    '1x Tinta Acrílica Fosca Premium (Galão 3,6L)',
+                    '1x Massa Corrida PVA (Galão 3,6L ou 5kg)',
+                    '3x Folhas de Lixa para Massa grana 180 e 220',
+                    '1x Rolo de Lã Antigotas 23cm + Bandeja',
+                    '1x Trincha 2" para recortes + 1x Espátula de aço',
+                    '2x Rolos de Fita Crepe 24mm + 1x Lona Plástica protetora'
+                ]
+            },
+            TROCA_TOMADA: {
+                titulo: 'Troca de Tomadas 110/220V e Disjuntor',
+                itens: [
+                    '2x Conjuntos Tomada 2P+T 20A (Padrão NBR 14136)',
+                    '1x Disjuntor DIN Monopolar/Bipolar Curva C (conforme circuito)',
+                    '1x Rolo de Fita Isolante Antichama 20m',
+                    '4x Terminais Ilhós Tubular 2.5mm²',
+                    '1x Chave Teste de Tensão / Multímetro básico'
+                ]
+            },
+            RETROFIT_LED: {
+                titulo: 'Retrofit de Iluminação Residencial (LED)',
+                itens: [
+                    '4x Painéis LED Embutir/Sobrepor 18W ou 24W (Bivolt)',
+                    '4x Conectores de Emenda Rápida (tipo Wago 2 vias)',
+                    '1x Rolo de Fita Isolante 10m',
+                    '1x Kit Buchas e Parafusos 6mm (caso sobrepor)'
+                ]
+            },
+            REPARO_HIDRAULICO: {
+                titulo: 'Reparo de Vazamento, Sifão e Torneira',
+                itens: [
+                    '1x Sifão Sanfonado Universal Copo (Pia/Lavatório)',
+                    '1x Engate Flexível Malha de Aço 40cm (1/2")',
+                    '2x Rolos de Fita Veda Rosca 18mm x 25m',
+                    '1x Reparo MVS / Carrapeta para registro ou torneira',
+                    '1x Tubo de Silicone Acético Antifungo Transparente'
+                ]
+            },
+            MANUTENCAO_BOMBA: {
+                titulo: 'Revisão de Caixa d\'Água e Boia',
+                itens: [
+                    '1x Torneira Boia Alta Vazão 3/4" com haste metálica',
+                    '1x União Soldável PVC 25mm ou 32mm (para manutenção)',
+                    '1x Frasco de Adesivo Plástico PVC 75g + Lixa d\'água 100',
+                    '1x Esponja macia nova (exclusiva para limpeza do reservatório)'
+                ]
+            }
+        };
+
+        // --- 3. INICIALIZAÇÃO ---
+        window.onload = async function() {
+            updateSubcategoriasDropdown('newOSEspecialidade', 'newOSSubcategoria');
+            renderOSTable();
+            populateAlmoxarifadoSelect();
+            renderHomeTasks();
+            generateShoppingList();
+            renderReportsView();
+            initSignatureCanvas();
+
+            const subtitleEl = document.getElementById('headerUserSubtitle');
+            if (subtitleEl) subtitleEl.textContent = `Operador: ${API_CONFIG.usuarioNome}`;
+
+            if (API_CONFIG.token && API_CONFIG.imovelId) {
+                const check = await apiRequest(`/ordens-servico?imovelId=${API_CONFIG.imovelId}`);
+                if (Array.isArray(check)) {
+                    await sincronizarDadosEmTempoReal(true);
+                    iniciarPollingTempoReal();
+                    enterApp('desktop');
+                    showToast(`Sessão restaurada: ${API_CONFIG.usuarioNome}`, 'success');
+                }
+            } else {
+                testarConexaoBackend();
+            }
+        };
+
+        function openSplashScreen() {
+            document.getElementById('viewSplash').classList.remove('hidden');
+        }
+
+        function enterApp(initialView = 'desktop') {
+            document.getElementById('viewSplash').classList.add('hidden');
+            switchMainView(initialView);
+        }
+
+        function updateSubcategoriasDropdown(sourceSelectId, targetSelectId) {
+            const espKey = document.getElementById(sourceSelectId).value;
+            const targetSelect = document.getElementById(targetSelectId);
+            const espObj = catalogoEspecialidades[espKey];
+            if (!espObj || !targetSelect) return;
+
+            targetSelect.innerHTML = espObj.subcategorias.map(sub => `
+                <option value="${sub}">${sub}</option>
+            `).join('');
+        }
+
+        function switchMainView(view) {
+            const views = ['desktop', 'residencial', 'relatorios'];
+            views.forEach(v => {
+                const section = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+                const btn = document.getElementById('btnView' + v.charAt(0).toUpperCase() + v.slice(1));
+                if (!section || !btn) return;
+                if (v === view) {
+                    section.classList.remove('hidden');
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-neon-cyan transition';
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 text-slate-400 hover:text-cyan-300 transition';
+                }
+            });
+
+            if (view === 'relatorios') {
+                renderReportsView();
+            }
+        }
+
+        // --- 4. RENDERIZAÇÃO DA MATRIZ DE OS (DESKTOP) ---
+        function renderOSTable() {
+            const tbody = document.getElementById('osTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const especialidade = document.getElementById('filterEspecialidade').value;
+            const tipo = document.getElementById('filterTipo').value;
+            const status = document.getElementById('filterStatus').value;
+            const prioridade = document.getElementById('filterPrioridade').value;
+
+            const filtered = ordensServico.filter(os => {
+                const matchSearch = os.id.toLowerCase().includes(search) ||
+                                    os.ativo.toLowerCase().includes(search) ||
+                                    os.local.toLowerCase().includes(search) ||
+                                    os.subcategoria.toLowerCase().includes(search) ||
+                                    os.tecnico.toLowerCase().includes(search);
+                const matchEsp = especialidade === 'TODAS' || os.especialidade === especialidade;
+                const matchTipo = tipo === 'TODOS' || os.tipo === tipo;
+                const matchStatus = status === 'TODOS' || os.status === status;
+                const matchPrioridade = prioridade === 'TODOS' || os.prioridade === prioridade;
+                return matchSearch && matchEsp && matchTipo && matchStatus && matchPrioridade;
+            });
+
+            const abertasCount = ordensServico.filter(o => o.status !== 'CONCLUIDA').length;
+            document.getElementById('kpiAbertas').textContent = abertasCount;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(os => {
+                const espInfo = catalogoEspecialidades[os.especialidade] || catalogoEspecialidades.ELETRICA;
+                const espBadge = `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${espInfo.badgeClass}">
+                        <i class="fa-solid ${espInfo.icone}"></i> ${espInfo.nome}
+                    </span>
+                    <div class="text-xs font-semibold text-slate-200 mt-1">${os.subcategoria}</div>
+                `;
+
+                const tipoBadge = os.tipo === 'PREVENTIVA'
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30"><i class="fa-solid fa-calendar-check"></i> PREVENTIVA</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/30"><i class="fa-solid fa-wrench"></i> CORRETIVA</span>`;
+
+                const prioMap = {
+                    CRITICA: `<span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-400"><span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> Crítica</span>`,
+                    ALTA: `<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Alta</span>`,
+                    MEDIA: `<span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400"><span class="w-2 h-2 rounded-full bg-slate-500"></span> Média</span>`
+                };
+
+                const statusMap = {
+                    ABERTA: `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700">ABERTA</span>`,
+                    EM_ANDAMENTO: `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">EM CURSO</span>`,
+                    AGUARDANDO_PECA: `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40">PEÇA PENDENTE</span>`,
+                    CONCLUIDA: `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">CONCLUÍDA</span>`
+                };
+
+                const feitos = os.checklist.filter(c => c.feito).length;
+                const total = os.checklist.length;
+
+                return `
+                    <tr onclick="openOSDrawer('${os.id}')" class="hover:bg-cyan-500/5 cursor-pointer transition group">
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <div class="font-mono font-bold text-cyan-300 group-hover:text-cyan-200">${os.id}</div>
+                            <div class="mt-1">${tipoBadge}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            ${espBadge}
+                        </td>
+                        <td class="py-3.5 px-4 align-top">
+                            <div class="font-semibold text-white">${os.ativo}</div>
+                            <div class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-cyan-400/70 mr-1"></i>${os.local}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top max-w-xs">
+                            <p class="text-xs text-slate-300 line-clamp-2">${os.descricao}</p>
+                            <div class="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-slate-400">
+                                <span><i class="fa-solid fa-list-check text-cyan-400 mr-1"></i>${feitos}/${total}</span>
+                                <span>•</span>
+                                <span><i class="fa-solid fa-box text-amber-400 mr-1"></i>${os.materiais.length} un</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">${prioMap[os.prioridade]}</td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">${statusMap[os.status]}</td>
+                        <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                            <div class="text-xs font-medium text-slate-200">${os.tecnico}</div>
+                            <div class="font-mono text-[10px] text-slate-400 mt-0.5">${os.sla}</div>
+                        </td>
+                        <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                            <button class="px-3 py-1.5 bg-slate-900 group-hover:bg-cyan-500 text-cyan-300 group-hover:text-slate-950 border border-cyan-500/30 group-hover:border-cyan-400 rounded-lg text-xs font-bold transition">
+                                Acessar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- 5. DRAWER DE EXECUÇÃO DA ORDEM DE SERVIÇO ---
+        function openOSDrawer(osId) {
+            currentOSId = osId;
+            const os = ordensServico.find(item => item.id === osId);
+            if (!os) return;
+
+            const espInfo = catalogoEspecialidades[os.especialidade] || catalogoEspecialidades.ELETRICA;
+
+            document.getElementById('drawerOSCode').textContent = os.id;
+            const typeBadge = document.getElementById('drawerOSTypeBadge');
+            typeBadge.textContent = os.tipo === 'PREVENTIVA' ? 'PREVENTIVA' : 'CORRETIVA';
+            typeBadge.className = os.tipo === 'PREVENTIVA'
+                ? 'text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                : 'text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/40';
+
+            const espBadge = document.getElementById('drawerEspecialidadeBadge');
+            espBadge.innerHTML = `<i class="fa-solid ${espInfo.icone} mr-1"></i> ${espInfo.nome} • ${os.subcategoria}`;
+            espBadge.className = `text-[11px] px-2.5 py-0.5 rounded-full font-bold ${espInfo.drawerBadgeClass}`;
+
+            document.getElementById('drawerOSTitle').textContent = os.ativo;
+            document.getElementById('drawerAtivo').textContent = os.ativo;
+            document.getElementById('drawerLocal').innerHTML = `<i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i> ${os.local}`;
+            document.getElementById('drawerStatusSelect').value = os.status;
+            document.getElementById('drawerTecnico').innerHTML = `<i class="fa-solid fa-user-gear text-cyan-400 mr-1"></i> Operador: ${os.tecnico}`;
+            document.getElementById('drawerDescricao').textContent = os.descricao;
+
+            renderDrawerChecklist(os);
+            renderDrawerMateriais(os);
+            clearSignatureCanvas();
+
+            if (os.assinaturaSalva) {
+                document.getElementById('signatureStatus').textContent = 'Assinatura digital autenticada no encerramento.';
+                document.getElementById('btnVerLaudoExistente').classList.remove('hidden');
+            } else {
+                document.getElementById('signatureStatus').textContent = 'Assine no visor escuro acima com o mouse ou dedo antes de encerrar.';
+                document.getElementById('btnVerLaudoExistente').classList.add('hidden');
+            }
+
+            document.getElementById('drawerBackdrop').classList.remove('hidden');
+            document.getElementById('osDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeOSDrawer() {
+            document.getElementById('drawerBackdrop').classList.add('hidden');
+            document.getElementById('osDrawer').classList.add('translate-x-full');
+            currentOSId = null;
+        }
+
+        function renderDrawerChecklist(os) {
+            const container = document.getElementById('drawerChecklistContainer');
+            const feitos = os.checklist.filter(c => c.feito).length;
+            document.getElementById('checklistProgressText').textContent = `${feitos}/${os.checklist.length} verificados`;
+
+            container.innerHTML = os.checklist.map((item, idx) => `
+                <div class="p-3 rounded-xl border ${item.feito ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-900/80 border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                        <input type="checkbox" ${item.feito ? 'checked' : ''} onchange="toggleChecklistItem(${idx})" class="mt-0.5 w-4 h-4 rounded bg-slate-950 border-slate-600 text-cyan-500 focus:ring-cyan-400">
+                        <span class="text-xs ${item.feito ? 'line-through text-slate-500' : 'text-slate-200 font-medium'}">${item.texto}</span>
+                    </label>
+                    <input type="text" value="${item.medicao || ''}" onchange="updateChecklistMedicao(${idx}, this.value)" placeholder="Telemetria/Valor..." class="w-full sm:w-32 px-2.5 py-1 bg-slate-950 border border-slate-700 rounded-lg text-[11px] font-mono text-cyan-300 placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                </div>
+            `).join('');
+        }
+
+        function toggleChecklistItem(idx) {
+            const os = ordensServico.find(item => item.id === currentOSId);
+            if (!os) return;
+            os.checklist[idx].feito = !os.checklist[idx].feito;
+            renderDrawerChecklist(os);
+            renderOSTable();
+        }
+
+        function updateChecklistMedicao(idx, val) {
+            const os = ordensServico.find(item => item.id === currentOSId);
+            if (!os) return;
+            os.checklist[idx].medicao = val;
+        }
+
+        async function updateOSStatus() {
+            const os = ordensServico.find(item => item.id === currentOSId);
+            if (!os) return;
+            const novoStatus = document.getElementById('drawerStatusSelect').value;
+            os.status = novoStatus;
+
+            if (os.dbId && API_CONFIG.onlineBackend) {
+                await apiRequest(`/ordens-servico/${os.dbId}/status`, {
+                    method: 'PATCH',
+                    body: JSON.stringify({ status: novoStatus })
+                });
+            }
+
+            renderOSTable();
+            renderReportsView();
+            showToast(`Status da ${os.id} atualizado para ${novoStatus}.`, 'info');
+        }
+
+        function populateAlmoxarifadoSelect() {
+            const select = document.getElementById('selectAlmoxarifado');
+            select.innerHTML = almoxarifado.map(m => `
+                <option value="${m.id}">[${m.categoria}] ${m.nome} (Disp: ${m.saldo} ${m.unidade})</option>
+            `).join('');
+
+            const baixos = almoxarifado.filter(m => m.saldo <= m.min).length;
+            document.getElementById('kpiEstoqueBaixo').textContent = `${baixos} ${baixos === 1 ? 'item' : 'itens'}`;
+        }
+
+        function renderDrawerMateriais(os) {
+            const container = document.getElementById('drawerMateriaisList');
+            if (os.materiais.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 italic">Nenhum suprimento vinculado a esta OS.</p>`;
+                return;
+            }
+            container.innerHTML = os.materiais.map((m, idx) => `
+                <div class="flex items-center justify-between bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 text-xs">
+                    <span class="font-medium text-slate-200">${m.nome}</span>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono font-bold text-cyan-400">${m.qtd} un</span>
+                        <button onclick="removeMaterialFromOS(${idx})" class="text-rose-400 hover:text-rose-300" title="Estornar suprimento">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function addMaterialToOS() {
+            const os = ordensServico.find(item => item.id === currentOSId);
+            if (!os) return;
+            const matId = document.getElementById('selectAlmoxarifado').value;
+            const qtd = parseInt(document.getElementById('inputQtdMaterial').value, 10) || 1;
+            const itemEstoque = almoxarifado.find(m => m.id === matId);
+
+            if (!itemEstoque || itemEstoque.saldo < qtd) {
+                showToast('Saldo insuficiente no estoque para esta requisição.', 'warning');
+                return;
+            }
+
+            if (os.dbId && API_CONFIG.onlineBackend) {
+                const resp = await apiRequest(`/ordens-servico/${os.dbId}/materiais`, {
+                    method: 'POST',
+                    body: JSON.stringify({ itemId: matId, quantidade: qtd })
+                });
+                if (resp && resp.alertaEstoqueMinimo) {
+                    showToast(`⚠️ Alerta: "${itemEstoque.nome}" atingiu o estoque mínimo no PostgreSQL!`, 'warning');
+                }
+            }
+
+            itemEstoque.saldo -= qtd;
+            os.materiais.push({ matId: itemEstoque.id, nome: itemEstoque.nome, qtd });
+
+            populateAlmoxarifadoSelect();
+            renderDrawerMateriais(os);
+            renderOSTable();
+            showToast(`Baixa automática de ${qtd}x ${itemEstoque.nome} confirmada!`, 'success');
+        }
+
+        function removeMaterialFromOS(idx) {
+            const os = ordensServico.find(item => item.id === currentOSId);
+            if (!os) return;
+            const removido = os.materiais.splice(idx, 1)[0];
+            const itemEstoque = almoxarifado.find(m => m.id === removido.matId);
+            if (itemEstoque) itemEstoque.saldo += removido.qtd;
+
+            populateAlmoxarifadoSelect();
+            renderDrawerMateriais(os);
+            renderOSTable();
+            showToast(`Item estornado ao almoxarifado.`, 'info');
+        }
+
+        async function finalizeCurrentOS() {
+            const os = ordensServico.find(item => item.id === currentOSId);
+            if (!os) return;
+
+            const canvas = document.getElementById('signatureCanvas');
+            const assinaturaBase64 = canvas ? canvas.toDataURL('image/png') : '';
+
+            os.checklist.forEach(c => c.feito = true);
+            os.status = 'CONCLUIDA';
+            os.assinaturaSalva = true;
+            os.assinaturaImagem = assinaturaBase64;
+            os.sla = 'Concluída agora';
+
+            const targetId = os.dbId || os.id;
+            await apiRequest(`/ordens-servico/${targetId}/concluir`, {
+                method: 'PATCH',
+                body: JSON.stringify({
+                    assinaturaBase64,
+                    checklistAtualizado: os.checklist.map(c => ({
+                        id: String(c.id),
+                        conforme: c.feito,
+                        valorMedido: c.medicao
+                    }))
+                })
+            });
+
+            const concludedId = os.id;
+            renderOSTable();
+            renderReportsView();
+            closeOSDrawer();
+            showToast(`OS ${concludedId} encerrada! Gerando Laudo Técnico PDF...`, 'success');
+
+            setTimeout(() => openLaudoModal(concludedId), 350);
+        }
+
+        // --- GERADOR DE LAUDO TÉCNICO DIGITAL & PDF ---
+        function openLaudoModal(osId) {
+            const os = ordensServico.find(item => item.id === osId);
+            if (!os) return;
+
+            const espInfo = catalogoEspecialidades[os.especialidade] || catalogoEspecialidades.ELETRICA;
+
+            document.getElementById('laudoBadgeCodigo').textContent = os.id;
+            document.getElementById('laudoDataEmissao').textContent = `Emitido em: ${new Date().toLocaleString('pt-BR')}`;
+            document.getElementById('laudoAtivo').textContent = os.ativo;
+            document.getElementById('laudoLocal').textContent = os.local;
+            document.getElementById('laudoEspecialidade').textContent = `${espInfo.nome} • ${os.subcategoria} (${os.tipo})`;
+            document.getElementById('laudoTecnico').textContent = `Executante: ${os.tecnico}`;
+            document.getElementById('laudoDescricao').textContent = os.descricao;
+
+            const checklistBody = document.getElementById('laudoChecklistBody');
+            checklistBody.innerHTML = os.checklist.map(item => `
+                <tr>
+                    <td class="border border-slate-300 py-1.5 px-2.5 text-slate-800">${item.texto}</td>
+                    <td class="border border-slate-300 py-1.5 px-2.5 font-mono text-slate-700">${item.medicao || 'Nominal'}</td>
+                    <td class="border border-slate-300 py-1.5 px-2.5 text-center font-bold text-emerald-700">CONFORME</td>
+                </tr>
+            `).join('');
+
+            const matContainer = document.getElementById('laudoMateriaisContainer');
+            if (os.materiais.length === 0) {
+                matContainer.innerHTML = '<p class="text-slate-500 italic">Nenhum material de reposição consumido nesta intervenção.</p>';
+            } else {
+                matContainer.innerHTML = `<ul class="space-y-1">${os.materiais.map(m => `<li class="font-medium text-slate-800">• ${m.qtd}x ${m.nome}</li>`).join('')}</ul>`;
+            }
+
+            const sigImg = document.getElementById('laudoAssinaturaImg');
+            if (os.assinaturaImagem) {
+                sigImg.src = os.assinaturaImagem;
+            }
+            document.getElementById('laudoAssinanteNome').textContent = `Assinado digitalmente por: ${os.tecnico}`;
+
+            document.getElementById('laudoModal').classList.remove('hidden');
+        }
+
+        function closeLaudoModal() {
+            document.getElementById('laudoModal').classList.add('hidden');
+        }
+
+        // --- 6. MODAL NOVA OS (DESKTOP) ---
+        function openNewOSModal() {
+            document.getElementById('newOSModal').classList.remove('hidden');
+        }
+
+        function closeNewOSModal() {
+            document.getElementById('newOSModal').classList.add('hidden');
+        }
+
+        async function createNewOSFromDesktop(e) {
+            e.preventDefault();
+            const especialidade = document.getElementById('newOSEspecialidade').value;
+            const subcategoria = document.getElementById('newOSSubcategoria').value;
+            const [ativo, local] = document.getElementById('newOSAtivo').value.split('|');
+            const tipo = document.getElementById('newOSTipo').value;
+            const prioridade = document.getElementById('newOSPrioridade').value;
+            const tecnico = document.getElementById('newOSTecnico').value;
+            const descricao = document.getElementById('newOSDescricao').value;
+
+            const espInfo = catalogoEspecialidades[especialidade];
+
+            if (API_CONFIG.onlineBackend && API_CONFIG.imovelId) {
+                const criadaApi = await apiRequest('/ordens-servico', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        imovelId: API_CONFIG.imovelId,
+                        especialidadeCodigo: especialidade,
+                        subcategoriaId: subcategoria,
+                        solicitanteId: API_CONFIG.usuarioId,
+                        tipo,
+                        prioridade,
+                        descricao: `[${ativo} - ${local}] ${descricao}`
+                    })
+                });
+
+                if (criadaApi) {
+                    const osNormalizada = mapPrismaOSToUI(criadaApi);
+                    ordensServico.unshift(osNormalizada);
+                    document.getElementById('newOSDescricao').value = '';
+                    closeNewOSModal();
+                    renderOSTable();
+                    renderReportsView();
+                    showToast(`Ordem ${osNormalizada.id} gravada no PostgreSQL!`, 'success');
+                    return;
+                }
+            }
+
+            const checklistGerado = espInfo.checklistPadrao.map((texto, idx) => ({
+                id: idx + 1,
+                texto,
+                medicao: '',
+                feito: false
+            }));
+
+            const novaOS = {
+                id: `OS-2026-${Math.floor(109 + Math.random() * 890)}`,
+                qrCode: 'NEW-QR',
+                especialidade,
+                subcategoria,
+                tipo,
+                ativo,
+                local,
+                descricao,
+                prioridade,
+                status: 'ABERTA',
+                tecnico,
+                sla: 'Vence em 4h',
+                checklist: checklistGerado,
+                materiais: [],
+                assinaturaSalva: false
+            };
+
+            ordensServico.unshift(novaOS);
+            document.getElementById('newOSDescricao').value = '';
+            closeNewOSModal();
+            renderOSTable();
+            renderReportsView();
+            showToast(`Ordem ${novaOS.id} (${espInfo.nome} • ${subcategoria}) emitida!`, 'success');
+        }
+
+        // --- 7. LEITURA RÁPIDA DE QR CODE ---
+        async function simulateQRScan(qrCode) {
+            if (API_CONFIG.onlineBackend) {
+                showToast(`Consultando etiqueta [${qrCode}] no servidor...`, 'info');
+                const respostaApi = await apiRequest(`/ativos/qr/${encodeURIComponent(qrCode)}`);
+
+                if (respostaApi && respostaApi.ativo) {
+                    const { ativo, osPendentePrincipal } = respostaApi;
+                    if (osPendentePrincipal) {
+                        const osMapeada = mapPrismaOSToUI({ ...osPendentePrincipal, ativo });
+                        const idx = ordensServico.findIndex(o => o.id === osMapeada.id);
+                        if (idx >= 0) ordensServico[idx] = osMapeada;
+                        else ordensServico.unshift(osMapeada);
+
+                        renderOSTable();
+                        showToast(`Ativo "${ativo.nome}" decodificado! Abrindo ${osMapeada.id}...`, 'success');
+                        openOSDrawer(osMapeada.id);
+                        return;
+                    } else {
+                        showToast(`Ativo "${ativo.nome}" localizado (${ativo.local?.nome || 'Setor'}). Nenhuma OS aberta!`, 'success');
+                        return;
+                    }
+                }
+            }
+
+            const foundOS = ordensServico.find(o => o.qrCode === qrCode && o.status !== 'CONCLUIDA')
+                         || ordensServico.find(o => o.qrCode === qrCode);
+            if (foundOS) {
+                showToast(`Tag QR [${qrCode}] decodificada! Abrindo ${foundOS.id}...`, 'success');
+                openOSDrawer(foundOS.id);
+            } else {
+                showToast(`Tag [${qrCode}] lida. Nenhuma OS pendente vinculada.`, 'info');
+            }
+        }
+
+        // --- 8. CANVAS DE ASSINATURA DIGITAL NEON CIANO ---
+        function initSignatureCanvas() {
+            const canvas = document.getElementById('signatureCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    canvas.width = rect.width;
+                    canvas.height = rect.height;
+                    ctx.lineWidth = 2.5;
+                    ctx.lineCap = 'round';
+                    ctx.strokeStyle = '#00f0ff';
+                    ctx.shadowColor = '#00f0ff';
+                    ctx.shadowBlur = 6;
+                }
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function getCoords(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            function startDraw(e) {
+                if (canvas.width === 0) resizeCanvas();
+                drawing = true;
+                const { x, y } = getCoords(e);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+
+            function draw(e) {
+                if (!drawing) return;
+                e.preventDefault();
+                const { x, y } = getCoords(e);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+
+            function endDraw() {
+                drawing = false;
+            }
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+        }
+
+        function clearSignatureCanvas() {
+            const canvas = document.getElementById('signatureCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // --- 9. MÓDULO MEULAR+ HOME & LISTA DE COMPRAS ---
+        function filterHomeTasks(area) {
+            currentHomeFilter = area;
+            const areas = ['TODAS', 'ELETRICA', 'HIDRAULICA', 'CIVIL'];
+            areas.forEach(a => {
+                const btn = document.getElementById('homeFilter' + a);
+                if (!btn) return;
+                if (a === area) {
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 shadow-neon-cyan transition';
+                } else {
+                    const colors = {
+                        TODAS: 'bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400',
+                        ELETRICA: 'bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20',
+                        HIDRAULICA: 'bg-blue-500/10 text-blue-300 border border-blue-500/30 hover:bg-blue-500/20',
+                        CIVIL: 'bg-orange-500/10 text-orange-300 border border-orange-500/30 hover:bg-orange-500/20'
+                    };
+                    btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${colors[a]}`;
+                }
+            });
+            renderHomeTasks();
+        }
+
+        function renderHomeTasks() {
+            const grid = document.getElementById('homeTasksGrid');
+            if (!grid) return;
+
+            const feitosTotal = homeMaintenanceTasks.filter(t => t.feito).length;
+            document.getElementById('homeCompletedStats').textContent = `${feitosTotal}/${homeMaintenanceTasks.length}`;
+
+            const filtered = homeMaintenanceTasks.filter(t => currentHomeFilter === 'TODAS' || t.area === currentHomeFilter);
+
+            grid.innerHTML = filtered.map(task => {
+                const esp = catalogoEspecialidades[task.area] || catalogoEspecialidades.ELETRICA;
+                return `
+                    <div class="hud-card p-4 rounded-2xl ${task.feito ? 'border-emerald-500/40 bg-emerald-500/5' : ''} shadow-hud flex flex-col justify-between gap-3 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${esp.badgeClass}">
+                                    <i class="fa-solid ${esp.icone}"></i> ${esp.nome}
+                                </span>
+                                <span class="font-mono text-[10px] font-semibold text-cyan-300 bg-slate-950 border border-slate-800 px-2 py-0.5 rounded-md">
+                                    <i class="fa-regular fa-clock mr-1"></i>${task.periodicidade}
+                                </span>
+                            </div>
+                            <h4 class="text-sm font-bold ${task.feito ? 'text-slate-500 line-through' : 'text-white'}">${task.titulo}</h4>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">${task.descricao}</p>
+                            <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] text-slate-300">
+                                <strong class="text-cyan-400"><i class="fa-solid fa-lightbulb mr-1"></i>Insight MeuLar+:</strong> ${task.dica}
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold ${task.feito ? 'text-emerald-400' : 'text-slate-300'}">
+                                <input type="checkbox" ${task.feito ? 'checked' : ''} onchange="toggleHomeTask('${task.id}')" class="w-4 h-4 rounded bg-slate-950 border-slate-600 text-emerald-500 focus:ring-emerald-400">
+                                <span>${task.feito ? 'Verificado // OK' : 'Marcar como concluído'}</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function toggleHomeTask(taskId) {
+            const task = homeMaintenanceTasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.feito = !task.feito;
+            renderHomeTasks();
+            renderReportsView();
+
+            if (API_CONFIG.onlineBackend) {
+                await apiRequest(`/meular/checklist/${taskId}/toggle`, { method: 'PATCH' });
+            }
+
+            if (task.feito) {
+                showToast(`Protocolo "${task.titulo}" verificado com sucesso!`, 'success');
+            }
+        }
+
+        function generateShoppingList() {
+            const key = document.getElementById('selectHomeProject').value;
+            const container = document.getElementById('shoppingListContainer');
+            const template = homeShoppingTemplates[key];
+            if (!template || !container) return;
+
+            container.innerHTML = `
+                <p class="text-xs font-bold text-cyan-300 mb-2">${template.titulo}:</p>
+                <ul class="space-y-1.5">
+                    ${template.itens.map(item => `
+                        <li class="flex items-start gap-2 text-xs text-slate-300">
+                            <input type="checkbox" class="mt-0.5 rounded bg-slate-900 border-slate-700 text-cyan-500">
+                            <span>${item}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        function copyShoppingListToClipboard() {
+            const key = document.getElementById('selectHomeProject').value;
+            const template = homeShoppingTemplates[key];
+            if (!template) return;
+
+            const texto = `🛒 *Lista de Materiais - MeuLar+*\n*Serviço:* ${template.titulo}\n\n` +
+                          template.itens.map(i => `• ${i}`).join('\n');
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = texto;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            showToast('Lista de suprimentos MeuLar+ copiada para a área de transferência!', 'success');
+        }
+
+        function convertHomeTaskToOS() {
+            const key = document.getElementById('selectHomeProject').value;
+            const template = homeShoppingTemplates[key];
+            if (!template) return;
+
+            const espMap = {
+                PINTURA_QUARTO: { esp: 'CIVIL', sub: 'Pintura em Geral' },
+                TROCA_TOMADA: { esp: 'ELETRICA', sub: 'Tomadas' },
+                RETROFIT_LED: { esp: 'ELETRICA', sub: 'Retrofit' },
+                REPARO_HIDRAULICO: { esp: 'HIDRAULICA', sub: 'Conexões' },
+                MANUTENCAO_BOMBA: { esp: 'HIDRAULICA', sub: 'Instalações Hidráulicas' }
+            };
+            const mapped = espMap[key] || { esp: 'CIVIL', sub: 'Manutenção Civil Geral' };
+            const espInfo = catalogoEspecialidades[mapped.esp];
+
+            const novaOS = {
+                id: `OS-LAR-${Math.floor(200 + Math.random() * 799)}`,
+                qrCode: 'MEU-LAR',
+                especialidade: mapped.esp,
+                subcategoria: mapped.sub,
+                tipo: 'CORRETIVA',
+                ativo: 'Residência • MeuLar+',
+                local: 'Imóvel Residencial',
+                descricao: `Solicitação via MeuLar+: ${template.titulo}. Lista sugerida: ${template.itens.join('; ')}.`,
+                prioridade: 'MEDIA',
+                status: 'ABERTA',
+                tecnico: 'Prestador Parceiro',
+                sla: 'Agendamento Residencial',
+                checklist: espInfo.checklistPadrao.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
+                materiais: [],
+                assinaturaSalva: false
+            };
+
+            ordensServico.unshift(novaOS);
+            renderOSTable();
+            renderReportsView();
+            showToast(`Ordem de Serviço ${novaOS.id} gerada no MeuLar+!`, 'success');
+        }
+
+        // --- 10. TELA 3: RELATÓRIOS & INDICADORES (BI) ---
+        function renderReportsView() {
+            const totalOS = ordensServico.length;
+            const concluidas = ordensServico.filter(o => o.status === 'CONCLUIDA').length;
+            const preventivas = ordensServico.filter(o => o.tipo === 'PREVENTIVA').length;
+            const corretivas = totalOS - preventivas;
+
+            const taxaConclusao = totalOS > 0 ? Math.round((concluidas / totalOS) * 100) : 0;
+            const pctPrev = totalOS > 0 ? Math.round((preventivas / totalOS) * 100) : 0;
+            const pctCorr = 100 - pctPrev;
+
+            const homeFeitos = homeMaintenanceTasks.filter(t => t.feito).length;
+            const pctHome = Math.round((homeFeitos / homeMaintenanceTasks.length) * 100);
+
+            document.getElementById('repTotalOS').textContent = totalOS;
+            document.getElementById('repTaxaConclusao').textContent = `${taxaConclusao}%`;
+            document.getElementById('repPrevVsCorr').textContent = `${pctPrev}% / ${pctCorr}%`;
+            document.getElementById('repSaudeLar').textContent = `${pctHome}%`;
+
+            const barsContainer = document.getElementById('repEspecialidadesBars');
+            const espKeys = ['ELETRICA', 'HIDRAULICA', 'CIVIL', 'CLIMATIZACAO'];
+            const barColors = {
+                ELETRICA: 'bg-amber-400',
+                HIDRAULICA: 'bg-blue-400',
+                CIVIL: 'bg-orange-400',
+                CLIMATIZACAO: 'bg-cyan-400'
+            };
+
+            barsContainer.innerHTML = espKeys.map(key => {
+                const info = catalogoEspecialidades[key];
+                const count = ordensServico.filter(o => o.especialidade === key).length;
+                const pct = totalOS > 0 ? Math.round((count / totalOS) * 100) : 0;
+
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid ${info.icone} text-slate-400"></i> ${info.nome}
+                            </span>
+                            <span class="font-mono text-slate-300">${count} OS (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-full ${barColors[key]} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const estoqueContainer = document.getElementById('repEstoqueTable');
+            estoqueContainer.innerHTML = almoxarifado.map(item => {
+                const critico = item.saldo <= item.min;
+                return `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border ${critico ? 'border-amber-500/40' : 'border-slate-800'} text-xs">
+                        <div>
+                            <p class="font-semibold text-slate-200">${item.nome}</p>
+                            <p class="text-[10px] text-slate-400">${item.categoria} • Mínimo: ${item.min} ${item.unidade}</p>
+                        </div>
+                        <span class="font-mono font-bold px-2.5 py-1 rounded-lg ${critico ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'}">
+                            ${item.saldo} ${item.unidade}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            const analyticBody = document.getElementById('repAnalyticBody');
+            analyticBody.innerHTML = ordensServico.map(os => {
+                const esp = catalogoEspecialidades[os.especialidade] || catalogoEspecialidades.ELETRICA;
+                const feitos = os.checklist.filter(c => c.feito).length;
+                const statusBadge = os.status === 'CONCLUIDA'
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">CONCLUÍDA</span>'
+                    : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">' + os.status.replace('_', ' ') + '</span>';
+
+                return `
+                    <tr onclick="openOSDrawer('${os.id}')" class="hover:bg-cyan-500/5 cursor-pointer transition">
+                        <td class="py-3 px-4 font-mono font-bold text-cyan-300">${os.id}</td>
+                        <td class="py-3 px-4 text-slate-200">${esp.nome} (${os.subcategoria})</td>
+                        <td class="py-3 px-4 text-slate-300">${os.ativo} • <span class="text-slate-400">${os.local}</span></td>
+                        <td class="py-3 px-4 font-mono text-[11px] text-slate-300">${os.tipo}</td>
+                        <td class="py-3 px-4 font-mono text-cyan-300">${feitos}/${os.checklist.length}</td>
+                        <td class="py-3 px-4">${statusBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function exportExecutiveReport() {
+            const period = document.getElementById('reportPeriodFilter').value;
+            const totalOS = ordensServico.length;
+            const concluidas = ordensServico.filter(o => o.status === 'CONCLUIDA').length;
+
+            const resumo = [
+                `RELATÓRIO EXECUTIVO MEULAR+ OS (${period})`,
+                `Total de Ordens de Serviço: ${totalOS}`,
+                `Ordens Concluídas: ${concluidas}`,
+                `Itens de Almoxarifado Monitorados: ${almoxarifado.length}`,
+                `Gerado em: ${new Date().toLocaleString('pt-BR')}`
+            ].join('\n');
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = resumo;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            showToast('Relatório Executivo consolidado e copiado para a área de transferência!', 'success');
+        }
+
+        function openSOSModal() {
+            document.getElementById('sosModal').classList.remove('hidden');
+        }
+
+        function closeSOSModal() {
+            document.getElementById('sosModal').classList.add('hidden');
+        }
+
+        // --- 11. SISTEMA DE TOAST HUD ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-slate-950/95 border-emerald-500/60 text-emerald-200 shadow-neon-emerald',
+                warning: 'bg-slate-950/95 border-amber-500/60 text-amber-200',
+                info: 'bg-slate-950/95 border-cyan-500/60 text-cyan-200 shadow-neon-cyan'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-satellite-dish text-cyan-400'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto backdrop-blur-md px-4 py-3 rounded-xl border text-xs font-medium flex items-center gap-2.5 transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
