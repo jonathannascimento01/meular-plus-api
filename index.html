@@ -1,0 +1,13 @@
+const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+const API_CONFIG = {
+    baseUrl: isLocalhost
+        ? 'http://localhost:3333/api/v1'
+        : 'https://SUA-URL-DO-RAILWAY.up.railway.app/api/v1',
+    token: localStorage.getItem('meular_jwt') || '',
+    imovelId: localStorage.getItem('meular_imovel_id') || '',
+    usuarioId: localStorage.getItem('meular_user_id') || '',
+    usuarioNome: localStorage.getItem('meular_user_nome') || 'Jonathan Elias',
+    onlineBackend: false,
+    pollingInterval: null
+};
