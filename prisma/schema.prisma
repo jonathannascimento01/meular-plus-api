@@ -1,0 +1,219 @@
+generator client {
+provider = "prisma-client-js"
+}
+
+datasource db {
+provider = "postgresql"
+url      = env("DATABASE_URL")
+}
+
+// --- ENUMS DE DOMÍNIO ---
+enum PerfilUsuario {
+ADMIN_GESTOR
+TECNICO_CAMPO
+MORADOR_PROPRIETARIO
+}
+
+enum CodigoEspecialidade {
+ELETRICA
+HIDRAULICA
+CIVIL
+CLIMATIZACAO
+}
+
+enum TipoManutencao {
+PREVENTIVA
+CORRETIVA
+EMERGENCIAL_SOS
+}
+
+enum PrioridadeOS {
+BAIXA
+MEDIA
+ALTA
+CRITICA
+}
+
+enum StatusOS {
+ABERTA
+EM_ANDAMENTO
+AGUARDANDO_PECA
+CONCLUIDA
+CANCELADA
+}
+
+// --- 1. USUÁRIOS & MULTITENANCY (CONDOMÍNIO / RESIDÊNCIA) ---
+model Imovel {
+id              String        @id @default(uuid())
+nome            String
+tipo            String
+endereco        String?
+criadoEm        DateTime      @default(now())
+
+usuarios        Usuario[]
+locais          LocalSetor[]
+ativos          AtivoEquipamento[]
+ordensServico   OrdemServico[]
+estoque         AlmoxarifadoItem[]
+tarefasHome     ChecklistResidencial[]
+}
+
+model Usuario {
+id              String         @id @default(uuid())
+imovelId        String
+imovel          Imovel         @relation(fields: [imovelId], references: [id])
+nome            String
+email           String         @unique
+senhaHash       String
+perfil          PerfilUsuario  @default(MORADOR_PROPRIETARIO)
+especialidade   CodigoEspecialidade?
+ativo           Boolean        @default(true)
+criadoEm        DateTime       @default(now())
+
+osAtribuidas    OrdemServico[] @relation("TecnicoResponsavel")
+osSolicitadas   OrdemServico[] @relation("SolicitanteOS")
+}
+
+// --- 2. CATÁLOGO TÉCNICO DE ESPECIALIDADES & SUBCATEGORIAS ---
+model Especialidade {
+id              String                 @id @default(uuid())
+codigo          CodigoEspecialidade    @unique
+nome            String
+icone           String
+corBadge        String
+
+subcategorias   ServicoSubcategoria[]
+ativos          AtivoEquipamento[]
+ordensServico   OrdemServico[]
+}
+
+model ServicoSubcategoria {
+id                String         @id @default(uuid())
+especialidadeId   String
+especialidade     Especialidade  @relation(fields: [especialidadeId], references: [id])
+nome              String
+checklistPadrao   Json
+
+ordensServico     OrdemServico[]
+}
+
+// --- 3. ÁRVORE DE LOCAIS & ATIVOS COM QR CODE ---
+model LocalSetor {
+id              String             @id @default(uuid())
+imovelId        String
+imovel          Imovel             @relation(fields: [imovelId], references: [id])
+nome            String
+pavimento       String?
+
+ativos          AtivoEquipamento[]
+}
+
+model AtivoEquipamento {
+id                String              @id @default(uuid())
+imovelId          String
+imovel            Imovel              @relation(fields: [imovelId], references: [id])
+localId           String
+local             LocalSetor          @relation(fields: [localId], references: [id])
+especialidadeId   String
+especialidade     Especialidade       @relation(fields: [especialidadeId], references: [id])
+
+qrCodeTag         String              @unique
+nome              String
+marca             String?
+modelo            String?
+tensaoNominal     String?
+dataInstalacao    DateTime?
+garantiaAte       DateTime?
+notaFiscalUrl     String?
+manualPdfUrl      String?
+
+ordensServico     OrdemServico[]
+}
+
+// --- 4. ORDENS DE SERVIÇO, CHECKLIST & LAUDO DIGITAL ---
+model OrdemServico {
+id                String               @id @default(uuid())
+codigoSequencial  Int                  @default(autoincrement())
+codigoExibicao    String               @unique
+
+imovelId          String
+imovel            Imovel               @relation(fields: [imovelId], references: [id])
+especialidadeId   String
+especialidade     Especialidade        @relation(fields: [especialidadeId], references: [id])
+subcategoriaId    String
+subcategoria      ServicoSubcategoria  @relation(fields: [subcategoriaId], references: [id])
+ativoId           String?
+ativo             AtivoEquipamento?    @relation(fields: [ativoId], references: [id])
+
+solicitanteId     String
+solicitante       Usuario              @relation("SolicitanteOS", fields: [solicitanteId], references: [id])
+tecnicoId         String?
+tecnico           Usuario?             @relation("TecnicoResponsavel", fields: [tecnicoId], references: [id])
+
+tipo              TipoManutencao
+prioridade        PrioridadeOS         @default(MEDIA)
+status            StatusOS             @default(ABERTA)
+descricao         String
+prazoSla          DateTime?
+fotoEvidenciaUrl  String?
+assinaturaUrl     String?
+laudoPdfUrl       String?
+
+abertaEm          DateTime             @default(now())
+iniciadaEm        DateTime?
+concluidaEm       DateTime?
+
+checklistItens    OSChecklistItem[]
+materiaisUsados   OSMaterialUtilizado[]
+}
+
+model OSChecklistItem {
+id              String        @id @default(uuid())
+osId            String
+os              OrdemServico  @relation(fields: [osId], references: [id], onDelete: Cascade)
+ordem           Int
+descricaoTarefa String
+valorMedido     String?
+conforme        Boolean       @default(false)
+}
+
+// --- 5. ALMOXARIFADO & MOVIMENTAÇÃO TRANSACIONAL ---
+model AlmoxarifadoItem {
+id              String                 @id @default(uuid())
+imovelId        String
+imovel          Imovel                 @relation(fields: [imovelId], references: [id])
+sku             String                 @unique
+categoria       String
+nome            String
+unidade         String
+saldoAtual      Int                    @default(0)
+estoqueMinimo   Int                    @default(2)
+custoUnitario   Decimal                @default(0.00) @db.Decimal(10, 2)
+
+consumosOS      OSMaterialUtilizado[]
+}
+
+model OSMaterialUtilizado {
+id              String            @id @default(uuid())
+osId            String
+os              OrdemServico      @relation(fields: [osId], references: [id], onDelete: Cascade)
+itemId          String
+item            AlmoxarifadoItem  @relation(fields: [itemId], references: [id])
+quantidade      Int
+baixadoEm       DateTime          @default(now())
+}
+
+// --- 6. PROTOCOLO PREVENTIVO RESIDENCIAL (MEULAR+ HOME) ---
+model ChecklistResidencial {
+id              String               @id @default(uuid())
+imovelId        String
+imovel          Imovel               @relation(fields: [imovelId], references: [id])
+area            CodigoEspecialidade
+periodicidade   String
+titulo          String
+descricao       String
+insightDica     String
+concluido       Boolean              @default(false)
+ultimaExecucao  DateTime?
+proximaExecucao DateTime?
+}
