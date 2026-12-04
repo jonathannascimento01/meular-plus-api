@@ -84,85 +84,120 @@
 <body class="text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
 
     <!-- ===================================================================== -->
-    <!-- TELA 0: TELA DE APRESENTAÇÃO / SPLASH SCREEN MEULAR+ OS               -->
+    <!-- TELA 0: TELA DE APRESENTAÇÃO / LOGIN & CADASTRO MEULAR+ OS            -->
     <!-- ===================================================================== -->
     <section id="viewSplash" class="fixed inset-0 z-50 bg-[#050811] flex flex-col items-center justify-center p-6 overflow-y-auto">
         <div class="absolute top-1/4 left-1/4 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="relative max-w-2xl w-full hud-card rounded-3xl p-8 sm:p-10 text-center shadow-neon-cyan border border-cyan-500/30 space-y-6">
+        <div class="relative max-w-2xl w-full hud-card rounded-3xl p-6 sm:p-9 text-center shadow-neon-cyan border border-cyan-500/30 space-y-5 my-auto">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-300">
                 <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
                 <span>Plataforma Inteligente de Gestão & Manutenção</span>
             </div>
 
             <div class="flex flex-col items-center">
-                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center text-slate-950 shadow-neon-cyan border border-cyan-200/60 mb-4">
-                    <i class="fa-solid fa-house-shield text-4xl"></i>
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center text-slate-950 shadow-neon-cyan border border-cyan-200/60 mb-3">
+                    <i class="fa-solid fa-house-shield text-3xl"></i>
                 </div>
-                <h1 class="font-display text-3xl sm:text-5xl font-black tracking-wider text-white">
+                <h1 class="font-display text-3xl sm:text-4xl font-black tracking-wider text-white">
                     MEULAR<span class="text-cyan-400">+</span> <span class="text-lg sm:text-2xl font-bold text-slate-400">OS</span>
                 </h1>
-                <p class="text-sm sm:text-base text-cyan-300 font-medium mt-2">
+                <p class="text-xs sm:text-sm text-cyan-300 font-medium mt-1.5">
                     Tecnologia para proteger o que realmente importa: o seu lar e o seu patrimônio.
                 </p>
             </div>
 
-            <!-- Resumo das 3 Telas Principais -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left pt-2">
-                <div class="bg-slate-950/80 border border-slate-800 p-3.5 rounded-2xl">
-                    <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-2">
-                        <i class="fa-solid fa-grid-2"></i>
+            <!-- Caixa de Autenticação & Cadastro (Abas Entrar / Criar Conta) -->
+            <div class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 text-left space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <!-- Seletor de Abas Login / Cadastro -->
+                    <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <button type="button" id="tabAuthLogin" onclick="switchAuthTab('login')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 shadow-neon-cyan transition">
+                            <i class="fa-solid fa-right-to-bracket mr-1"></i> Entrar
+                        </button>
+                        <button type="button" id="tabAuthRegister" onclick="switchAuthTab('register')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                            <i class="fa-solid fa-user-plus mr-1"></i> Criar Conta
+                        </button>
                     </div>
-                    <h3 class="font-display text-xs font-bold text-white">1. Comando Central</h3>
-                    <p class="text-[11px] text-slate-400 mt-1">Ordens de serviço, elétrica, hidráulica, civil e estoque.</p>
+                    <span id="loginApiBadge" class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">API CLOUD</span>
                 </div>
 
-                <div class="bg-slate-950/80 border border-slate-800 p-3.5 rounded-2xl">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-2">
-                        <i class="fa-solid fa-house-signal"></i>
+                <!-- FORMULÁRIO 1: LOGIN EXISTENTE -->
+                <form id="loginForm" onsubmit="handleRealLogin(event)" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">E-mail de Acesso</label>
+                            <input id="loginEmail" type="email" value="jonathan@meularplus.com.br" required class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Senha</label>
+                            <input id="loginSenha" type="password" value="meular2026" required class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
+                        </div>
                     </div>
-                    <h3 class="font-display text-xs font-bold text-white">2. MeuLar+ Home</h3>
-                    <p class="text-[11px] text-slate-400 mt-1">Prevenção residencial, scanner QR e lista de compras.</p>
-                </div>
+                    <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                        <button type="submit" id="btnRealLogin" class="w-full sm:flex-1 py-3 px-6 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-display font-extrabold text-xs tracking-wider rounded-xl shadow-neon-cyan flex items-center justify-center gap-2 transition transform active:scale-95">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>AUTENTICAR & ENTRAR NA API</span>
+                        </button>
+                        <button type="button" onclick="enterApp('desktop')" class="w-full sm:w-auto px-4 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-xs rounded-xl transition" title="Entrar sem backend rodando">
+                            Modo Demo
+                        </button>
+                    </div>
+                </form>
 
-                <div class="bg-slate-950/80 border border-slate-800 p-3.5 rounded-2xl">
-                    <div class="w-8 h-8 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center mb-2">
-                        <i class="fa-solid fa-chart-pie"></i>
+                <!-- FORMULÁRIO 2: CADASTRO DE NOVO USUÁRIO -->
+                <form id="registerForm" onsubmit="handleRealRegister(event)" class="hidden space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Nome Completo *</label>
+                            <input id="regNome" type="text" required placeholder="Ex: Carlos Eduardo" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Perfil de Acesso *</label>
+                            <select id="regPerfil" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
+                                <option value="MORADOR_PROPRIETARIO">🏠 Morador / Proprietário</option>
+                                <option value="TECNICO_CAMPO">🛠️ Técnico de Campo</option>
+                                <option value="ADMIN_GESTOR">🏢 Síndico / Gestor Predial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">E-mail *</label>
+                            <input id="regEmail" type="email" required placeholder="seuemail@dominio.com" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Criar Senha (mín. 6 dígitos) *</label>
+                            <input id="regSenha" type="password" minlength="6" required placeholder="••••••" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                        </div>
                     </div>
-                    <h3 class="font-display text-xs font-bold text-white">3. Relatórios & BI</h3>
-                    <p class="text-[11px] text-slate-400 mt-1">Indicadores de SLA, custos por área e laudos executivos.</p>
-                </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Nome da Residência ou Condomínio (Opcional)</label>
+                        <input id="regImovel" type="text" placeholder="Deixe vazio para vincular ao ecossistema principal ou digite o nome do seu imóvel" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div class="pt-1">
+                        <button type="submit" id="btnRealRegister" class="w-full py-3 px-6 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-display font-extrabold text-xs tracking-wider rounded-xl shadow-neon-emerald flex items-center justify-center gap-2 transition transform active:scale-95">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span>FINALIZAR CADASTRO & ACESSAR SISTEMA</span>
+                        </button>
+                    </div>
+                </form>
             </div>
 
-            <!-- Formulário de Autenticação Real (JWT + Fastify API) -->
-            <form id="loginForm" onsubmit="handleRealLogin(event)" class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-4 text-left space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-400">
-                        <i class="fa-solid fa-key mr-1"></i>Autenticação API REST (JWT)
-                    </span>
-                    <span id="loginApiBadge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">API CLOUD</span>
+            <!-- Resumo das 3 Telas Principais -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+                <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-2xl">
+                    <h3 class="font-display text-[11px] font-bold text-cyan-300"><i class="fa-solid fa-grid-2 mr-1"></i> 1. Comando Central</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Ordens de serviço, elétrica, hidráulica, civil e estoque.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">E-mail Corporativo / Gestor</label>
-                        <input id="loginEmail" type="email" value="jonathan@meularplus.com.br" required class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Senha de Acesso</label>
-                        <input id="loginSenha" type="password" value="meular2026" required class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:border-cyan-400 focus:outline-none">
-                    </div>
+                <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-2xl">
+                    <h3 class="font-display text-[11px] font-bold text-emerald-300"><i class="fa-solid fa-house-signal mr-1"></i> 2. MeuLar+ Home</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Prevenção residencial, scanner QR e lista de compras.</p>
                 </div>
-                <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5">
-                    <button type="submit" id="btnRealLogin" class="w-full sm:flex-1 py-3 px-6 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-display font-extrabold text-xs tracking-wider rounded-xl shadow-neon-cyan flex items-center justify-center gap-2 transition transform active:scale-95">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>AUTENTICAR & ENTRAR NA API</span>
-                    </button>
-                    <button type="button" onclick="enterApp('desktop')" class="w-full sm:w-auto px-4 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-xs rounded-xl transition" title="Entrar sem backend rodando">
-                        Modo Offline / Demo
-                    </button>
+                <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-2xl">
+                    <h3 class="font-display text-[11px] font-bold text-purple-300"><i class="fa-solid fa-chart-pie mr-1"></i> 3. Relatórios & BI</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Indicadores de SLA, estoque e laudos executivos.</p>
                 </div>
-            </form>
+            </div>
 
             <p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">
                 Idealizado por Jonathan Elias • PCM, Gestão de Ativos & Tecnologia
@@ -171,12 +206,12 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- BARRA SUPERIOR HUD (NAVEGAÇÃO ENXUTA EM 3 TELAS + APRESENTAÇÃO)       -->
+    <!-- BARRA SUPERIOR HUD (NAVEGAÇÃO ENXUTA EM 3 TELAS + USUÁRIO LOGADO)     -->
     <!-- ===================================================================== -->
     <header class="bg-[#070c18]/90 backdrop-blur-xl border-b border-cyan-500/20 sticky top-0 z-30 shadow-hud">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <!-- Logo e Botão para Voltar à Apresentação -->
-            <div onclick="openSplashScreen()" title="Voltar para Tela de Apresentação" class="flex items-center gap-3 cursor-pointer group">
+            <div onclick="openSplashScreen()" title="Voltar para Tela de Login / Cadastro" class="flex items-center gap-3 cursor-pointer group">
                 <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center text-slate-950 shadow-neon-cyan border border-cyan-300/50 group-hover:scale-105 transition">
                     <i class="fa-solid fa-house-shield text-lg"></i>
                     <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-cyan-300 animate-ping"></span>
@@ -186,7 +221,7 @@
                         <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-white">MEULAR<span class="text-cyan-400">+</span></span>
                         <span class="hidden sm:inline-block font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">OS v4.0</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 hidden sm:block tracking-wide">Clique no logo para ver a abertura</p>
+                    <p id="headerUserSubtitle" class="text-[11px] text-slate-400 hidden sm:block tracking-wide">Usuário: Jonathan Elias</p>
                 </div>
             </div>
 
@@ -206,7 +241,7 @@
                 </button>
             </nav>
 
-            <!-- Status de Telemetria / Modo Offline -->
+            <!-- Status de Telemetria / Sair -->
             <div class="flex items-center gap-2">
                 <button id="btnSyncNow" onclick="sincronizarDadosEmTempoReal()" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-slate-900 text-slate-300 border border-slate-700 hover:border-cyan-400 hover:text-cyan-300 transition" title="Sincronizar agora com PostgreSQL">
                     <i id="syncSpinnerIcon" class="fa-solid fa-arrows-rotate"></i>
@@ -216,9 +251,9 @@
                     <i class="fa-solid fa-server"></i>
                     <span id="apiModeLabel" class="hidden md:inline">API: VERIFICANDO...</span>
                 </button>
-                <button id="btnOfflineToggle" onclick="toggleOfflineMode()" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 shadow-neon-emerald transition">
-                    <span id="offlineDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span id="offlineLabel" class="hidden sm:inline">ONLINE</span>
+                <button onclick="logoutUsuario()" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5 bg-slate-900 text-slate-300 border border-slate-700 hover:border-rose-500/50 hover:text-rose-300 transition" title="Sair / Trocar Conta">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">SAIR</span>
                 </button>
             </div>
         </div>
@@ -364,7 +399,6 @@
     <!-- VISÃO 2: MODO "MEULAR+ HOME & CAMPO" (RESIDENCIAL + QR SCANNER)       -->
     <!-- ===================================================================== -->
     <section id="viewResidencial" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <!-- Cabeçalho MeuLar+ & Botão SOS -->
         <div class="hud-card p-6 rounded-2xl shadow-hud relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-cyan-500/30">
             <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
             <div>
@@ -422,12 +456,10 @@
 
         <!-- Grid Principal: Lista Preventiva Doméstica + Gerador de Lista de Compras -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Coluna 1 e 2: Cards de Manutenção Doméstica -->
             <div id="homeTasksGrid" class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Renderizado via JS -->
             </div>
 
-            <!-- Coluna 3: Gerador Automático de Lista de Compras -->
             <div class="hud-card rounded-2xl shadow-hud p-5 flex flex-col justify-between h-fit sticky top-20 border-cyan-500/25">
                 <div class="space-y-4">
                     <div class="border-b border-slate-800 pb-3">
@@ -473,7 +505,6 @@
     <!-- VISÃO 3: RELATÓRIOS GERENCIAIS & INDICADORES DE PERFORMANCE (BI)      -->
     <!-- ===================================================================== -->
     <section id="viewRelatorios" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <!-- Cabeçalho da Tela de Relatórios -->
         <div class="hud-card p-6 rounded-2xl shadow-hud flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-cyan-500/30">
             <div>
                 <div class="flex items-center gap-2">
@@ -497,7 +528,6 @@
             </div>
         </div>
 
-        <!-- KPIs Consolidados de Relatório -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="hud-card p-5 rounded-2xl shadow-hud">
                 <p class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">Total de OS no Período</p>
@@ -521,7 +551,6 @@
             </div>
         </div>
 
-        <!-- Gráficos Visuais (Barras por Especialidade + Status de Almoxarifado) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="hud-card p-6 rounded-2xl shadow-hud space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -550,7 +579,6 @@
             </div>
         </div>
 
-        <!-- Tabela Analítica de Histórico para Relatório -->
         <div class="hud-card rounded-2xl shadow-hud overflow-hidden">
             <div class="px-6 py-4 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
                 <h3 class="font-display text-sm font-bold text-white">Detalhamento Analítico das Ordens de Serviço</h3>
@@ -596,7 +624,6 @@
                 </button>
             </div>
 
-            <!-- Área Imprimível do Laudo -->
             <div id="laudoPrintableArea" class="flex-1 overflow-y-auto p-6 bg-white text-slate-900 space-y-5 text-xs">
                 <div class="flex items-start justify-between border-b-2 border-slate-900 pb-4">
                     <div>
@@ -909,8 +936,6 @@
     <script>
         // --- 0. DETECÇÃO AUTOMÁTICA LOCALHOST VS PRODUÇÃO (RAILWAY / VERCEL) ---
         const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
-
-        // Substitua 'https://meular-plus-os-api-production.up.railway.app/api/v1' pela URL real do seu Railway quando publicar
         const PRODUCTION_API_URL = 'https://meular-plus-api-production.up.railway.app/api/v1';
 
         const API_CONFIG = {
@@ -922,6 +947,126 @@
             onlineBackend: false,
             pollingInterval: null
         };
+
+        function switchAuthTab(mode) {
+            const tabLogin = document.getElementById('tabAuthLogin');
+            const tabRegister = document.getElementById('tabAuthRegister');
+            const formLogin = document.getElementById('loginForm');
+            const formRegister = document.getElementById('registerForm');
+
+            if (mode === 'login') {
+                tabLogin.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 shadow-neon-cyan transition';
+                tabRegister.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+                formLogin.classList.remove('hidden');
+                formRegister.classList.add('hidden');
+            } else {
+                tabRegister.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 text-slate-950 shadow-neon-emerald transition';
+                tabLogin.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+                formRegister.classList.remove('hidden');
+                formLogin.classList.add('hidden');
+            }
+        }
+
+        function salvarSessaoEEntrar(data, mensagemBoasVindas) {
+            API_CONFIG.token = data.token;
+            API_CONFIG.imovelId = data.usuario.imovel.id;
+            API_CONFIG.usuarioId = data.usuario.id;
+            API_CONFIG.usuarioNome = data.usuario.nome;
+            API_CONFIG.onlineBackend = true;
+
+            localStorage.setItem('meular_jwt', data.token);
+            localStorage.setItem('meular_imovel_id', data.usuario.imovel.id);
+            localStorage.setItem('meular_user_id', data.usuario.id);
+            localStorage.setItem('meular_user_nome', data.usuario.nome);
+
+            const subtitleEl = document.getElementById('headerUserSubtitle');
+            if (subtitleEl) subtitleEl.textContent = `Operador: ${data.usuario.nome}`;
+
+            updateApiStatusBadge(true, 'API: TEMPO REAL');
+            showToast(mensagemBoasVindas, 'success');
+        }
+
+        function logoutUsuario() {
+            localStorage.removeItem('meular_jwt');
+            localStorage.removeItem('meular_imovel_id');
+            localStorage.removeItem('meular_user_id');
+            localStorage.removeItem('meular_user_nome');
+            API_CONFIG.token = '';
+            API_CONFIG.onlineBackend = false;
+            if (API_CONFIG.pollingInterval) clearInterval(API_CONFIG.pollingInterval);
+            openSplashScreen();
+            showToast('Sessão encerrada com segurança.', 'info');
+        }
+
+        async function handleRealRegister(e) {
+            e.preventDefault();
+            const nome = document.getElementById('regNome').value.trim();
+            const perfil = document.getElementById('regPerfil').value;
+            const email = document.getElementById('regEmail').value.trim();
+            const senha = document.getElementById('regSenha').value;
+            const nomeImovel = document.getElementById('regImovel').value.trim();
+            const btn = document.getElementById('btnRealRegister');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>CRIANDO CONTA NO POSTGRESQL...</span>';
+
+            try {
+                const res = await fetch(`${API_CONFIG.baseUrl}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha, perfil, nomeImovel })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || 'Não foi possível concluir o cadastro.');
+                }
+
+                salvarSessaoEEntrar(data, `Conta criada com sucesso! Bem-vindo(a), ${data.usuario.nome}!`);
+                await sincronizarDadosEmTempoReal(true);
+                iniciarPollingTempoReal();
+                enterApp('desktop');
+            } catch (err) {
+                showToast(`Erro no cadastro: ${err.message}`, 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-user-check"></i> <span>FINALIZAR CADASTRO & ACESSAR SISTEMA</span>';
+            }
+        }
+
+        async function handleRealLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const senha = document.getElementById('loginSenha').value;
+            const btn = document.getElementById('btnRealLogin');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>CONECTANDO AO POSTGRESQL...</span>';
+
+            try {
+                const res = await fetch(`${API_CONFIG.baseUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || 'Falha na autenticação.');
+                }
+
+                salvarSessaoEEntrar(data, `Bem-vindo, ${data.usuario.nome}! Sincronizando banco de dados...`);
+                await sincronizarDadosEmTempoReal();
+                iniciarPollingTempoReal();
+                enterApp('desktop');
+            } catch (err) {
+                showToast(`Erro no login: ${err.message}`, 'warning');
+                updateApiStatusBadge(false, 'API: ERRO LOGIN');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span>AUTENTICAR & ENTRAR NA API</span>';
+            }
+        }
 
         async function apiRequest(endpoint, options = {}) {
             if (isOffline) return null;
@@ -961,63 +1106,16 @@
                 if (label) label.textContent = customText || 'API: TEMPO REAL';
                 if (badgeSplash) {
                     badgeSplash.textContent = 'ONLINE • POSTGRESQL';
-                    badgeSplash.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+                    badgeSplash.className = 'font-mono text-[10px] px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
                 }
                 if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition';
             } else {
                 if (label) label.textContent = customText || 'API: DEMO LOCAL';
                 if (badgeSplash) {
-                    badgeSplash.textContent = 'MODO DEMO / OFFLINE';
-                    badgeSplash.className = 'font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40';
+                    badgeSplash.textContent = 'CLOUD CONECTADO';
+                    badgeSplash.className = 'font-mono text-[10px] px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/30';
                 }
                 if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 transition';
-            }
-        }
-
-        async function handleRealLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim();
-            const senha = document.getElementById('loginSenha').value;
-            const btn = document.getElementById('btnRealLogin');
-
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>CONECTANDO AO POSTGRESQL...</span>';
-
-            try {
-                const res = await fetch(`${API_CONFIG.baseUrl}/auth/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, senha })
-                });
-
-                const data = await res.json();
-                if (!res.ok) {
-                    throw new Error(data.error || 'Falha na autenticação.');
-                }
-
-                API_CONFIG.token = data.token;
-                API_CONFIG.imovelId = data.usuario.imovel.id;
-                API_CONFIG.usuarioId = data.usuario.id;
-                API_CONFIG.usuarioNome = data.usuario.nome;
-                API_CONFIG.onlineBackend = true;
-
-                localStorage.setItem('meular_jwt', data.token);
-                localStorage.setItem('meular_imovel_id', data.usuario.imovel.id);
-                localStorage.setItem('meular_user_id', data.usuario.id);
-                localStorage.setItem('meular_user_nome', data.usuario.nome);
-
-                updateApiStatusBadge(true, 'API: JWT ATIVO');
-                showToast(`Bem-vindo, ${data.usuario.nome}! Sincronizando banco de dados...`, 'success');
-
-                await sincronizarDadosEmTempoReal();
-                iniciarPollingTempoReal();
-                enterApp('desktop');
-            } catch (err) {
-                showToast(`API indisponível (${err.message}). Você pode clicar em "Modo Offline / Demo" para explorar!`, 'warning');
-                updateApiStatusBadge(false, 'API: INACESSÍVEL');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span>AUTENTICAR & ENTRAR NA API</span>';
             }
         }
 
@@ -1114,21 +1212,10 @@
 
         async function testarConexaoBackend() {
             try {
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 2000);
-                const res = await fetch(`${API_CONFIG.baseUrl}/relatorios/bi?imovelId=${API_CONFIG.imovelId || 'test'}`, {
-                    headers: API_CONFIG.token ? { Authorization: `Bearer ${API_CONFIG.token}` } : {},
-                    signal: controller.signal
-                });
-                clearTimeout(timeout);
+                const healthUrl = API_CONFIG.baseUrl.replace('/api/v1', '/health');
+                const res = await fetch(healthUrl);
                 if (res.ok) {
-                    API_CONFIG.onlineBackend = true;
-                    updateApiStatusBadge(true, 'API: TEMPO REAL');
-                    await sincronizarDadosEmTempoReal();
-                    return;
-                } else if (res.status === 401) {
-                    updateApiStatusBadge(false, 'FAÇA LOGIN JWT');
-                    return;
+                    updateApiStatusBadge(Boolean(API_CONFIG.token), API_CONFIG.token ? 'API: TEMPO REAL' : 'CLOUD ONLINE');
                 }
             } catch (e) {
                 API_CONFIG.onlineBackend = false;
@@ -1466,6 +1553,9 @@
             renderReportsView();
             initSignatureCanvas();
 
+            const subtitleEl = document.getElementById('headerUserSubtitle');
+            if (subtitleEl) subtitleEl.textContent = `Operador: ${API_CONFIG.usuarioNome}`;
+
             if (API_CONFIG.token && API_CONFIG.imovelId) {
                 const check = await apiRequest(`/ordens-servico?imovelId=${API_CONFIG.imovelId}`);
                 if (Array.isArray(check)) {
@@ -1499,7 +1589,6 @@
             `).join('');
         }
 
-        // --- NAVEGAÇÃO ENTRE AS 3 TELAS PRINCIPAIS ---
         function switchMainView(view) {
             const views = ['desktop', 'residencial', 'relatorios'];
             views.forEach(v => {
@@ -2306,25 +2395,6 @@
             document.body.removeChild(tempArea);
 
             showToast('Relatório Executivo consolidado e copiado para a área de transferência!', 'success');
-        }
-
-        function toggleOfflineMode() {
-            isOffline = !isOffline;
-            const btn = document.getElementById('btnOfflineToggle');
-            const dot = document.getElementById('offlineDot');
-            const label = document.getElementById('offlineLabel');
-
-            if (isOffline) {
-                btn.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-amber-500/15 text-amber-300 border border-amber-500/40 transition';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                label.textContent = 'OFFLINE';
-                showToast('Modo Offline ativado. Telemetria armazenada em cache local.', 'warning');
-            } else {
-                btn.className = 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-2 bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 shadow-neon-emerald transition';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-                label.textContent = 'ONLINE';
-                showToast('Conexão restabelecida! Dados sincronizados.', 'success');
-            }
         }
 
         function openSOSModal() {
