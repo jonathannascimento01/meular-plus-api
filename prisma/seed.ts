@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import { PrismaClient, CodigoEspecialidade, PerfilUsuario } from '@prisma/client';
 
 const prisma = new PrismaClient();
@@ -5,7 +6,6 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Iniciando seed do banco de dados MeuLar+ OS...');
 
-  // Evita duplicar dados se o seed rodar novamente no Railway
   const usuarioExistente = await prisma.usuario.findUnique({
     where: { email: 'jonathan@meularplus.com.br' }
   });
@@ -24,13 +24,14 @@ async function main() {
     }
   });
 
-  // 2. Criar Usuário Gestor / Fundador
+  // 2. Criar Usuário Gestor / Fundador com hash bcrypt real
+  const senhaHash = await bcrypt.hash('meular2026', 10);
   const admin = await prisma.usuario.create({
     data: {
       imovelId: imovel.id,
       nome: 'Jonathan Elias Nascimento Silva',
       email: 'jonathan@meularplus.com.br',
-      senhaHash: '$2b$10$hash_seguro_exemplo',
+      senhaHash,
       perfil: PerfilUsuario.ADMIN_GESTOR
     }
   });
@@ -82,7 +83,7 @@ async function main() {
     include: { subcategorias: true }
   });
 
-  const espHidraulica = await prisma.especialidade.create({
+  await prisma.especialidade.create({
     data: {
       codigo: CodigoEspecialidade.HIDRAULICA,
       nome: 'Hidráulica',

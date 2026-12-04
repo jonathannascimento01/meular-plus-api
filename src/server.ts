@@ -1,7 +1,8 @@
 import Fastify, { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import cors from '@fastify/cors';
 import jwt from '@fastify/jwt';
-import { PrismaClient } from '@prisma/client';
+import bcrypt from 'bcryptjs';
+import { PrismaClient, PerfilUsuario } from '@prisma/client';
 import { OrdemServicoService } from './services/OrdemServicoService';
 
 const prisma = new PrismaClient();
@@ -26,7 +27,77 @@ export async function buildServer(): Promise<FastifyInstance> {
   // Healthcheck para o Railway
   app.get('/health', async () => ({ status: 'ok', service: 'meular-plus-os-api' }));
 
-  // 1. Autenticação
+  // 1A. Cadastro de Novo Usuário (Com Hash Bcrypt)
+  app.post('/api/v1/auth/register', async (request, reply) => {
+    const { nome, email, senha, perfil, nomeImovel } = request.body as {
+      nome: string;
+      email: string;
+      senha: string;
+      perfil?: PerfilUsuario;
+      nomeImovel?: string;
+    };
+
+    if (!nome || !email || !senha) {
+      return reply.status(400).send({ error: 'Nome, e-mail e senha são obrigatórios.' });
+    }
+
+    if (senha.length < 6) {
+      return reply.status(400).send({ error: 'A senha deve ter no mínimo 6 caracteres.' });
+    }
+
+    const emailNormalizado = email.trim().toLowerCase();
+    const usuarioExistente = await prisma.usuario.findUnique({
+      where: { email: emailNormalizado }
+    });
+
+    if (usuarioExistente) {
+      return reply.status(409).send({ error: 'Este e-mail já está cadastrado no MeuLar+ OS.' });
+    }
+
+    // Vincula ao imóvel principal existente ou cria um novo imóvel se informado
+    let imovel = await prisma.imovel.findFirst();
+    if (!imovel || (nomeImovel && nomeImovel.trim().length > 0)) {
+      imovel = await prisma.imovel.create({
+        data: {
+          nome: nomeImovel?.trim() || `Residência de ${nome.trim()}`,
+          tipo: 'RESIDENCIAL_MEULAR'
+        }
+      });
+    }
+
+    const senhaHash = await bcrypt.hash(senha, 10);
+
+    const novoUsuario = await prisma.usuario.create({
+      data: {
+        imovelId: imovel.id,
+        nome: nome.trim(),
+        email: emailNormalizado,
+        senhaHash,
+        perfil: perfil || PerfilUsuario.MORADOR_PROPRIETARIO
+      },
+      include: { imovel: true }
+    });
+
+    const token = app.jwt.sign({
+      sub: novoUsuario.id,
+      imovelId: novoUsuario.imovelId,
+      perfil: novoUsuario.perfil,
+      nome: novoUsuario.nome
+    });
+
+    return reply.status(201).send({
+      token,
+      usuario: {
+        id: novoUsuario.id,
+        nome: novoUsuario.nome,
+        email: novoUsuario.email,
+        perfil: novoUsuario.perfil,
+        imovel: novoUsuario.imovel
+      }
+    });
+  });
+
+  // 1B. Autenticação (Login com validação Bcrypt)
   app.post('/api/v1/auth/login', async (request, reply) => {
     const { email, senha } = request.body as { email: string; senha: string };
 
@@ -35,12 +106,21 @@ export async function buildServer(): Promise<FastifyInstance> {
     }
 
     const usuario = await prisma.usuario.findUnique({
-      where: { email },
+      where: { email: email.trim().toLowerCase() },
       include: { imovel: true }
     });
 
     if (!usuario || !usuario.ativo) {
       return reply.status(401).send({ error: 'Credenciais inválidas ou usuário inativo.' });
+    }
+
+    // Valida senha com bcrypt (mantendo compatibilidade caso haja seed legado)
+    const senhaValida = usuario.senhaHash.startsWith('$2')
+      ? await bcrypt.compare(senha, usuario.senhaHash)
+      : senha === 'meular2026';
+
+    if (!senhaValida) {
+      return reply.status(401).send({ error: 'E-mail ou senha incorretos.' });
     }
 
     const token = app.jwt.sign({
