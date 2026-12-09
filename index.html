@@ -48,17 +48,20 @@
 
         /* Degradê Esmeralda Profundo da Referência */
         .emerald-hero-gradient {
-            background: linear-gradient(135deg, #16422B 0%, #245F3F 55%, #377D55 100%);
+            background-color: #16422B;
+            background-image: linear-gradient(135deg, #16422B 0%, #245F3F 55%, #377D55 100%);
         }
         .emerald-nav-gradient {
-            background: linear-gradient(90deg, #16422B 0%, #276B46 100%);
+            background-color: #16422B;
+            background-image: linear-gradient(90deg, #16422B 0%, #276B46 100%);
         }
         .emerald-card-dark {
-            background: radial-gradient(circle at top right, #286A46 0%, #143A26 60%, #0D2719 100%);
+            background-color: #143A26;
+            background-image: radial-gradient(circle at top right, #286A46 0%, #143A26 60%, #0D2719 100%);
         }
 
-        /* Padrão geométrico sutil de quadrados nos cartões KPI */
-        .kpi-grid-pattern {
+        /* Padrão geométrico sutil de quadrados nos cartões KPI (camada sobreposta) */
+        .kpi-grid-overlay {
             background-image:
                 linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
@@ -107,7 +110,8 @@
         <div class="w-full max-w-5xl bg-white rounded-[2rem] shadow-card border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
             <!-- Coluna Esquerda: Identidade Institucional Emerald SaaS -->
-            <div class="lg:col-span-5 emerald-hero-gradient text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden kpi-grid-pattern">
+            <div class="lg:col-span-5 emerald-hero-gradient text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute inset-0 kpi-grid-overlay pointer-events-none"></div>
                 <div class="relative z-10">
                     <!-- Logo MeuLar+ -->
                     <div class="flex items-center justify-between">
@@ -439,13 +443,19 @@
                 <!-- LINHA 1: 4 CARTÕES KPI -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
                     <!-- KPI 1: Destaque Verde-Esmeralda (SLA Cumprido) -->
-                    <div onclick="navigateModule('bi')" class="emerald-hero-gradient kpi-grid-pattern rounded-3xl p-6 text-white shadow-emerald-glow cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px]">
-                        <div class="flex items-center justify-between">
+                    <div onclick="navigateModule('bi')" class="emerald-hero-gradient rounded-3xl p-6 text-white shadow-emerald-glow cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px] relative overflow-hidden">
+                        <div class="absolute inset-0 kpi-grid-overlay pointer-events-none"></div>
+                        <div class="relative z-10 flex items-center justify-between">
                             <span class="text-sm font-medium text-emerald-100">SLA Cumprido</span>
                             <span class="w-9 h-9 rounded-full bg-white text-forest-950 flex items-center justify-center text-xs shadow-xs">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </span>
                         </div>
+                        <div class="relative z-10 my-2">
+                            <span id="kpiSlaValor" class="font-display text-4xl font-extrabold tracking-tight">92%</span>
+                        </div>
+                        <p class="relative z-10 text-xs text-emerald-100/85">184 de 200 chamados no prazo</p>
+                    </div>
                         <div class="my-2">
                             <span id="kpiSlaValor" class="font-display text-4xl font-extrabold tracking-tight">92%</span>
                         </div>
@@ -788,13 +798,14 @@
             <!-- MÓDULO 3: MANUTENÇÃO PREVENTIVA                                 -->
             <!-- =============================================================== -->
             <section id="module-preventiva" class="module-view hidden px-5 sm:px-8 pb-8 space-y-5">
-                <div class="emerald-hero-gradient kpi-grid-pattern rounded-3xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
+                <div class="emerald-hero-gradient rounded-3xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+                    <div class="absolute inset-0 kpi-grid-overlay pointer-events-none"></div>
+                    <div class="relative z-10">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-[#7CE0A8]">Plano Anual de Conservação</span>
                         <h2 class="font-display text-xl font-bold mt-1">Cronograma de Manutenção Preventiva</h2>
                         <p class="text-xs text-emerald-100/85 mt-1">Rotinas periódicas obrigatórias (NBR 5674) para elevadores, bombas, quadros elétricos e reservatórios.</p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="relative z-10 flex flex-wrap gap-2">
                         <button onclick="filterHomeTasks('TODAS')" class="px-3.5 py-2 rounded-xl bg-white text-forest-950 font-bold text-xs">Todas</button>
                         <button onclick="filterHomeTasks('ELETRICA')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">Elétrica</button>
                         <button onclick="filterHomeTasks('HIDRAULICA')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">Hidráulica</button>
@@ -809,13 +820,14 @@
             <!-- MÓDULO 3B: CATÁLOGO PADRONIZADO DE SERVIÇOS & GERADOR PREVENTIVO -->
             <!-- =============================================================== -->
             <section id="module-catalogo" class="module-view hidden px-5 sm:px-8 pb-8 space-y-6">
-                <div class="emerald-hero-gradient kpi-grid-pattern rounded-3xl p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
+                <div class="emerald-hero-gradient rounded-3xl p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
+                    <div class="absolute inset-0 kpi-grid-overlay pointer-events-none"></div>
+                    <div class="relative z-10">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-[#7CE0A8]">Biblioteca Técnica Padronizada • 60 Serviços Core + 6 Especialidades Complementares</span>
                         <h2 class="font-display text-xl font-bold mt-1">Cadastro Mestre de Serviços Condominiais</h2>
                         <p class="text-xs text-emerald-100/85 mt-1">Base padronizada para abertura de OS, checklists técnicos, evidências antes/depois e periodicidades parametrizadas conforme projeto, fabricante e legislação.</p>
                     </div>
-                    <button onclick="openNewOSModal()" class="px-4 py-2.5 bg-white text-forest-950 font-display font-bold text-xs rounded-xl shadow-xs hover:bg-emerald-50 transition whitespace-nowrap">
+                    <button onclick="openNewOSModal()" class="relative z-10 px-4 py-2.5 bg-white text-forest-950 font-display font-bold text-xs rounded-xl shadow-xs hover:bg-emerald-50 transition whitespace-nowrap">
                         + Abrir OS pelo Catálogo
                     </button>
                 </div>
