@@ -125,7 +125,7 @@
                             </div>
                         </div>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono text-emerald-100">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#7CE0A8] animate-pulse"></span>PCM & SAAS
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#7CE0A8] animate-pulse"></span>PCM & IA
                         </span>
                     </div>
 
@@ -134,7 +134,7 @@
                             Tecnologia, Processos, Pessoas e Resultados.
                         </h1>
                         <p class="text-xs sm:text-[13px] text-emerald-100/90 mt-2.5 leading-relaxed italic border-l-2 border-[#7CE0A8] pl-3">
-                            "Transformando experiência em Planejamento e Controle da Manutenção (PCM), Automação e Análise de Dados em inteligência para proteger patrimônios."
+                            "Transformando experiência em Planejamento e Controle da Manutenção (PCM), Confiabilidade de Ativos e Inteligência Artificial em decisões para proteger patrimônios."
                         </p>
                     </div>
 
@@ -151,13 +151,13 @@
                                 <span class="font-mono text-[9px] uppercase tracking-wider text-[#7CE0A8] font-bold block">Idealizador & Product Builder</span>
                                 <h2 class="font-display font-bold text-sm text-white truncate">Jonathan Nascimento</h2>
                                 <p class="text-[11px] text-emerald-100/85 leading-snug mt-0.5">
-                                    Especialista em PCM, Gestão de Ativos, SAP, Automação & Transformação Digital
+                                    Especialista em PCM, Confiabilidade, Gestão de Ativos, SAP & IA
                                 </p>
                             </div>
                         </div>
 
                         <p class="text-[11px] text-emerald-50/85 leading-relaxed">
-                            Sólida trajetória liderando processos corporativos, confiabilidade operacional, indicadores de manutenção (MTTR/MTBF/SLA) e soluções digitais orientadas a dados — <strong class="text-white">sempre evoluindo</strong>.
+                            Sólida trajetória unindo engenharia de manutenção, confiabilidade operacional (MTTR/MTBF/SLA), governança de ativos e automação inteligente — <strong class="text-white">sempre evoluindo</strong>.
                         </p>
 
                         <a href="https://www.linkedin.com/in/jonathan-nascimento-11504131/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-white text-forest-950 hover:bg-emerald-50 font-display font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition">
@@ -169,7 +169,7 @@
                 </div>
 
                 <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-emerald-100/85">
-                    <span><i class="fa-solid fa-shield-halved text-[#7CE0A8] mr-1.5"></i>Gestão Multi-Condomínio</span>
+                    <span><i class="fa-solid fa-microchip text-[#7CE0A8] mr-1.5"></i>Copiloto IA & Confiabilidade</span>
                     <span><i class="fa-solid fa-book-open text-[#7CE0A8] mr-1.5"></i>Catálogo 66 Serviços</span>
                 </div>
             </div>
@@ -497,6 +497,84 @@
                             <span id="kpiEstoqueValor" class="font-display text-4xl font-extrabold text-slate-900 tracking-tight">03</span>
                         </div>
                         <p class="text-xs text-slate-500"><span class="text-rose-600 font-semibold">3 críticos</span> • 25 itens ativos</p>
+                    </div>
+                </div>
+
+                <!-- COPILOTO IA • PCM, CONFIABILIDADE & GESTÃO DE ATIVOS -->
+                <div class="bg-white rounded-3xl p-6 border border-forest-200/80 shadow-soft space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl emerald-nav-gradient text-white flex items-center justify-center shadow-xs shrink-0">
+                                <i class="fa-solid fa-brain text-sm text-[#7CE0A8]"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-forest-800 bg-forest-50 px-2.5 py-0.5 rounded-full border border-forest-200">Inteligência Artificial • PCM & Confiabilidade</span>
+                                    <span class="font-mono text-[10px] text-slate-400">RCM • MTBF/MTTR</span>
+                                </div>
+                                <h3 class="font-display text-base font-bold text-slate-900 mt-1">Copiloto Preditivo de Ativos & Plano de Manutenção</h3>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="aiAssetSelector" onchange="runAIPCMAnalysis()" class="px-3.5 py-2 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none">
+                                <option value="QGBT-01">Ativo: Quadro Geral QGBT-01 (Elétrica)</option>
+                                <option value="BOMBA-02">Ativo: Motobomba 02 (Hidráulica)</option>
+                                <option value="ELV-01">Ativo: Elevador Social Torre C (Elevadores)</option>
+                            </select>
+                            <button type="button" onclick="runAIPCMAnalysis(true)" class="px-4 py-2 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition hover:opacity-95">
+                                <i class="fa-solid fa-wand-magic-sparkles text-[#7CE0A8]"></i>
+                                <span>Analisar com IA</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="aiCopilotOutput" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                        <!-- Diagnóstico de Confiabilidade -->
+                        <div class="lg:col-span-5 bg-canvas rounded-2xl p-4 border border-slate-200/70 flex flex-col justify-between space-y-2.5">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="font-mono font-bold uppercase text-forest-800">Diagnóstico de Confiabilidade</span>
+                                    <span id="aiRiskBadge" class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-amber-100 text-amber-800">Risco Moderado</span>
+                                </div>
+                                <p id="aiDiagnosisText" class="text-xs text-slate-700 mt-2 leading-relaxed">
+                                    O <strong>QGBT-01</strong> apresenta MTBF estimado de <strong>480h</strong> e sensibilidade térmica em horários de pico. Recomenda-se inspeção termográfica e reaperto preventivo antes do ciclo mensal.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 text-center font-mono">
+                                <div class="bg-white rounded-xl p-2">
+                                    <span class="text-[9px] text-slate-400 block">MTBF IA</span>
+                                    <strong id="aiMetricMtbf" class="text-xs text-forest-900">480h</strong>
+                                </div>
+                                <div class="bg-white rounded-xl p-2">
+                                    <span class="text-[9px] text-slate-400 block">MTTR ALVO</span>
+                                    <strong id="aiMetricMttr" class="text-xs text-slate-900">1h 25m</strong>
+                                </div>
+                                <div class="bg-white rounded-xl p-2">
+                                    <span class="text-[9px] text-slate-400 block">CONFIAB.</span>
+                                    <strong id="aiMetricRel" class="text-xs text-emerald-700">94.2%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Plano Prescritivo PCM Gerado por IA -->
+                        <div class="lg:col-span-7 bg-forest-50/50 rounded-2xl p-4 border border-forest-200/70 flex flex-col justify-between space-y-3">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-forest-800 block">Plano Prescritivo Sugerido (PCM + IA)</span>
+                                <ul id="aiActionList" class="mt-2 space-y-1.5 text-xs text-slate-700">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i><span>Executar termografia sob carga e reaperto com torquímetro calibrado (NBR 5410).</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i><span>Validar atuação do DR e DPS, registrando evidência fotográfica antes/depois via QR.</span></li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i><span>Manter disjuntor tripolar 63A de reserva no almoxarifado para reduzir MTTR em 32%.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                                <button type="button" onclick="createOSFromAICopilot()" class="px-4 py-2 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition hover:opacity-95">
+                                    <i class="fa-solid fa-bolt text-[#7CE0A8]"></i>
+                                    <span>Gerar OS Preventiva com IA</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1757,6 +1835,60 @@
             { id: 'H-03', area: 'CIVIL', periodicidade: 'Anual', titulo: 'Inspeção de Fachada, Impermeabilização e Calhas Pluviais', desc: 'Verificar rejuntes, rufos metálicos, mantas asfálticas e desobstrução de ralos.', dica: 'Executar antes do período chuvoso para evitar infiltrações.', concluido: false }
         ];
 
+        const aiAssetProfiles = {
+            'QGBT-01': {
+                especialidade: 'ELETRICA',
+                ativo: 'Quadro Geral QGBT-01',
+                local: 'Bloco A • Quadro elétrico',
+                servico: 'ELE-019 • Termografia em painéis elétricos',
+                riskLabel: 'Risco Moderado',
+                riskClass: 'bg-amber-100 text-amber-800',
+                mtbf: '480h',
+                mttr: '1h 25m',
+                rel: '94.2%',
+                diagnosis: 'O <strong>QGBT-01</strong> apresenta MTBF estimado de <strong>480h</strong> e sensibilidade térmica em horários de pico. Recomenda-se inspeção termográfica e reaperto preventivo antes do ciclo mensal.',
+                actions: [
+                    'Executar termografia sob carga e reaperto com torquímetro calibrado (NBR 5410).',
+                    'Validar atuação do DR e DPS, registrando evidência fotográfica antes/depois via QR.',
+                    'Manter disjuntor tripolar 63A de reserva no almoxarifado para reduzir MTTR em 32%.'
+                ]
+            },
+            'BOMBA-02': {
+                especialidade: 'HIDRAULICA',
+                ativo: 'Conjunto Motobomba 02',
+                local: 'Bloco B • Casa de bombas',
+                servico: 'HID-001 • Inspeção de bombas hidráulicas',
+                riskLabel: 'Atenção Preditiva',
+                riskClass: 'bg-rose-100 text-rose-800',
+                mtbf: '360h',
+                mttr: '1h 50m',
+                rel: '89.6%',
+                diagnosis: 'A <strong>Motobomba 02</strong> exibe padrão de partida frequente e saldo crítico de selo mecânico (<strong>1 un</strong>). A IA sugere antecipar inspeção hidráulica e reposição de sobressalente.',
+                actions: [
+                    'Aferir pressão manométrica, corrente do motor e estanqueidade do selo mecânico.',
+                    'Acionar requisição do Selo Mecânico 1.1/4" antes que o estoque zere.',
+                    'Registrar leitura de vibração e ruído no histórico do ativo via QR Code.'
+                ]
+            },
+            'ELV-01': {
+                especialidade: 'ELEVADORES',
+                ativo: 'Elevador Social Torre C',
+                local: 'Bloco C • Elevador social',
+                servico: 'ELV-001 • Inspeção preventiva e testes de segurança de elevadores',
+                riskLabel: 'Alta Confiabilidade',
+                riskClass: 'bg-emerald-100 text-emerald-800',
+                mtbf: '620h',
+                mttr: '1h 10m',
+                rel: '97.4%',
+                diagnosis: 'O <strong>Elevador Social Torre C</strong> mantém alta disponibilidade (<strong>97.4%</strong>) e MTBF de <strong>620h</strong>. A IA recomenda manter a cadência mensal de segurança e calibração de portas.',
+                actions: [
+                    'Validar sensores de barreira de porta, nivelamento de cabina e interfone de emergência.',
+                    'Conferir registro de manutenção preventiva mensal e lubrificação de guias.',
+                    'Anexar laudo técnico assinado no prontuário digital do equipamento.'
+                ]
+            }
+        };
+
         let activeOSId = 'OS-2026-101';
         let currentHomeFilter = 'TODAS';
         let isDrawing = false;
@@ -1770,11 +1902,9 @@
             renderAllViews();
             await checkBackendHealth();
 
-            // Garante que a tela de Login e Cadastro abra sempre primeiro
             document.getElementById('authScreen').classList.remove('hidden');
             document.getElementById('mainAppShell').classList.add('hidden');
 
-            // Se já houver token salvo de sessão anterior, exibe atalho opcional para continuar
             if (API_CONFIG.token && API_CONFIG.imovelId) {
                 const returnBar = document.getElementById('returnToDashboardBar');
                 if (returnBar) returnBar.classList.remove('hidden');
@@ -2071,6 +2201,73 @@
                 osSearch.value = query;
                 renderOSTable();
             }
+        }
+
+        // =====================================================================
+        // COPILOTO IA • PCM, CONFIABILIDADE & ATIVOS
+        // =====================================================================
+        function runAIPCMAnalysis(notifyUser = false) {
+            const assetKey = document.getElementById('aiAssetSelector')?.value || 'QGBT-01';
+            const profile = aiAssetProfiles[assetKey] || aiAssetProfiles['QGBT-01'];
+
+            const badgeEl = document.getElementById('aiRiskBadge');
+            if (badgeEl) {
+                badgeEl.textContent = profile.riskLabel;
+                badgeEl.className = `px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${profile.riskClass}`;
+            }
+
+            const diagEl = document.getElementById('aiDiagnosisText');
+            if (diagEl) diagEl.innerHTML = profile.diagnosis;
+
+            const mtbfEl = document.getElementById('aiMetricMtbf');
+            if (mtbfEl) mtbfEl.textContent = profile.mtbf;
+
+            const mttrEl = document.getElementById('aiMetricMttr');
+            if (mttrEl) mttrEl.textContent = profile.mttr;
+
+            const relEl = document.getElementById('aiMetricRel');
+            if (relEl) relEl.textContent = profile.rel;
+
+            const actionsEl = document.getElementById('aiActionList');
+            if (actionsEl) {
+                actionsEl.innerHTML = profile.actions.map(act =>
+                    `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i><span>${act}</span></li>`
+                ).join('');
+            }
+
+            if (notifyUser) {
+                showToast(`Análise IA de Confiabilidade atualizada para ${profile.ativo}!`, 'success');
+            }
+        }
+
+        function createOSFromAICopilot() {
+            const assetKey = document.getElementById('aiAssetSelector')?.value || 'QGBT-01';
+            const profile = aiAssetProfiles[assetKey] || aiAssetProfiles['QGBT-01'];
+            const espInfo = catalogoEspecialidades[profile.especialidade] || catalogoEspecialidades.ELETRICA;
+
+            const novaOS = {
+                id: `OS-IA-${Math.floor(100 + Math.random() * 899)}`,
+                qrCode: assetKey,
+                especialidade: profile.especialidade,
+                subcategoria: profile.servico,
+                tipo: 'PREVENTIVA',
+                ativo: profile.ativo,
+                local: profile.local,
+                descricao: `[Plano Prescritivo IA • MTBF ${profile.mtbf}] ${profile.actions[0]}`,
+                prioridade: 'ALTA',
+                status: 'ABERTA',
+                tecnico: espInfo.responsavelPadrao,
+                iniciais: espInfo.responsavelPadrao.slice(0, 2).toUpperCase(),
+                sla: `SLA: 6h • MTTR Alvo ${profile.mttr}`,
+                checklist: profile.actions.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
+                materiais: [],
+                assinaturaSalva: false
+            };
+
+            ordensServico.unshift(novaOS);
+            renderAllViews();
+            navigateModule('os');
+            showToast(`OS Preventiva ${novaOS.id} gerada pela IA para ${profile.ativo}!`, 'success');
         }
 
         // =====================================================================
