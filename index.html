@@ -456,11 +456,6 @@
                         </div>
                         <p class="relative z-10 text-xs text-emerald-100/85">184 de 200 chamados no prazo</p>
                     </div>
-                        <div class="my-2">
-                            <span id="kpiSlaValor" class="font-display text-4xl font-extrabold tracking-tight">92%</span>
-                        </div>
-                        <p class="text-xs text-emerald-100/85">184 de 200 chamados no prazo</p>
-                    </div>
 
                     <!-- KPI 2: OS Abertas -->
                     <div onclick="navigateModule('os')" class="bg-white kpi-grid-pattern-light rounded-3xl p-6 border border-slate-200/60 shadow-soft cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px]">
@@ -1908,6 +1903,7 @@
             document.getElementById('mainAppShell').classList.remove('hidden');
             const returnBar = document.getElementById('returnToDashboardBar');
             if (returnBar) returnBar.classList.remove('hidden');
+            const greetingEl = document.getElementById('headerUserGreeting');
             if (greetingEl) greetingEl.textContent = API_CONFIG.usuarioNome || 'Administrador';
             const initialsEl = document.getElementById('headerUserInitials');
             if (initialsEl) {
