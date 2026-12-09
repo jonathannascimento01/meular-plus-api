@@ -1345,6 +1345,10 @@
                         <span id="modalChecklistProgress" class="font-mono text-xs text-forest-700 font-bold">0/0</span>
                     </div>
                     <div id="modalChecklistContainer" class="space-y-2"></div>
+                    <div class="mt-2.5 flex items-center justify-between sm:justify-end gap-3 bg-forest-50/70 border border-forest-200/80 rounded-2xl px-4 py-2.5">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700">Valor Total</span>
+                        <span id="modalChecklistTotalValor" class="font-mono text-sm font-extrabold text-forest-900 bg-white px-3 py-1 rounded-xl border border-forest-200/80 min-w-[7rem] text-right">R$ 0,00</span>
+                    </div>
                 </div>
 
                 <div class="bg-canvas rounded-2xl p-4 space-y-3">
@@ -1873,9 +1877,9 @@
                 sla: 'SLA: 6h',
                 cotacaoModo: 'COM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: 'Desenergizar circuito e aplicar bloqueio de segurança (NR-10)', medicao: '0V', feito: true },
-                    { id: 2, texto: 'Inspecionar aperto dos bornes, disjuntores e barramentos no quadro', medicao: 'Torque OK', feito: false },
-                    { id: 3, texto: 'Registrar fotografia antes/depois e validar grandezas elétricas', medicao: '220V', feito: false }
+                    { id: 1, texto: 'Desenergizar circuito e aplicar bloqueio de segurança (NR-10)', medicao: '0V', preco: '', feito: true },
+                    { id: 2, texto: 'Inspecionar aperto dos bornes, disjuntores e barramentos no quadro', medicao: 'Torque OK', preco: '', feito: false },
+                    { id: 3, texto: 'Registrar fotografia antes/depois e validar grandezas elétricas', medicao: '220V', preco: '', feito: false }
                 ],
                 materiais: [],
                 assinaturaSalva: false
@@ -1896,8 +1900,8 @@
                 sla: 'SLA: 24h',
                 cotacaoModo: 'COM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: 'Inspecionar estanqueidade de conexões, registros e válvulas', medicao: 'Sem vazamento', feito: true },
-                    { id: 2, texto: 'Verificar pressão manométrica na linha de recalque', medicao: '3.2 bar', feito: true }
+                    { id: 1, texto: 'Inspecionar estanqueidade de conexões, registros e válvulas', medicao: 'Sem vazamento', preco: '', feito: true },
+                    { id: 2, texto: 'Verificar pressão manométrica na linha de recalque', medicao: '3.2 bar', preco: '', feito: true }
                 ],
                 materiais: [{ matId: 'MAT-05', nome: 'Registro de Esfera Soldável 50mm', qtd: 1, unidade: 'un' }],
                 assinaturaSalva: true
@@ -1918,8 +1922,8 @@
                 sla: 'SLA: 6h',
                 cotacaoModo: 'SEM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: 'Verificar nivelamento de cabina, freios, cabos de tração e interfone', medicao: '±2mm', feito: true },
-                    { id: 2, texto: 'Validar sensores de barreira de porta e iluminação de emergência', medicao: 'OK', feito: false }
+                    { id: 1, texto: 'Verificar nivelamento de cabina, freios, cabos de tração e interfone', medicao: '±2mm', preco: '', feito: true },
+                    { id: 2, texto: 'Validar sensores de barreira de porta e iluminação de emergência', medicao: 'OK', preco: '', feito: false }
                 ],
                 materiais: [],
                 assinaturaSalva: false
@@ -2438,7 +2442,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 iniciais: espInfo.responsavelPadrao.slice(0, 2).toUpperCase(),
                 sla: `SLA: 6h • MTTR Alvo ${analysis.mttr}`,
                 cotacaoModo: 'COM_MATERIAL',
-                checklist: analysis.actions.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
+                checklist: analysis.actions.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', preco: '', feito: false })),
                 materiais: [],
                 assinaturaSalva: false
             };
@@ -2661,6 +2665,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                             id: item.id,
                             texto: item.descricaoTarefa,
                             medicao: item.valorMedido || '',
+                            preco: item.preco || '',
                             feito: item.conforme
                         })),
                         materiais: (os.materiaisUsados || []).map(m => ({
@@ -2902,8 +2907,8 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 sla: `Periodicidade: ${periodicidade}`,
                 cotacaoModo: 'COM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: item.procedimento, medicao: '', feito: false },
-                    { id: 2, texto: `Registrar evidência: ${item.evidencia}`, medicao: '', feito: false }
+                    { id: 1, texto: item.procedimento, medicao: '', preco: '', feito: false },
+                    { id: 2, texto: `Registrar evidência: ${item.evidencia}`, medicao: '', preco: '', feito: false }
                 ],
                 materiais: [],
                 assinaturaSalva: false
@@ -3108,7 +3113,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 iniciais: 'CE',
                 sla: 'SLA: 24h',
                 cotacaoModo: 'COM_MATERIAL',
-                checklist: [{ id: 1, texto: 'Conferir recebimento e nota fiscal dos insumos', medicao: '', feito: false }],
+                checklist: [{ id: 1, texto: 'Conferir recebimento e nota fiscal dos insumos', medicao: '', preco: '', feito: false }],
                 materiais: [],
                 assinaturaSalva: false
             });
@@ -3200,18 +3205,43 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
 
             if (items.length === 0) {
                 container.innerHTML = '<p class="text-xs text-slate-400 italic">Nenhum item de checklist cadastrado para esta OS.</p>';
+                updateOSChecklistTotal(os);
                 return;
             }
 
-            container.innerHTML = items.map((item, idx) => `
+            container.innerHTML = items.map((item, idx) => {
+                const precoVal = item.preco !== undefined && item.preco !== null ? item.preco : '';
+                return `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-canvas p-3 rounded-2xl border border-slate-200/70 text-xs">
                     <label class="flex items-start gap-2.5 cursor-pointer flex-1">
                         <input type="checkbox" ${item.feito ? 'checked' : ''} onchange="toggleOSChecklistItem(${idx})" class="mt-0.5 rounded border-slate-300 text-forest-800 focus:ring-forest-700">
                         <span class="${item.feito ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${item.texto}</span>
                     </label>
-                    <input type="text" value="${item.medicao || ''}" onchange="updateOSChecklistMedicao(${idx}, this.value)" placeholder="Medição / Obs" class="px-2.5 py-1 bg-white border border-slate-200 rounded-xl text-[11px] font-mono text-slate-700 w-full sm:w-32 focus:outline-none">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <input type="text" value="${item.medicao || ''}" onchange="updateOSChecklistMedicao(${idx}, this.value)" placeholder="Medição / Obs" class="px-2.5 py-1 bg-white border border-slate-200 rounded-xl text-[11px] font-mono text-slate-700 w-full sm:w-32 focus:outline-none">
+                        <input type="number" step="0.01" min="0" value="${precoVal}" oninput="updateOSChecklistPreco(${idx}, this.value)" placeholder="Preço (R$)" title="Preço do item (R$)" class="px-2.5 py-1 bg-white border border-slate-200 rounded-xl text-[11px] font-mono text-slate-800 w-24 text-right focus:outline-none">
+                    </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
+
+            updateOSChecklistTotal(os);
+        }
+
+        function parseChecklistPrice(val) {
+            if (val === undefined || val === null || val === '') return 0;
+            const normalized = String(val).replace(',', '.');
+            const num = parseFloat(normalized);
+            return Number.isFinite(num) && num > 0 ? num : 0;
+        }
+
+        function updateOSChecklistTotal(os) {
+            const totalEl = document.getElementById('modalChecklistTotalValor');
+            if (!totalEl) return;
+            const targetOS = os || ordensServico.find(o => o.id === activeOSId);
+            const items = targetOS && Array.isArray(targetOS.checklist) ? targetOS.checklist : [];
+            const soma = items.reduce((acc, item) => acc + parseChecklistPrice(item.preco), 0);
+            totalEl.textContent = soma.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
         function toggleOSChecklistItem(idx) {
@@ -3225,6 +3255,13 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
             const os = ordensServico.find(o => o.id === activeOSId);
             if (!os || !os.checklist[idx]) return;
             os.checklist[idx].medicao = valor;
+        }
+
+        function updateOSChecklistPreco(idx, valor) {
+            const os = ordensServico.find(o => o.id === activeOSId);
+            if (!os || !os.checklist[idx]) return;
+            os.checklist[idx].preco = valor;
+            updateOSChecklistTotal(os);
         }
 
         function handleCotacaoModeChange() {
@@ -3377,10 +3414,10 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 cotacaoModo: 'COM_MATERIAL',
                 checklist: itemCatalogo
                     ? [
-                        { id: 1, texto: itemCatalogo.procedimento, medicao: '', feito: false },
-                        { id: 2, texto: `Anexar evidência obrigatória (${itemCatalogo.evidencia})`, medicao: '', feito: false }
+                        { id: 1, texto: itemCatalogo.procedimento, medicao: '', preco: '', feito: false },
+                        { id: 2, texto: `Anexar evidência obrigatória (${itemCatalogo.evidencia})`, medicao: '', preco: '', feito: false }
                       ]
-                    : espInfo.checklistPadrao.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
+                    : espInfo.checklistPadrao.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', preco: '', feito: false })),
                 materiais: [],
                 assinaturaSalva: false
             };
@@ -3421,7 +3458,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 iniciais: 'SO',
                 sla: 'SLA CRÍTICO: 2h',
                 cotacaoModo: 'COM_MATERIAL',
-                checklist: [{ id: 1, texto: 'Isolar área de risco e estabilizar sistema imediatamente', medicao: '', feito: false }],
+                checklist: [{ id: 1, texto: 'Isolar área de risco e estabilizar sistema imediatamente', medicao: '', preco: '', feito: false }],
                 materiais: [],
                 assinaturaSalva: false
             });
