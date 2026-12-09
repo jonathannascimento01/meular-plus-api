@@ -268,16 +268,15 @@
         </div>
     </div>
 
-    <!-- MODAL 2: EMITIR NOVA OS -->
-    <div id="newOSModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-display text-base font-bold text-slate-900">Emitir Ordem de Serviço Condominial</h3>
-                <button onclick="closeModal('newOSModal')" class="w-8 h-8 rounded-full bg-canvas text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="createNewOSFromDesktop(event)" class="p-6 space-y-4 text-xs">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
+    <!-- ===================================================================== -->
+    <!-- AMBIENTE 2: APLICAÇÃO PRINCIPAL (SIDEBAR BRANCA + EMERALD SAAS)       -->
+    <!-- ===================================================================== -->
+    <div id="mainAppShell" class="hidden min-h-screen flex bg-canvas">
+
+        <!-- Overlay Mobile para Sidebar -->
+        <div id="sidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 lg:hidden"></div>
+
+        <!-- MENU LATERAL FIXO (BRANCO MINIMALISTA + ATIVO ESMERALDA) -->
         <aside id="appSidebar" class="no-print fixed lg:static inset-y-0 left-0 z-40 w-[260px] bg-white border-r border-slate-200/70 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
             <div class="p-5 overflow-y-auto no-scrollbar">
                 <!-- Brand Header (Clicável: retorna à página principal / capa e login) -->
@@ -292,6 +291,1014 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ONLINE
                     </span>
                 </div>
+
+                <!-- Grupo MENU -->
+                <p class="px-3 text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 mb-2">Menu Principal</p>
+                <nav class="space-y-1">
+                    <button onclick="navigateModule('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold emerald-nav-gradient text-white shadow-xs transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-table-cells-large w-4 text-center"></i>Dashboard</span>
+                    </button>
+
+                    <button onclick="navigateModule('os')" id="nav-os" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-regular fa-rectangle-list w-4 text-center"></i>Ordens de Serviço</span>
+                        <span id="sidebarBadgeOS" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-forest-100 text-forest-900">03</span>
+                    </button>
+
+                    <button onclick="navigateModule('preventiva')" id="nav-preventiva" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-regular fa-calendar-check w-4 text-center"></i>Manutenção Preventiva</span>
+                    </button>
+
+                    <button onclick="navigateModule('catalogo')" id="nav-catalogo" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-book-open w-4 text-center"></i>Catálogo de Serviços</span>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-200">66</span>
+                    </button>
+
+                    <button onclick="navigateModule('condominios')" id="nav-condominios" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-regular fa-building w-4 text-center"></i>Gestão de Condomínios</span>
+                    </button>
+
+                    <button onclick="navigateModule('estoque')" id="nav-estoque" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-boxes-stacked w-4 text-center"></i>Estoque e Suprimentos</span>
+                        <span id="sidebarBadgeEstoque" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">03</span>
+                    </button>
+
+                    <button onclick="navigateModule('ativos')" id="nav-ativos" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-qrcode w-4 text-center"></i>Ativos e QR Code</span>
+                    </button>
+
+                    <button onclick="navigateModule('bi')" id="nav-bi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-chart-line w-4 text-center"></i>Indicadores e BI</span>
+                    </button>
+
+                    <button onclick="navigateModule('laudos')" id="nav-laudos" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <span class="flex items-center gap-3"><i class="fa-regular fa-file-lines w-4 text-center"></i>Laudos e Relatórios</span>
+                    </button>
+                </nav>
+
+                <!-- Grupo GERAL -->
+                <p class="px-3 text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 mt-6 mb-2">Administração</p>
+                <nav class="space-y-1">
+                    <button onclick="navigateModule('usuarios')" id="nav-usuarios" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <i class="fa-solid fa-users-gear w-4 text-center"></i>Usuários e Prestadores
+                    </button>
+                    <button onclick="navigateModule('configuracoes')" id="nav-configuracoes" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-canvas hover:text-slate-900 transition">
+                        <i class="fa-solid fa-gear w-4 text-center"></i>Configurações
+                    </button>
+                    <button onclick="logoutSession()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium text-slate-500 hover:bg-rose-50 hover:text-rose-700 transition">
+                        <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i>Sair
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Card Promocional Inferior Esquerdo -->
+            <div class="p-4">
+                <div class="emerald-card-dark rounded-2xl p-4 text-white relative overflow-hidden">
+                    <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-[#7CE0A8] text-xs mb-2.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm leading-snug">App de Campo & QR</h4>
+                    <p class="text-[11px] text-emerald-100/75 mt-0.5 leading-relaxed">Leitura instantânea de ativos e checklists técnicos.</p>
+                    <button onclick="openQRScannerModal('QGBT-01')" class="mt-3 w-full py-2 bg-[#439A6A] hover:bg-[#50B17B] text-white font-display font-bold text-xs rounded-xl transition">
+                        Abrir Leitor QR
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- HEADER SUPERIOR LIMPO -->
+            <header class="no-print sticky top-0 z-20 bg-canvas/90 backdrop-blur-md px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-700 shadow-soft">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 id="headerPageTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Dashboard</h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">Bom dia, <span id="headerUserGreeting" class="font-semibold text-slate-700">Administrador</span> • Visão geral da operação condominial</p>
+                    </div>
+                </div>
+
+                <!-- Barra Direita: Busca + Seletor Multi-Condomínio + SOS + Perfil -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Campo de Busca -->
+                    <div class="hidden md:flex items-center bg-white rounded-full px-4 py-2 border border-slate-200/70 shadow-soft w-64">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs mr-2.5"></i>
+                        <input id="globalSearchInput" onkeyup="handleGlobalSearch(this.value)" type="text" placeholder="Buscar OS, bloco ou ativo..." class="bg-transparent text-xs text-slate-700 placeholder-slate-400 focus:outline-none w-full">
+                    </div>
+
+                    <!-- Seletor Multi-Condomínio -->
+                    <div class="hidden sm:flex items-center bg-white rounded-full px-3.5 py-2 border border-slate-200/70 shadow-soft">
+                        <i class="fa-regular fa-building text-forest-700 text-xs mr-2"></i>
+                        <select id="condominioSelector" onchange="switchCondominio(this.value)" class="bg-transparent text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer">
+                            <option value="Residencial Exemplo">Residencial Exemplo</option>
+                            <option value="Condomínio Torre Nexus">Condomínio Torre Nexus</option>
+                            <option value="Jardins do Atlântico">Jardins do Atlântico</option>
+                        </select>
+                    </div>
+
+                    <!-- Botão SOS Sempre Visível -->
+                    <button onclick="openSOSModal()" class="sos-pulse px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>SOS</span>
+                    </button>
+
+                    <!-- Notificações -->
+                    <button onclick="navigateModule('estoque')" title="Alertas de Estoque" class="relative w-10 h-10 rounded-full bg-white border border-slate-200/70 shadow-soft flex items-center justify-center text-slate-600 hover:text-forest-800 transition">
+                        <i class="fa-regular fa-bell text-sm"></i>
+                        <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-rose-500"></span>
+                    </button>
+
+                    <!-- Avatar Usuário -->
+                    <button onclick="navigateModule('usuarios')" class="w-10 h-10 rounded-full emerald-hero-gradient text-white font-display font-bold text-xs flex items-center justify-center shadow-soft border-2 border-white">
+                        <span id="headerUserInitials">JE</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 1: DASHBOARD EXECUTIVO                                   -->
+            <!-- =============================================================== -->
+            <main id="module-dashboard" class="module-view px-5 sm:px-8 pb-8 space-y-6">
+
+                <!-- Faixa Informativa Multi-Condomínio -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white/75 border border-slate-200/60 rounded-2xl px-4 py-2.5 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-800 font-semibold border border-forest-200/80">Operacional</span>
+                        <span class="text-slate-500">Unidade selecionada: <strong id="activeCondoLabel" class="text-slate-800">Residencial Exemplo</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-slate-400 italic">Layout demonstrativo • Indicadores e ocorrências ilustrativos</span>
+                        <button onclick="openNewOSModal()" class="px-3.5 py-1.5 rounded-xl emerald-nav-gradient text-white font-semibold text-xs shadow-xs hover:opacity-95 transition">
+                            + Nova OS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LINHA 1: 4 CARTÕES KPI -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <!-- KPI 1: Destaque Verde-Esmeralda (SLA Cumprido) -->
+                    <div onclick="navigateModule('bi')" class="emerald-hero-gradient kpi-grid-pattern rounded-3xl p-6 text-white shadow-emerald-glow cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-emerald-100">SLA Cumprido</span>
+                            <span class="w-9 h-9 rounded-full bg-white text-forest-950 flex items-center justify-center text-xs shadow-xs">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </div>
+                        <div class="my-2">
+                            <span id="kpiSlaValor" class="font-display text-4xl font-extrabold tracking-tight">92%</span>
+                        </div>
+                        <p class="text-xs text-emerald-100/85">184 de 200 chamados no prazo</p>
+                    </div>
+
+                    <!-- KPI 2: OS Abertas -->
+                    <div onclick="navigateModule('os')" class="bg-white kpi-grid-pattern-light rounded-3xl p-6 border border-slate-200/60 shadow-soft cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-700">OS Abertas</span>
+                            <span class="w-9 h-9 rounded-full bg-canvas border border-slate-200/80 text-slate-700 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </div>
+                        <div class="my-2">
+                            <span id="kpiOsAbertasValor" class="font-display text-4xl font-extrabold text-slate-900 tracking-tight">24</span>
+                        </div>
+                        <p class="text-xs text-slate-500"><span class="text-forest-700 font-semibold">18 em execução</span> • 6 triagem</p>
+                    </div>
+
+                    <!-- KPI 3: Preventivas Realizadas -->
+                    <div onclick="navigateModule('preventiva')" class="bg-white kpi-grid-pattern-light rounded-3xl p-6 border border-slate-200/60 shadow-soft cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-700">Preventivas Realizadas</span>
+                            <span class="w-9 h-9 rounded-full bg-canvas border border-slate-200/80 text-slate-700 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </div>
+                        <div class="my-2">
+                            <span id="kpiPreventivasValor" class="font-display text-4xl font-extrabold text-slate-900 tracking-tight">86%</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Plano mensal de áreas comuns</p>
+                    </div>
+
+                    <!-- KPI 4: Alertas de Estoque -->
+                    <div onclick="navigateModule('estoque')" class="bg-white kpi-grid-pattern-light rounded-3xl p-6 border border-slate-200/60 shadow-soft cursor-pointer transition hover:-translate-y-0.5 flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-700">Alertas de Estoque</span>
+                            <span class="w-9 h-9 rounded-full bg-canvas border border-slate-200/80 text-slate-700 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </div>
+                        <div class="my-2">
+                            <span id="kpiEstoqueValor" class="font-display text-4xl font-extrabold text-slate-900 tracking-tight">03</span>
+                        </div>
+                        <p class="text-xs text-slate-500"><span class="text-rose-600 font-semibold">3 críticos</span> • 25 itens ativos</p>
+                    </div>
+                </div>
+
+                <!-- LINHA 2: GRÁFICO DE BARRAS HACHURADAS + GRÁFICO DE ÁREA ONDULADA -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Gráfico de Barras Hachuradas -->
+                    <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="font-display text-base font-bold text-slate-900">Performance de Execução & Custos</h3>
+                                <p class="text-xs text-slate-400">Volume mensal de ordens concluídas e prevenção</p>
+                            </div>
+                            <span class="text-xs font-mono font-semibold text-forest-800 bg-forest-50 px-3 py-1 rounded-full">2026</span>
+                        </div>
+
+                        <!-- Grade de Barras -->
+                        <div class="grid grid-cols-7 gap-2 sm:gap-4 items-end pt-2">
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400">Jan</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">70</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[88%] bar-hatched rounded-t-xl"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400">Fev</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">57</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[74%] bar-hatched rounded-t-xl"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center bg-gradient-to-b from-forest-50/90 to-transparent rounded-2xl pt-1">
+                                <span class="text-[10px] font-bold text-forest-900">Mar</span>
+                                <span class="font-display font-extrabold text-xs sm:text-sm text-forest-950 mb-3">50</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[64%] bar-active-solid rounded-t-xl shadow-sm"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400">Abr</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">40</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[52%] bar-hatched rounded-t-xl"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400">Mai</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">30</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[40%] bar-hatched rounded-t-xl"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400">Jun</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">20</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[28%] bar-hatched rounded-t-xl"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400">Jul</span>
+                                <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">10</span>
+                                <div class="w-full h-36 flex items-end">
+                                    <div class="w-full h-[18%] bar-hatched rounded-t-xl"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico de Área Ondulada -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-base font-bold text-slate-900">Conformidade PMOC & NBR</h3>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span class="font-display text-2xl font-extrabold text-slate-900">86%</span>
+                                <span class="text-xs text-slate-400">Este Mês <strong class="text-forest-700">+5%</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="my-2">
+                            <svg viewBox="0 0 300 130" class="w-full h-36 overflow-visible">
+                                <defs>
+                                    <linearGradient id="emeraldWaveFill" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#338558" stop-opacity="0.35"/>
+                                        <stop offset="100%" stop-color="#338558" stop-opacity="0.02"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,95 C20,55 35,55 50,82 C65,105 80,60 95,62 C110,64 125,88 140,75 C155,62 170,22 185,35 C200,48 215,92 230,78 C245,64 260,82 275,68 C285,58 293,42 300,32 L300,125 L0,125 Z" fill="url(#emeraldWaveFill)"/>
+                                <path d="M0,95 C20,55 35,55 50,82 C65,105 80,60 95,62 C110,64 125,88 140,75 C155,62 170,22 185,35 C200,48 215,92 230,78 C245,64 260,82 275,68 C285,58 293,42 300,32" fill="none" stroke="#1E5638" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="flex justify-between text-[11px] text-slate-400 px-1">
+                            <span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LINHA 3: CENTRAL DE ACOMPANHAMENTO + MAPA DE ATIVOS + VELOCÍMETRO -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Central de Acompanhamento -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-base font-bold text-slate-900">Central de Acompanhamento</h3>
+                            <button onclick="navigateModule('os')" class="text-xs font-semibold text-forest-700 hover:underline">Ver todas</button>
+                        </div>
+
+                        <div id="dashboardActivityFeed" class="space-y-4">
+                            <div onclick="openOSDetailModal('OS-2026-101')" class="flex items-center justify-between gap-3 cursor-pointer group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900 group-hover:text-forest-800 transition">Manutenção elétrica</p>
+                                        <p class="text-[11px] text-slate-500">Bloco A • Quadro elétrico</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Pendente</span>
+                            </div>
+
+                            <div onclick="openOSDetailModal('OS-2026-102')" class="flex items-center justify-between gap-3 cursor-pointer group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-forest-100 text-forest-800 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-water"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900 group-hover:text-forest-800 transition">Manutenção hidráulica</p>
+                                        <p class="text-[11px] text-slate-500">Bloco B • Casa de bombas</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-forest-50 text-forest-800 border border-forest-200">Concluída</span>
+                            </div>
+
+                            <div onclick="openOSDetailModal('OS-2026-103')" class="flex items-center justify-between gap-3 cursor-pointer group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-800 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-elevator"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900 group-hover:text-forest-800 transition">Elevadores</p>
+                                        <p class="text-[11px] text-slate-500">Bloco C • Elevador social</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">Em andamento</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Planta & Mapa de Ativos com Pins -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-display text-base font-bold text-slate-900">Mapa de Ativos & Blocos</h3>
+                            <span class="text-[11px] font-mono text-forest-700 font-semibold">3 Torres</span>
+                        </div>
+
+                        <div class="relative bg-canvas/80 rounded-2xl p-4 h-44 flex items-center justify-center overflow-hidden border border-slate-200/60">
+                            <svg viewBox="0 0 260 140" class="w-full h-full">
+                                <rect x="18" y="22" width="66" height="44" rx="10" fill="#4FA373" fill-opacity="0.85"/>
+                                <rect x="98" y="16" width="68" height="52" rx="10" fill="#276B46" fill-opacity="0.9"/>
+                                <rect x="178" y="28" width="64" height="46" rx="10" fill="#4FA373" fill-opacity="0.8"/>
+                                <rect x="44" y="82" width="172" height="38" rx="10" fill="#1E5638" fill-opacity="0.85"/>
+                                <circle cx="50" cy="42" r="5" fill="#16422B" stroke="#FFFFFF" stroke-width="2"/>
+                                <circle cx="132" cy="40" r="5" fill="#16422B" stroke="#FFFFFF" stroke-width="2"/>
+                                <circle cx="208" cy="50" r="5" fill="#16422B" stroke="#FFFFFF" stroke-width="2"/>
+                                <circle cx="130" cy="100" r="5" fill="#16422B" stroke="#FFFFFF" stroke-width="2"/>
+                            </svg>
+
+                            <button onclick="openQRScannerModal('QGBT-01')" class="absolute bg-white px-3.5 py-2 rounded-2xl shadow-card border border-slate-100 text-center hover:scale-105 transition">
+                                <span class="font-display font-extrabold text-sm text-slate-900 block">148</span>
+                                <span class="text-[10px] text-slate-500">Ativos com QR</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="text-[11px] text-slate-400">Atualizado hoje • Telemetria ativa</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openQRScannerModal('BOMBA-02')" class="w-7 h-7 rounded-full emerald-nav-gradient text-white text-xs flex items-center justify-center shadow-xs">+</button>
+                                <button onclick="navigateModule('ativos')" class="w-7 h-7 rounded-full bg-canvas text-slate-600 text-xs flex items-center justify-center">•</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Velocímetro Semicircular -->
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
+                        <h3 class="font-display text-base font-bold text-slate-900">Status de Performance</h3>
+
+                        <div class="flex flex-col items-center justify-center my-1">
+                            <svg viewBox="0 0 220 125" class="w-52 h-28">
+                                <path d="M 25 105 A 85 85 0 0 1 195 105" fill="none" stroke="#E6ECE8" stroke-width="18" stroke-linecap="round"/>
+                                <path d="M 25 105 A 85 85 0 0 1 142 26" fill="none" stroke="#1E5638" stroke-width="18" stroke-linecap="round"/>
+                                <circle cx="110" cy="100" r="22" fill="#F2F5F3" stroke="#E2E8E4" stroke-width="2"/>
+                                <line x1="110" y1="100" x2="122" y2="85" stroke="#16422B" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="110" cy="100" r="6" fill="#16422B"/>
+                            </svg>
+                            <div class="w-full flex justify-between px-6 text-[11px] text-slate-400 -mt-2">
+                                <span>60%</span>
+                                <span>40%</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Concluídas</span>
+                                <div class="flex items-baseline gap-1.5 mt-0.5">
+                                    <span class="font-display font-extrabold text-base text-slate-900">143</span>
+                                    <span class="text-[11px] font-bold text-forest-700">19%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Em Andamento</span>
+                                <div class="flex items-baseline gap-1.5 mt-0.5">
+                                    <span class="font-display font-extrabold text-base text-slate-900">97</span>
+                                    <span class="text-[11px] font-bold text-rose-500">16%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 2: GESTÃO DE ORDENS DE SERVIÇO                           -->
+            <!-- =============================================================== -->
+            <section id="module-os" class="module-view hidden px-5 sm:px-8 pb-8 space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/60 shadow-soft flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select id="filterEspecialidade" onchange="renderOSTable()" class="px-3.5 py-2 bg-canvas border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none">
+                            <option value="TODAS">Especialidade: Todas</option>
+                            <option value="ELETRICA">Elétrica</option>
+                            <option value="HIDRAULICA">Hidráulica</option>
+                            <option value="CIVIL">Civil & Pintura</option>
+                            <option value="CLIMATIZACAO">Climatização</option>
+                            <option value="INCENDIO">Combate a Incêndio</option>
+                            <option value="ELEVADORES">Elevadores</option>
+                            <option value="JARDINAGEM">Jardinagem e Paisagismo</option>
+                            <option value="SEGURANCA">Segurança Eletrônica</option>
+                            <option value="PISCINAS">Piscinas</option>
+                        </select>
+
+                        <select id="filterTipo" onchange="renderOSTable()" class="px-3.5 py-2 bg-canvas border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none">
+                            <option value="TODOS">Tipo: Todos</option>
+                            <option value="PREVENTIVA">Preventiva</option>
+                            <option value="CORRETIVA">Corretiva</option>
+                            <option value="INSPECAO">Inspeção</option>
+                            <option value="PREDITIVA">Preditiva</option>
+                        </select>
+
+                        <select id="filterStatus" onchange="renderOSTable()" class="px-3.5 py-2 bg-canvas border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none">
+                            <option value="TODOS">Status: Todos</option>
+                            <option value="ABERTA">Aberta</option>
+                            <option value="EM_CURSO">Em Andamento</option>
+                            <option value="PECA_PENDENTE">Aguardando Peça</option>
+                            <option value="CONCLUIDA">Concluída</option>
+                        </select>
+
+                        <select id="filterPrioridade" onchange="renderOSTable()" class="px-3.5 py-2 bg-canvas border border-slate-200/80 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none">
+                            <option value="TODOS">Prioridade: Todas</option>
+                            <option value="CRITICA">Crítica</option>
+                            <option value="ALTA">Alta</option>
+                            <option value="MEDIA">Média</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <input id="searchOSInput" onkeyup="renderOSTable()" type="text" placeholder="Filtrar código, bloco ou ativo..." class="px-3.5 py-2 bg-canvas border border-slate-200/80 rounded-xl text-xs text-slate-800 focus:outline-none w-full sm:w-56">
+                        <button onclick="openNewOSModal()" class="px-4 py-2 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs whitespace-nowrap">
+                            + Nova OS
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/60 shadow-soft overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-100 text-[11px] font-mono uppercase tracking-wider text-slate-400 bg-canvas/50">
+                                    <th class="py-3.5 px-5">Código</th>
+                                    <th class="py-3.5 px-4">Especialidade</th>
+                                    <th class="py-3.5 px-4">Ativo / Local</th>
+                                    <th class="py-3.5 px-4">Prioridade & SLA</th>
+                                    <th class="py-3.5 px-4">Status</th>
+                                    <th class="py-3.5 px-4">Responsável</th>
+                                    <th class="py-3.5 px-5 text-right">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="osTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 3: MANUTENÇÃO PREVENTIVA                                 -->
+            <!-- =============================================================== -->
+            <section id="module-preventiva" class="module-view hidden px-5 sm:px-8 pb-8 space-y-5">
+                <div class="emerald-hero-gradient kpi-grid-pattern rounded-3xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-[#7CE0A8]">Plano Anual de Conservação</span>
+                        <h2 class="font-display text-xl font-bold mt-1">Cronograma de Manutenção Preventiva</h2>
+                        <p class="text-xs text-emerald-100/85 mt-1">Rotinas periódicas obrigatórias (NBR 5674) para elevadores, bombas, quadros elétricos e reservatórios.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterHomeTasks('TODAS')" class="px-3.5 py-2 rounded-xl bg-white text-forest-950 font-bold text-xs">Todas</button>
+                        <button onclick="filterHomeTasks('ELETRICA')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">Elétrica</button>
+                        <button onclick="filterHomeTasks('HIDRAULICA')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">Hidráulica</button>
+                        <button onclick="filterHomeTasks('CIVIL')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs">Civil</button>
+                    </div>
+                </div>
+
+                <div id="homeTasksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 3B: CATÁLOGO PADRONIZADO DE SERVIÇOS & GERADOR PREVENTIVO -->
+            <!-- =============================================================== -->
+            <section id="module-catalogo" class="module-view hidden px-5 sm:px-8 pb-8 space-y-6">
+                <div class="emerald-hero-gradient kpi-grid-pattern rounded-3xl p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-[#7CE0A8]">Biblioteca Técnica Padronizada • 60 Serviços Core + 6 Especialidades Complementares</span>
+                        <h2 class="font-display text-xl font-bold mt-1">Cadastro Mestre de Serviços Condominiais</h2>
+                        <p class="text-xs text-emerald-100/85 mt-1">Base padronizada para abertura de OS, checklists técnicos, evidências antes/depois e periodicidades parametrizadas conforme projeto, fabricante e legislação.</p>
+                    </div>
+                    <button onclick="openNewOSModal()" class="px-4 py-2.5 bg-white text-forest-950 font-display font-bold text-xs rounded-xl shadow-xs hover:bg-emerald-50 transition whitespace-nowrap">
+                        + Abrir OS pelo Catálogo
+                    </button>
+                </div>
+
+                <!-- GERADOR AUTOMÁTICO DE MANUTENÇÃO PREVENTIVA -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-forest-700 bg-forest-50 px-2.5 py-0.5 rounded-full border border-forest-200">Automação PCM</span>
+                            <h3 class="font-display text-base font-bold text-slate-900 mt-1.5">Gerador Automático de Manutenção Preventiva</h3>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Periodicidade parametrizável por ativo</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-stretch">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Especialidade</label>
+                                    <select id="genPrevEspecialidade" onchange="updatePreventiveGeneratorServices()" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800">
+                                        <option value="ELETRICA">1. Elétrica (20)</option>
+                                        <option value="HIDRAULICA">2. Hidráulica (20)</option>
+                                        <option value="CIVIL">3. Civil & Pintura (20)</option>
+                                        <option value="CLIMATIZACAO">Climatização</option>
+                                        <option value="INCENDIO">Combate a Incêndio</option>
+                                        <option value="ELEVADORES">Elevadores</option>
+                                        <option value="JARDINAGEM">Jardinagem e Paisagismo</option>
+                                        <option value="SEGURANCA">Segurança Eletrônica</option>
+                                        <option value="PISCINAS">Piscinas</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Serviço Padronizado</label>
+                                    <select id="genPrevServico" onchange="updatePreventiveGeneratorSummary()" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800"></select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Periodicidade</label>
+                                <select id="genPrevPeriodicidade" onchange="updatePreventiveGeneratorSummary()" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800">
+                                    <option value="Semanal">Semanal</option>
+                                    <option value="Mensal" selected>Mensal</option>
+                                    <option value="Trimestral">Trimestral</option>
+                                    <option value="Semestral">Semestral</option>
+                                    <option value="Anual">Anual</option>
+                                </select>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-amber-50/75 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                                <span><strong>Diretriz Técnica:</strong> As periodicidades são parametrizadas conforme projeto executivo, manual do fabricante, legislação vigente (NBR / PMOC / Corpo de Bombeiros) e avaliação técnica do responsável.</span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-canvas rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between space-y-4">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-forest-800">Resumo do Cadastro</span>
+                                <div class="mt-3 space-y-2 text-xs">
+                                    <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                                        <span class="text-slate-500">Código:</span>
+                                        <strong id="genSummaryCodigo" class="font-mono text-slate-900">ELE-001</strong>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                                        <span class="text-slate-500">Especialidade:</span>
+                                        <strong id="genSummaryEspecialidade" class="text-slate-900">Elétrica</strong>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-200/70 pb-1.5 gap-2">
+                                        <span class="text-slate-500 shrink-0">Serviço:</span>
+                                        <strong id="genSummaryServico" class="text-slate-900 text-right">Inspeção de quadros elétricos</strong>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                                        <span class="text-slate-500">Periodicidade:</span>
+                                        <strong id="genSummaryPeriodicidade" class="text-forest-800">Mensal</strong>
+                                    </div>
+                                    <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                                        <span class="text-slate-500">Tipo:</span>
+                                        <strong id="genSummaryTipo" class="text-forest-800">Preventiva</strong>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Responsável:</span>
+                                        <strong id="genSummaryResponsavel" class="text-slate-900">Eletricista</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <button type="button" onclick="copyPreventiveSummary()" class="py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Copiar cadastro</span>
+                                </button>
+                                <button type="button" onclick="schedulePreventiveFromGenerator()" class="py-2.5 px-3 emerald-nav-gradient text-white rounded-xl font-display font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition">
+                                    <i class="fa-solid fa-calendar-plus"></i>
+                                    <span>Programar OS</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABELA DO CADASTRO MESTRE DE SERVIÇOS -->
+                <div class="bg-white rounded-3xl border border-slate-200/60 shadow-soft overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="filterCatalogoEspecialidade('TODAS')" id="catPill-TODAS" class="px-3 py-1.5 rounded-xl text-xs font-bold emerald-nav-gradient text-white transition">Todas (66)</button>
+                            <button onclick="filterCatalogoEspecialidade('ELETRICA')" id="catPill-ELETRICA" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">1. Elétrica (20)</button>
+                            <button onclick="filterCatalogoEspecialidade('HIDRAULICA')" id="catPill-HIDRAULICA" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">2. Hidráulica (20)</button>
+                            <button onclick="filterCatalogoEspecialidade('CIVIL')" id="catPill-CIVIL" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">3. Civil & Pintura (20)</button>
+                            <button onclick="filterCatalogoEspecialidade('CLIMATIZACAO')" id="catPill-CLIMATIZACAO" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">Climatização</button>
+                            <button onclick="filterCatalogoEspecialidade('INCENDIO')" id="catPill-INCENDIO" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">Combate a Incêndio</button>
+                            <button onclick="filterCatalogoEspecialidade('ELEVADORES')" id="catPill-ELEVADORES" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">Elevadores</button>
+                            <button onclick="filterCatalogoEspecialidade('JARDINAGEM')" id="catPill-JARDINAGEM" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">Jardinagem</button>
+                            <button onclick="filterCatalogoEspecialidade('SEGURANCA')" id="catPill-SEGURANCA" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">Segurança Eletrônica</button>
+                            <button onclick="filterCatalogoEspecialidade('PISCINAS')" id="catPill-PISCINAS" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-canvas text-slate-700 hover:bg-slate-200 transition">Piscinas</button>
+                        </div>
+                        <input id="catalogoSearchInput" onkeyup="renderCatalogoTable()" type="text" placeholder="Buscar código (ELE-001) ou serviço..." class="px-3.5 py-2 bg-canvas border border-slate-200/80 rounded-xl text-xs text-slate-800 focus:outline-none w-full lg:w-64">
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-100 text-[11px] font-mono uppercase tracking-wider text-slate-400 bg-canvas/50">
+                                    <th class="py-3.5 px-5">Código</th>
+                                    <th class="py-3.5 px-4">Especialidade</th>
+                                    <th class="py-3.5 px-4">Serviço de Manutenção</th>
+                                    <th class="py-3.5 px-4">Tipo</th>
+                                    <th class="py-3.5 px-4">Periodicidade</th>
+                                    <th class="py-3.5 px-4">Prioridade</th>
+                                    <th class="py-3.5 px-4">Responsável</th>
+                                    <th class="py-3.5 px-4">Evidência / Status</th>
+                                    <th class="py-3.5 px-5 text-right">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="catalogoTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 4: GESTÃO DE CONDOMÍNIOS (MULTI-CONDOMÍNIO)              -->
+            <!-- =============================================================== -->
+            <section id="module-condominios" class="module-view hidden px-5 sm:px-8 pb-8 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-3xl p-6 border-2 border-forest-700 shadow-soft space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-forest-50 text-forest-800 font-bold text-[10px]">UNIDADE ATIVA</span>
+                            <span class="font-mono text-xs text-slate-400">CNPJ • 148 Ativos</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">Residencial Exemplo</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">3 Torres • 180 Unidades • Av. Boa Viagem</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 bg-canvas p-3 rounded-2xl text-xs">
+                            <div><span class="text-slate-400 block">SLA Médio</span><strong class="text-forest-800">92%</strong></div>
+                            <div><span class="text-slate-400 block">Síndico</span><strong class="text-slate-800">Ricardo Mendes</strong></div>
+                        </div>
+                        <button onclick="switchCondominio('Residencial Exemplo'); navigateModule('dashboard')" class="w-full py-2.5 rounded-xl emerald-nav-gradient text-white font-bold text-xs">
+                            Gerenciar Unidade
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-soft space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-canvas text-slate-600 font-bold text-[10px]">OPERACIONAL</span>
+                            <span class="font-mono text-xs text-slate-400">96 Ativos</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">Condomínio Torre Nexus</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Torre Comercial • 22 Andares</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 bg-canvas p-3 rounded-2xl text-xs">
+                            <div><span class="text-slate-400 block">SLA Médio</span><strong class="text-forest-800">95%</strong></div>
+                            <div><span class="text-slate-400 block">Gestor</span><strong class="text-slate-800">Fernanda Lima</strong></div>
+                        </div>
+                        <button onclick="switchCondominio('Condomínio Torre Nexus'); navigateModule('dashboard')" class="w-full py-2.5 rounded-xl bg-canvas hover:bg-forest-50 text-forest-900 font-bold text-xs transition">
+                            Alternar para Unidade
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/70 shadow-soft space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-canvas text-slate-600 font-bold text-[10px]">OPERACIONAL</span>
+                            <span class="font-mono text-xs text-slate-400">210 Ativos</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">Jardins do Atlântico</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Condomínio Clube • 4 Blocos</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 bg-canvas p-3 rounded-2xl text-xs">
+                            <div><span class="text-slate-400 block">SLA Médio</span><strong class="text-forest-800">89%</strong></div>
+                            <div><span class="text-slate-400 block">Zelador</span><strong class="text-slate-800">Marcos Antônio</strong></div>
+                        </div>
+                        <button onclick="switchCondominio('Jardins do Atlântico'); navigateModule('dashboard')" class="w-full py-2.5 rounded-xl bg-canvas hover:bg-forest-50 text-forest-900 font-bold text-xs transition">
+                            Alternar para Unidade
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 5: ESTOQUE E SUPRIMENTOS                                 -->
+            <!-- =============================================================== -->
+            <section id="module-estoque" class="module-view hidden px-5 sm:px-8 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/60 shadow-soft overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display text-base font-bold text-slate-900">Almoxarifado Condominial</h3>
+                            <p class="text-xs text-slate-500">Controle de saldo mínimo e baixa automática por OS</p>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-canvas/50 border-b border-slate-100 font-mono text-[10px] uppercase text-slate-400">
+                                    <th class="py-3 px-5">SKU</th>
+                                    <th class="py-3 px-4">Material</th>
+                                    <th class="py-3 px-4">Categoria</th>
+                                    <th class="py-3 px-4">Saldo</th>
+                                    <th class="py-3 px-5 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="estoqueTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft space-y-4">
+                    <h3 class="font-display text-base font-bold text-slate-900">Requisição Inteligente de Compra</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Especialidade</label>
+                            <select id="shopArea" onchange="generateShoppingList()" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-xs">
+                                <option value="Elétrica">Elétrica</option>
+                                <option value="Hidráulica">Hidráulica</option>
+                                <option value="Civil & Pintura">Civil & Pintura</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Escopo</label>
+                            <select id="shopSub" onchange="generateShoppingList()" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-xs">
+                                <option value="Reposição Preventiva">Reposição Preventiva</option>
+                                <option value="Quadros & Disjuntores">Quadros & Disjuntores</option>
+                                <option value="Bombas & Recalque">Bombas & Recalque</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="shoppingListOutput" class="bg-canvas rounded-2xl p-4 space-y-2 text-xs"></div>
+                    <button onclick="convertShoppingListToOS()" class="w-full py-3 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs">
+                        Converter Requisição em OS
+                    </button>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 6: ATIVOS E QR CODE                                      -->
+            <!-- =============================================================== -->
+            <section id="module-ativos" class="module-view hidden px-5 sm:px-8 pb-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-forest-50 text-forest-800">QR: QGBT-01</span>
+                        <i class="fa-solid fa-qrcode text-2xl text-slate-800"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Quadro Geral QGBT-01</h3>
+                        <p class="text-xs text-slate-500">Bloco A • Subestação Elétrica • 380V/220V</p>
+                    </div>
+                    <button onclick="openQRScannerModal('QGBT-01')" class="w-full py-2.5 emerald-nav-gradient text-white font-bold text-xs rounded-xl">
+                        Simular Leitura QR & Histórico
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-forest-50 text-forest-800">QR: BOMBA-02</span>
+                        <i class="fa-solid fa-qrcode text-2xl text-slate-800"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Conjunto Motobomba 02</h3>
+                        <p class="text-xs text-slate-500">Bloco B • Casa de Bombas • Recalque 7.5 CV</p>
+                    </div>
+                    <button onclick="openQRScannerModal('BOMBA-02')" class="w-full py-2.5 emerald-nav-gradient text-white font-bold text-xs rounded-xl">
+                        Simular Leitura QR & Histórico
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-forest-50 text-forest-800">QR: ELV-01</span>
+                        <i class="fa-solid fa-qrcode text-2xl text-slate-800"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Elevador Social Torre C</h3>
+                        <p class="text-xs text-slate-500">Bloco C • Casa de Máquinas • Atlas Schindler</p>
+                    </div>
+                    <button onclick="openQRScannerModal('ELV-01')" class="w-full py-2.5 emerald-nav-gradient text-white font-bold text-xs rounded-xl">
+                        Simular Leitura QR & Histórico
+                    </button>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 7: INDICADORES E BI (MTTR, MTBF, SLA & CUSTOS)           -->
+            <!-- =============================================================== -->
+            <section id="module-bi" class="module-view hidden px-5 sm:px-8 pb-8 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/60 shadow-soft">
+                        <span class="text-xs text-slate-400">MTTR (Tempo Médio Reparo)</span>
+                        <p class="font-display text-3xl font-extrabold text-slate-900 mt-1">1h 42m</p>
+                        <span class="text-[11px] font-semibold text-forest-700">-18% vs mês anterior</span>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/60 shadow-soft">
+                        <span class="text-xs text-slate-400">MTBF (Entre Falhas)</span>
+                        <p class="font-display text-3xl font-extrabold text-slate-900 mt-1">412 h</p>
+                        <span class="text-[11px] font-semibold text-forest-700">Confiabilidade Alta</span>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/60 shadow-soft">
+                        <span class="text-xs text-slate-400">Preventiva vs Corretiva</span>
+                        <p id="biPreventiveRatio" class="font-display text-3xl font-extrabold text-slate-900 mt-1">68% / 32%</p>
+                        <span class="text-[11px] text-slate-500">Meta recomendada: 70/30</span>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/60 shadow-soft">
+                        <span class="text-xs text-slate-400">Custo Mensal Insumos</span>
+                        <p class="font-display text-3xl font-extrabold text-slate-900 mt-1">R$ 3.840</p>
+                        <span class="text-[11px] font-semibold text-forest-700">Dentro do orçamento</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft space-y-4">
+                        <h3 class="font-display text-base font-bold text-slate-900">Distribuição de Chamados por Especialidade</h3>
+                        <div id="biCategoryBars" class="space-y-3"></div>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft space-y-4">
+                        <h3 class="font-display text-base font-bold text-slate-900">Auditoria de Estoque Crítico</h3>
+                        <div id="biStockAlerts" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 8: LAUDOS E RELATÓRIOS                                   -->
+            <!-- =============================================================== -->
+            <section id="module-laudos" class="module-view hidden px-5 sm:px-8 pb-8 space-y-5">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display text-base font-bold text-slate-900">Emissão de Laudos Técnicos PDF</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Documentos com checklist assinado digitalmente, materiais aplicados e conformidade NBR.</p>
+                    </div>
+                    <button onclick="openLaudoPreview()" class="px-5 py-2.5 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs">
+                        Gerar Laudo da OS Selecionada
+                    </button>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 9: USUÁRIOS E PRESTADORES                                -->
+            <!-- =============================================================== -->
+            <section id="module-usuarios" class="module-view hidden px-5 sm:px-8 pb-8">
+                <div class="bg-white rounded-3xl border border-slate-200/60 shadow-soft overflow-hidden">
+                    <div class="p-5 border-b border-slate-100">
+                        <h3 class="font-display text-base font-bold text-slate-900">Perfis de Acesso & Equipe Técnica</h3>
+                        <p class="text-xs text-slate-500">Controle RBAC: Síndico, Administrador, Zelador, Técnico e Prestador Homologado</p>
+                    </div>
+                    <div class="divide-y divide-slate-100 text-xs">
+                        <div class="p-4 px-6 flex items-center justify-between">
+                            <div><p class="font-bold text-slate-900">Jonathan Elias Nascimento Silva</p><p class="text-slate-500">jonathan@meularplus.com.br</p></div>
+                            <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-800 font-bold">Administrador / Síndico</span>
+                        </div>
+                        <div class="p-4 px-6 flex items-center justify-between">
+                            <div><p class="font-bold text-slate-900">Carlos Eduardo (Elétrica & Automação)</p><p class="text-slate-500">NR-10 • CREA Ativo</p></div>
+                            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 font-bold">Técnico de Campo</span>
+                        </div>
+                        <div class="p-4 px-6 flex items-center justify-between">
+                            <div><p class="font-bold text-slate-900">Roberto Almeida (Hidráulica & Bombas)</p><p class="text-slate-500">Prestador Homologado</p></div>
+                            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 font-bold">Prestador de Serviços</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MÓDULO 10: CONFIGURAÇÕES                                        -->
+            <!-- =============================================================== -->
+            <section id="module-configuracoes" class="module-view hidden px-5 sm:px-8 pb-8">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft max-w-2xl space-y-4 text-xs">
+                    <h3 class="font-display text-base font-bold text-slate-900">Parâmetros de SLA & Integração API</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 bg-canvas rounded-2xl">
+                            <span class="text-slate-400 block">SLA Emergência (SOS)</span>
+                            <strong class="text-sm text-rose-600">Até 2 horas</strong>
+                        </div>
+                        <div class="p-4 bg-canvas rounded-2xl">
+                            <span class="text-slate-400 block">SLA Manutenção Preventiva</span>
+                            <strong class="text-sm text-forest-800">Até 24 horas</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DETALHES DA OS, CHECKLIST, ESTOQUE E ASSINATURA              -->
+    <!-- ===================================================================== -->
+    <div id="osDetailModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="modalOSCode" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg bg-forest-50 text-forest-900">OS-2026-101</span>
+                        <span id="modalOSBadge" class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">Elétrica</span>
+                    </div>
+                    <h3 id="modalOSTitle" class="font-display text-lg font-bold text-slate-900 mt-1">Inspeção de Quadro Elétrico</h3>
+                    <p id="modalOSSubtitle" class="text-xs text-slate-500">Bloco A • Responsável: Carlos Eduardo</p>
+                </div>
+                <button onclick="closeModal('osDetailModal')" class="w-9 h-9 rounded-full bg-canvas text-slate-500 hover:text-slate-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-display text-xs font-bold uppercase tracking-wider text-slate-700">Checklist Técnico de Execução</h4>
+                        <span id="modalChecklistProgress" class="font-mono text-xs text-forest-700 font-bold">0/0</span>
+                    </div>
+                    <div id="modalChecklistContainer" class="space-y-2"></div>
+                </div>
+
+                <div class="bg-canvas rounded-2xl p-4 space-y-3">
+                    <h4 class="font-display text-xs font-bold uppercase tracking-wider text-slate-700">Baixa de Materiais do Almoxarifado</h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="modalMaterialSelect" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs"></select>
+                        <input id="modalMaterialQty" type="number" min="1" value="1" class="w-20 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-center">
+                        <button onclick="addMaterialToCurrentOS()" class="px-4 py-2 emerald-nav-gradient text-white font-bold text-xs rounded-xl">Baixar</button>
+                    </div>
+                    <div id="modalMaterialsList" class="space-y-1.5 text-xs"></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <h4 class="font-display text-xs font-bold uppercase tracking-wider text-slate-700">Assinatura Digital do Técnico / Síndico</h4>
+                        <button onclick="clearSignature()" class="text-xs text-rose-600 hover:underline">Limpar assinatura</button>
+                    </div>
+                    <canvas id="signatureCanvas" width="600" height="110" class="w-full h-24 bg-canvas border border-dashed border-slate-300 rounded-2xl cursor-crosshair"></canvas>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+                    <button onclick="openLaudoPreview()" class="px-4 py-2.5 bg-canvas hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition">
+                        <i class="fa-regular fa-file-pdf mr-1.5"></i>Pré-visualizar Laudo PDF
+                    </button>
+                    <button onclick="concludeCurrentOS()" class="px-5 py-2.5 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-emerald-glow">
+                        Concluir & Validar OS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: EMITIR NOVA OS -->
+    <div id="newOSModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-display text-base font-bold text-slate-900">Emitir Ordem de Serviço Condominial</h3>
+                <button onclick="closeModal('newOSModal')" class="w-8 h-8 rounded-full bg-canvas text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="createNewOSFromDesktop(event)" class="p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Especialidade</label>
+                        <select id="newOSEspecialidade" onchange="updateSubcategoriasDropdown('newOSEspecialidade', 'newOSSubcategoria')" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-slate-800">
+                            <option value="ELETRICA">Elétrica (20 serviços)</option>
+                            <option value="HIDRAULICA">Hidráulica (20 serviços)</option>
+                            <option value="CIVIL">Civil & Pintura (20 serviços)</option>
+                            <option value="CLIMATIZACAO">Climatização</option>
+                            <option value="INCENDIO">Combate a Incêndio</option>
+                            <option value="ELEVADORES">Elevadores</option>
+                            <option value="JARDINAGEM">Jardinagem e Paisagismo</option>
+                            <option value="SEGURANCA">Segurança Eletrônica</option>
+                            <option value="PISCINAS">Piscinas</option>
+                        </select>
+                    </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Serviço Padronizado (Catálogo)</label>
                         <select id="newOSSubcategoria" onchange="syncNewOSFieldsFromCatalog()" class="w-full p-2.5 bg-canvas border border-slate-200 rounded-xl text-slate-800"></select>
