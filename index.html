@@ -517,14 +517,12 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
-                            <!-- Categoria a ser escolhida para manutenção: Elétrica, Hidráulica e/ou Civil & Pintura -->
                             <select id="aiCategorySelector" onchange="onAICategoryChange()" class="px-3.5 py-2 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none">
                                 <option value="ELETRICA">Categoria: Elétrica</option>
                                 <option value="HIDRAULICA">Categoria: Hidráulica</option>
                                 <option value="CIVIL">Categoria: Civil & Pintura</option>
                             </select>
 
-                            <!-- Botão para anexar/fotografar ocorrência durante abertura do chamado -->
                             <label for="aiPhotoUploadInput" class="px-3.5 py-2 bg-forest-50 hover:bg-forest-100 text-forest-900 border border-forest-200 font-semibold text-xs rounded-xl cursor-pointer flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-camera text-forest-700"></i>
                                 <span id="aiPhotoBtnLabel">Foto da Ocorrência</span>
@@ -618,7 +616,6 @@
 
                 <!-- LINHA 2: GRÁFICO DE BARRAS HACHURADAS + GRÁFICO DE ÁREA ONDULADA -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- Gráfico de Barras Hachuradas -->
                     <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-5">
                             <div>
@@ -628,61 +625,45 @@
                             <span class="text-xs font-mono font-semibold text-forest-800 bg-forest-50 px-3 py-1 rounded-full">2026</span>
                         </div>
 
-                        <!-- Grade de Barras -->
                         <div class="grid grid-cols-7 gap-2 sm:gap-4 items-end pt-2">
                             <div class="flex flex-col items-center">
                                 <span class="text-[10px] text-slate-400">Jan</span>
                                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">70</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[88%] bar-hatched rounded-t-xl"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[88%] bar-hatched rounded-t-xl"></div></div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <span class="text-[10px] text-slate-400">Fev</span>
                                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">57</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[74%] bar-hatched rounded-t-xl"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[74%] bar-hatched rounded-t-xl"></div></div>
                             </div>
                             <div class="flex flex-col items-center bg-gradient-to-b from-forest-50/90 to-transparent rounded-2xl pt-1">
                                 <span class="text-[10px] font-bold text-forest-900">Mar</span>
                                 <span class="font-display font-extrabold text-xs sm:text-sm text-forest-950 mb-3">50</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[64%] bar-active-solid rounded-t-xl shadow-sm"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[64%] bar-active-solid rounded-t-xl shadow-sm"></div></div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <span class="text-[10px] text-slate-400">Abr</span>
                                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">40</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[52%] bar-hatched rounded-t-xl"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[52%] bar-hatched rounded-t-xl"></div></div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <span class="text-[10px] text-slate-400">Mai</span>
                                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">30</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[40%] bar-hatched rounded-t-xl"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[40%] bar-hatched rounded-t-xl"></div></div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <span class="text-[10px] text-slate-400">Jun</span>
                                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">20</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[28%] bar-hatched rounded-t-xl"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[28%] bar-hatched rounded-t-xl"></div></div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <span class="text-[10px] text-slate-400">Jul</span>
                                 <span class="font-display font-bold text-xs sm:text-sm text-slate-800 mb-3">10</span>
-                                <div class="w-full h-36 flex items-end">
-                                    <div class="w-full h-[18%] bar-hatched rounded-t-xl"></div>
-                                </div>
+                                <div class="w-full h-36 flex items-end"><div class="w-full h-[18%] bar-hatched rounded-t-xl"></div></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Gráfico de Área Ondulada -->
                     <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
                         <div>
                             <h3 class="font-display text-base font-bold text-slate-900">Conformidade PMOC & NBR</h3>
@@ -713,7 +694,6 @@
 
                 <!-- LINHA 3: CENTRAL DE ACOMPANHAMENTO + MAPA DE ATIVOS + VELOCÍMETRO -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- Central de Acompanhamento -->
                     <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft">
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="font-display text-base font-bold text-slate-900">Central de Acompanhamento</h3>
@@ -762,7 +742,6 @@
                         </div>
                     </div>
 
-                    <!-- Planta & Mapa de Ativos com Pins -->
                     <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
                         <div class="flex items-center justify-between mb-2">
                             <h3 class="font-display text-base font-bold text-slate-900">Mapa de Ativos & Blocos</h3>
@@ -796,7 +775,6 @@
                         </div>
                     </div>
 
-                    <!-- Velocímetro Semicircular -->
                     <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft flex flex-col justify-between">
                         <h3 class="font-display text-base font-bold text-slate-900">Status de Performance</h3>
 
@@ -1370,12 +1348,55 @@
                 </div>
 
                 <div class="bg-canvas rounded-2xl p-4 space-y-3">
-                    <h4 class="font-display text-xs font-bold uppercase tracking-wider text-slate-700">Baixa de Materiais do Almoxarifado</h4>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <select id="modalMaterialSelect" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs"></select>
-                        <input id="modalMaterialQty" type="number" min="1" value="1" class="w-20 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-center">
-                        <button onclick="addMaterialToCurrentOS()" class="px-4 py-2 emerald-nav-gradient text-white font-bold text-xs rounded-xl">Baixar</button>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-display text-xs font-bold uppercase tracking-wider text-slate-700">Baixa de Materiais do Almoxarifado</h4>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] text-slate-500 font-medium">Cotação:</span>
+                            <select id="modalCotacaoMode" onchange="handleCotacaoModeChange()" class="px-2.5 py-1 bg-white border border-slate-200 rounded-xl text-xs font-bold text-forest-900 focus:outline-none">
+                                <option value="COM_MATERIAL">Com material</option>
+                                <option value="SEM_MATERIAL">Sem material</option>
+                            </select>
+                        </div>
                     </div>
+
+                    <div id="modalMaterialControlsWrapper" class="space-y-2.5">
+                        <!-- Filtro Cascata: Categoria -> Subcategoria -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">1. Categoria</label>
+                                <select id="modalMaterialCategoria" onchange="onModalMaterialCategoriaChange()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none">
+                                    <option value="Elétrica">Elétrica</option>
+                                    <option value="Hidráulica">Hidráulica</option>
+                                    <option value="Civil & Pintura">Civil & Pintura</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">2. Subcategoria</label>
+                                <select id="modalMaterialSubcategoria" onchange="onModalMaterialSubcategoriaChange()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none"></select>
+                            </div>
+                        </div>
+
+                        <!-- Material Indicado na Inspeção + Quantidade + Botão Baixar -->
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="flex-1">
+                                <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">3. Material Indicado na Inspeção (Almoxarifado)</label>
+                                <select id="modalMaterialSelect" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none"></select>
+                            </div>
+                            <div class="w-full sm:w-20">
+                                <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">Qtd</label>
+                                <input id="modalMaterialQty" type="number" min="1" value="1" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-center font-mono">
+                            </div>
+                            <div class="sm:self-end">
+                                <button type="button" onclick="addMaterialToCurrentOS()" class="w-full sm:w-auto px-4 py-2 emerald-nav-gradient text-white font-bold text-xs rounded-xl whitespace-nowrap">Baixar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="modalNoMaterialNotice" class="hidden p-3 rounded-xl bg-white border border-slate-200/80 text-[11px] text-slate-600">
+                        <i class="fa-solid fa-circle-info text-forest-700 mr-1.5"></i>
+                        Cotação definida como <strong>Sem material</strong> (mão de obra / inspeção sem consumo de itens do almoxarifado).
+                    </div>
+
                     <div id="modalMaterialsList" class="space-y-1.5 text-xs"></div>
                 </div>
 
@@ -1787,83 +1808,118 @@
             { codigo: 'PIS-001', especialidade: 'PISCINAS', servico: 'Tratamento da água, bombas e filtros de piscinas', tipo: 'PREVENTIVA', periodicidade: 'Semanal', prioridade: 'MEDIA', responsavel: 'Piscineiro / Operador', evidencia: 'Fotos antes/depois', procedimento: 'Controlar pH/cloro, aspirar fundo, retrolavar filtro e inspecionar motobomba.', status: 'Ativo' }
         ];
 
-        let currentCatalogoFilter = 'TODAS';
-        let currentHomeFilter = 'TODAS';
-        let activeOSId = 'OS-2026-101';
-        let isDrawing = false;
-
-        let almoxarifado = [
-            { id: 'MAT-01', nome: 'Disjuntor Tripolar DIN 63A Curva C', categoria: 'Elétrica', saldo: 4, minimo: 2, unidade: 'un', custo: 89.90 },
-            { id: 'MAT-02', nome: 'Tomada Dupla 20A Padrão NBR 14136', categoria: 'Elétrica', saldo: 12, minimo: 5, unidade: 'un', custo: 28.50 },
-            { id: 'MAT-03', nome: 'Luminária Painel LED Embutir 24W 6500K', categoria: 'Elétrica', saldo: 8, minimo: 4, unidade: 'un', custo: 42.00 },
-            { id: 'MAT-04', nome: 'Selo Mecânico 1.1/4" Motobomba', categoria: 'Hidráulica', saldo: 1, minimo: 2, unidade: 'un', custo: 145.00 },
-            { id: 'MAT-05', nome: 'Registro de Esfera Soldável 50mm', categoria: 'Hidráulica', saldo: 3, minimo: 2, unidade: 'un', custo: 54.00 },
-            { id: 'MAT-06', nome: 'Válvula de Retenção Horizontal 1.1/2"', categoria: 'Hidráulica', saldo: 1, minimo: 2, unidade: 'un', custo: 112.00 },
-            { id: 'MAT-07', nome: 'Tinta Acrílica Fosca Branco Gelo 18L', categoria: 'Civil & Pintura', saldo: 2, minimo: 2, unidade: 'lata', custo: 320.00 },
-            { id: 'MAT-08', nome: 'Massa Corrida PVA Barrica 25kg', categoria: 'Civil & Pintura', saldo: 3, minimo: 1, unidade: 'un', custo: 98.00 }
-        ];
+        const aiAssetProfiles = {
+            ELETRICA: {
+                servico: 'Inspeção de quadros elétricos',
+                local: 'Bloco A • Quadro elétrico',
+                riskLabel: 'Risco Moderado • Elétrica',
+                riskClass: 'bg-amber-100 text-amber-800',
+                mtbf: '480h',
+                mttr: '1h 25m',
+                rel: '94.2%',
+                diagnosis: 'Categoria <strong>Elétrica</strong> selecionada. Anexe uma foto do quadro, disjuntor ou ponto de falha e clique em <strong>Analisar Foto & IA</strong> para obter a pré-análise visual do problema e plano de manutenção.',
+                actions: [
+                    'Executar termografia sob carga e reaperto com torquímetro calibrado (NBR 5410).',
+                    'Validar atuação do DR e DPS, registrando evidência fotográfica antes/depois via QR.',
+                    'Manter disjuntor tripolar 63A de reserva no almoxarifado para reduzir MTTR em 32%.'
+                ]
+            },
+            HIDRAULICA: {
+                servico: 'Inspeção de bombas hidráulicas',
+                local: 'Bloco B • Casa de bombas',
+                riskLabel: 'Atenção Preditiva • Hidráulica',
+                riskClass: 'bg-sky-100 text-sky-800',
+                mtbf: '360h',
+                mttr: '1h 45m',
+                rel: '90.8%',
+                diagnosis: 'Categoria <strong>Hidráulica</strong> selecionada. Anexe uma foto da bomba, tubulação, registro ou ponto de umidade e clique em <strong>Analisar Foto & IA</strong> para diagnóstico visual.',
+                actions: [
+                    'Inspecionar selo mecânico, válvulas de retenção e pressão manométrica na linha de recalque.',
+                    'Verificar boias de nível automático e estanqueidade dos registros no barrilete.',
+                    'Registrar evidência fotográfica após teste operacional das bombas.'
+                ]
+            },
+            CIVIL: {
+                servico: 'Inspeção de trincas e fissuras',
+                local: 'Bloco B • Áreas Comuns',
+                riskLabel: 'Conservação • Civil & Pintura',
+                riskClass: 'bg-orange-100 text-orange-800',
+                mtbf: '640h',
+                mttr: '2h 05m',
+                rel: '93.5%',
+                diagnosis: 'Categoria <strong>Civil & Pintura</strong> selecionada. Anexe uma foto da fissura, infiltração, pintura ou revestimento e clique em <strong>Analisar Foto & IA</strong> para avaliação.',
+                actions: [
+                    'Classificar fissuras/manchas e verificar origem de umidade ou falha de impermeabilização.',
+                    'Executar preparo de superfície, correção com massa/reboco e pintura de acabamento.',
+                    'Registrar foto antes e depois no laudo de conservação predial.'
+                ]
+            }
+        };
 
         let ordensServico = [
             {
                 id: 'OS-2026-101',
                 qrCode: 'QGBT-01',
                 especialidade: 'ELETRICA',
-                subcategoria: 'ELE-001 • Inspeção de quadros elétricos',
+                subcategoria: 'Inspeção de quadros elétricos',
                 tipo: 'PREVENTIVA',
                 ativo: 'Quadro Geral QGBT-01',
                 local: 'Bloco A • Quadro elétrico',
-                descricao: 'Inspeção térmica, reaperto de barramentos e verificação dos dispositivos DR/DPS.',
+                descricao: 'Inspeção preventiva, aperto de bornes e verificação de disjuntores e DR/DPS.',
                 prioridade: 'ALTA',
                 status: 'ABERTA',
                 tecnico: 'Carlos Eduardo',
                 iniciais: 'CE',
                 sla: 'SLA: 6h',
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: 'Verificar tensão de entrada e balanceamento das fases (380V/220V)', medicao: '220V / 127V', feito: true },
-                    { id: 2, texto: 'Inspecionar aperto dos bornes e disjuntores no quadro', medicao: 'Torque OK', feito: false },
-                    { id: 3, texto: 'Testar funcionamento de dispositivo DR e sinalização DPS', medicao: '', feito: false }
+                    { id: 1, texto: 'Desenergizar circuito e aplicar bloqueio de segurança (NR-10)', medicao: '0V', feito: true },
+                    { id: 2, texto: 'Inspecionar aperto dos bornes, disjuntores e barramentos no quadro', medicao: 'Torque OK', feito: false },
+                    { id: 3, texto: 'Registrar fotografia antes/depois e validar grandezas elétricas', medicao: '220V', feito: false }
                 ],
-                materiais: [{ matId: 'MAT-01', nome: 'Disjuntor Tripolar DIN 63A Curva C', qtd: 1, unidade: 'un' }],
+                materiais: [],
                 assinaturaSalva: false
             },
             {
                 id: 'OS-2026-102',
                 qrCode: 'BOMBA-02',
                 especialidade: 'HIDRAULICA',
-                subcategoria: 'HID-001 • Inspeção de bombas hidráulicas',
+                subcategoria: 'Inspeção de bombas hidráulicas',
                 tipo: 'PREVENTIVA',
                 ativo: 'Conjunto Motobomba 02',
                 local: 'Bloco B • Casa de bombas',
-                descricao: 'Inspeção preventiva mensal do sistema de recalque e vedação do selo mecânico.',
+                descricao: 'Verificação de selo mecânico, pressão de recalque e alternância de bombas.',
                 prioridade: 'MEDIA',
                 status: 'CONCLUIDA',
                 tecnico: 'Roberto Almeida',
                 iniciais: 'RA',
-                sla: 'Concluída no SLA',
+                sla: 'SLA: 24h',
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: 'Inspecionar estanqueidade de conexões e válvulas', medicao: 'Sem vazamento', feito: true },
-                    { id: 2, texto: 'Verificar pressão manométrica na linha', medicao: '4.8 bar', feito: true }
+                    { id: 1, texto: 'Inspecionar estanqueidade de conexões, registros e válvulas', medicao: 'Sem vazamento', feito: true },
+                    { id: 2, texto: 'Verificar pressão manométrica na linha de recalque', medicao: '3.2 bar', feito: true }
                 ],
-                materiais: [{ matId: 'MAT-04', nome: 'Selo Mecânico 1.1/4" Motobomba', qtd: 1, unidade: 'un' }],
+                materiais: [{ matId: 'MAT-05', nome: 'Registro de Esfera Soldável 50mm', qtd: 1, unidade: 'un' }],
                 assinaturaSalva: true
             },
             {
                 id: 'OS-2026-103',
                 qrCode: 'ELV-01',
                 especialidade: 'ELEVADORES',
-                subcategoria: 'ELV-001 • Inspeção preventiva e testes de segurança de elevadores',
+                subcategoria: 'Inspeção eletromecânica de cabina e casa de máquinas',
                 tipo: 'PREVENTIVA',
                 ativo: 'Elevador Social Torre C',
                 local: 'Bloco C • Elevador social',
-                descricao: 'Calibração de nivelamento de cabina, sensores de porta e freios eletromecânicos.',
+                descricao: 'Teste de nivelamento, freios, sensores de porta e interfone de emergência.',
                 prioridade: 'ALTA',
                 status: 'EM_CURSO',
-                tecnico: 'Equipe Atlas Homologada',
-                iniciais: 'EA',
-                sla: 'SLA: 4h',
+                tecnico: 'Equipe Elevadores',
+                iniciais: 'EE',
+                sla: 'SLA: 6h',
+                cotacaoModo: 'SEM_MATERIAL',
                 checklist: [
-                    { id: 1, texto: 'Verificar nivelamento de cabina nos 18 pavimentos', medicao: '±2mm OK', feito: true },
-                    { id: 2, texto: 'Testar interfone de emergência e luz auxiliar', medicao: '', feito: false }
+                    { id: 1, texto: 'Verificar nivelamento de cabina, freios, cabos de tração e interfone', medicao: '±2mm', feito: true },
+                    { id: 2, texto: 'Validar sensores de barreira de porta e iluminação de emergência', medicao: 'OK', feito: false }
                 ],
                 materiais: [],
                 assinaturaSalva: false
@@ -1871,63 +1927,67 @@
         ];
 
         let homeTasks = [
-            { id: 'H-01', area: 'ELETRICA', periodicidade: 'Mensal', titulo: 'Teste de Disjuntores DR & Iluminação de Emergência', desc: 'Acionar botão de teste em todos os quadros de distribuição dos blocos A, B e C.', dica: 'Garantir autonomia mínima de 1 hora nas rotas de fuga.', concluido: true },
-            { id: 'H-02', area: 'HIDRAULICA', periodicidade: 'Semestral', titulo: 'Limpeza e Desinfecção dos Reservatórios (Cisterna & Superior)', desc: 'Higienizar reservatórios, revisar boias de nível e emitir laudo de potabilidade.', dica: 'Programar limpeza aos sábados comunicando os moradores com 72h.', concluido: false },
-            { id: 'H-03', area: 'CIVIL', periodicidade: 'Anual', titulo: 'Inspeção de Fachada, Impermeabilização e Calhas Pluviais', desc: 'Verificar rejuntes, rufos metálicos, mantas asfálticas e desobstrução de ralos.', dica: 'Executar antes do período chuvoso para evitar infiltrações.', concluido: false }
+            {
+                id: 'PRV-01',
+                area: 'ELETRICA',
+                periodicidade: 'Mensal',
+                titulo: 'Inspeção de Quadros Elétricos & DR/DPS',
+                desc: 'Verificação de temperatura, bornes, disjuntores e teste mensal de DR/DPS.',
+                dica: 'Executar com bloqueio de segurança e registrar evidência fotográfica.',
+                concluido: false
+            },
+            {
+                id: 'PRV-02',
+                area: 'HIDRAULICA',
+                periodicidade: 'Semestral',
+                titulo: 'Limpeza de Reservatórios Superior e Inferior',
+                desc: 'Higienização, desinfecção e verificação de boias e extravasores.',
+                dica: 'Agendar com aviso prévio aos condôminos e monitorar nível da cisterna.',
+                concluido: true
+            },
+            {
+                id: 'PRV-03',
+                area: 'CIVIL',
+                periodicidade: 'Semestral',
+                titulo: 'Inspeção de Fachadas, Impermeabilização e Fissuras',
+                desc: 'Avaliação preventiva de áreas expostas, lajes, calhas e juntas.',
+                dica: 'Mapear pontos de umidade antes do período chuvoso.',
+                concluido: false
+            }
         ];
 
-        const aiAssetProfiles = {
-            'ELETRICA': {
-                especialidade: 'ELETRICA',
-                ativo: 'Categoria: Elétrica • Quadro & Circuitos',
-                local: 'Bloco A • Quadro elétrico',
-                servico: 'ELE-019 • Pré-análise elétrica e termografia',
-                riskLabel: 'Risco Moderado',
-                riskClass: 'bg-amber-100 text-amber-800',
-                mtbf: '480h',
-                mttr: '1h 25m',
-                rel: '94.2%',
-                diagnosis: 'Na categoria <strong>Elétrica</strong>, a pré-análise avalia aquecimento de bornes, desbalanceamento de fases, desarme de disjuntores e proteção DR/DPS. Envie a foto da ocorrência para refinar o diagnóstico visual.',
-                actions: [
-                    'Desenergizar circuito e inspecionar pontos de aquecimento, oxidação ou bornes frouxos (NBR 5410).',
-                    'Testar dispositivos DR/DPS e registrar foto de evidência antes e depois da intervenção.',
-                    'Verificar disponibilidade de disjuntor de reposição para reduzir o MTTR do chamado.'
-                ]
-            },
-            'HIDRAULICA': {
-                especialidade: 'HIDRAULICA',
-                ativo: 'Categoria: Hidráulica • Bombas & Rede',
-                local: 'Bloco B • Casa de bombas / Prumadas',
-                servico: 'HID-001 • Pré-análise hidráulica e estanqueidade',
-                riskLabel: 'Atenção Preditiva',
-                riskClass: 'bg-amber-100 text-amber-800',
-                mtbf: '360h',
-                mttr: '1h 50m',
-                rel: '89.6%',
-                diagnosis: 'Na categoria <strong>Hidráulica</strong>, a pré-análise foca em vazamentos, infiltração por tubulação, vedação de registros/selos mecânicos e pressão de recalque. Anexe a foto do local para pré-diagnóstico.',
-                actions: [
-                    'Isolar o registro/ramal afetado e verificar estanqueidade de conexões, selos mecânicos e juntas.',
-                    'Aferir pressão manométrica e checar boias de nível / bombas de recalque e drenagem.',
-                    'Confirmar estoque de reparos hidráulicos antes de despachar a equipe de campo.'
-                ]
-            },
-            'CIVIL': {
-                especialidade: 'CIVIL',
-                ativo: 'Categoria: Civil & Pintura • Estrutura & Acabamento',
-                local: 'Áreas Comuns • Fachadas, Paredes & Pisos',
-                servico: 'CIV-001 • Pré-análise civil, fissuras e pintura',
-                riskLabel: 'Avaliação Técnica',
-                riskClass: 'bg-sky-100 text-sky-800',
-                mtbf: '720h',
-                mttr: '2h 30m',
-                rel: '95.8%',
-                diagnosis: 'Na categoria <strong>Civil & Pintura</strong>, a pré-análise identifica trincas, fissuras, desplacamento de pintura/revestimento e manchas de umidade. Anexe a foto para classificar severidade e plano de recomposição.',
-                actions: [
-                    'Classificar se a fissura/mancha é superficial (acabamento/umidade) ou exige intervenção estrutural/impermeabilização.',
-                    'Preparar superfície (raspagem, selador, massa ou recomposição de reboco) e aplicar pintura padronizada.',
-                    'Registrar foto final com área limpa e sinalizada para validação do laudo.'
-                ]
-            }
+        let currentCatalogoFilter = 'TODAS';
+        let currentHomeFilter = 'TODAS';
+        let activeOSId = 'OS-2026-101';
+        let isDrawing = false;
+
+        let almoxarifado = [
+            { id: 'MAT-01', nome: 'Disjuntor Tripolar DIN 63A Curva C', categoria: 'Elétrica', subcategoria: 'Quadros & Disjuntores', saldo: 4, minimo: 2, unidade: 'un', custo: 89.90 },
+            { id: 'MAT-02', nome: 'Tomada Dupla 20A Padrão NBR 14136', categoria: 'Elétrica', subcategoria: 'Tomadas, Interruptores & Cabos', saldo: 12, minimo: 5, unidade: 'un', custo: 28.50 },
+            { id: 'MAT-03', nome: 'Luminária Painel LED Embutir 24W 6500K', categoria: 'Elétrica', subcategoria: 'Iluminação & Emergência', saldo: 8, minimo: 4, unidade: 'un', custo: 42.00 },
+            { id: 'MAT-04', nome: 'Selo Mecânico 1.1/4" Motobomba', categoria: 'Hidráulica', subcategoria: 'Bombas, Recalque & Pressão', saldo: 1, minimo: 2, unidade: 'un', custo: 145.00 },
+            { id: 'MAT-05', nome: 'Registro de Esfera Soldável 50mm', categoria: 'Hidráulica', subcategoria: 'Registros, Válvulas & Tubos', saldo: 3, minimo: 2, unidade: 'un', custo: 54.00 },
+            { id: 'MAT-06', nome: 'Válvula de Retenção Horizontal 1.1/2"', categoria: 'Hidráulica', subcategoria: 'Registros, Válvulas & Tubos', saldo: 1, minimo: 2, unidade: 'un', custo: 112.00 },
+            { id: 'MAT-07', nome: 'Tinta Acrílica Fosca Branco Gelo 18L', categoria: 'Civil & Pintura', subcategoria: 'Pintura, Seladores & Acabamento', saldo: 2, minimo: 2, unidade: 'lata', custo: 320.00 },
+            { id: 'MAT-08', nome: 'Massa Corrida PVA Barrica 25kg', categoria: 'Civil & Pintura', subcategoria: 'Fissuras, Reboco & Impermeabilização', saldo: 3, minimo: 1, unidade: 'un', custo: 98.00 }
+        ];
+
+        const subcategoriasPorCategoriaAlmox = {
+            'Elétrica': [
+                'Quadros & Disjuntores',
+                'Tomadas, Interruptores & Cabos',
+                'Iluminação & Emergência'
+            ],
+            'Hidráulica': [
+                'Bombas, Recalque & Pressão',
+                'Registros, Válvulas & Tubos',
+                'Reservatórios & Drenagem'
+            ],
+            'Civil & Pintura': [
+                'Fissuras, Reboco & Impermeabilização',
+                'Pintura, Seladores & Acabamento',
+                'Pisos, Calçadas & Esquadrias'
+            ]
         };
 
         let aiUploadedImageBase64 = '';
@@ -2063,7 +2123,6 @@
                 };
             }
 
-            // CIVIL & PINTURA
             if (noteLower.includes('trinc') || noteLower.includes('fissur') || noteLower.includes('infiltra') || noteLower.includes('manch') || telemetry.warmRatio > 10) {
                 return {
                     riskLabel: 'Risco Moderado/Alto • Fissura / Infiltração',
@@ -2378,6 +2437,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 tecnico: espInfo.responsavelPadrao,
                 iniciais: espInfo.responsavelPadrao.slice(0, 2).toUpperCase(),
                 sla: `SLA: 6h • MTTR Alvo ${analysis.mttr}`,
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: analysis.actions.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
                 materiais: [],
                 assinaturaSalva: false
@@ -2596,6 +2656,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                         tecnico: os.tecnico?.nome || 'Equipe Técnica',
                         iniciais: (os.tecnico?.nome || 'ET').split(' ').map(n => n[0]).join('').slice(0, 2),
                         sla: 'SLA: 6h',
+                        cotacaoModo: (os.materiaisUsados && os.materiaisUsados.length > 0) ? 'COM_MATERIAL' : 'SEM_MATERIAL',
                         checklist: (os.checklistItens || []).map(item => ({
                             id: item.id,
                             texto: item.descricaoTarefa,
@@ -2839,6 +2900,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 tecnico: item.responsavel,
                 iniciais: item.responsavel.slice(0, 2).toUpperCase(),
                 sla: `Periodicidade: ${periodicidade}`,
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: [
                     { id: 1, texto: item.procedimento, medicao: '', feito: false },
                     { id: 2, texto: `Registrar evidência: ${item.evidencia}`, medicao: '', feito: false }
@@ -3045,6 +3107,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 tecnico: 'Carlos Eduardo',
                 iniciais: 'CE',
                 sla: 'SLA: 24h',
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: [{ id: 1, texto: 'Conferir recebimento e nota fiscal dos insumos', medicao: '', feito: false }],
                 materiais: [],
                 assinaturaSalva: false
@@ -3110,6 +3173,16 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
             document.getElementById('modalOSTitle').textContent = `${os.subcategoria} • ${os.ativo}`;
             document.getElementById('modalOSSubtitle').textContent = `${os.local} • Responsável: ${os.tecnico}`;
 
+            const cotacaoSel = document.getElementById('modalCotacaoMode');
+            if (cotacaoSel) cotacaoSel.value = os.cotacaoModo || 'COM_MATERIAL';
+
+            const catSel = document.getElementById('modalMaterialCategoria');
+            if (catSel) {
+                catSel.value = esp.nome === 'Hidráulica' ? 'Hidráulica' : (esp.nome === 'Civil & Pintura' ? 'Civil & Pintura' : 'Elétrica');
+            }
+
+            onModalMaterialCategoriaChange();
+            handleCotacaoModeChange();
             renderOSChecklist(os);
             renderOSMaterials(os);
             clearSignature();
@@ -3117,47 +3190,109 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
         }
 
         function renderOSChecklist(os) {
-            const feitos = os.checklist.filter(c => c.feito).length;
-            document.getElementById('modalChecklistProgress').textContent = `${feitos}/${os.checklist.length} itens`;
-            document.getElementById('modalChecklistContainer').innerHTML = os.checklist.map((item, idx) => `
-                <div class="p-3 rounded-2xl border ${item.feito ? 'bg-forest-50/60 border-forest-200' : 'bg-canvas border-slate-200/70'} flex items-center justify-between gap-2 text-xs">
-                    <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-                        <input type="checkbox" ${item.feito ? 'checked' : ''} onchange="toggleChecklistItem(${idx})" class="w-4 h-4 accent-forest-800 rounded">
+            const container = document.getElementById('modalChecklistContainer');
+            const progressEl = document.getElementById('modalChecklistProgress');
+            if (!container) return;
+
+            const items = Array.isArray(os.checklist) ? os.checklist : [];
+            const feitos = items.filter(i => i.feito).length;
+            if (progressEl) progressEl.textContent = `${feitos}/${items.length}`;
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 italic">Nenhum item de checklist cadastrado para esta OS.</p>';
+                return;
+            }
+
+            container.innerHTML = items.map((item, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-canvas p-3 rounded-2xl border border-slate-200/70 text-xs">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                        <input type="checkbox" ${item.feito ? 'checked' : ''} onchange="toggleOSChecklistItem(${idx})" class="mt-0.5 rounded border-slate-300 text-forest-800 focus:ring-forest-700">
                         <span class="${item.feito ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${item.texto}</span>
                     </label>
-                    <input type="text" value="${item.medicao}" onchange="updateChecklistMedicao(${idx}, this.value)" placeholder="Valor/Medição" class="w-24 px-2 py-1 bg-white border border-slate-200 rounded-lg font-mono text-[11px]">
+                    <input type="text" value="${item.medicao || ''}" onchange="updateOSChecklistMedicao(${idx}, this.value)" placeholder="Medição / Obs" class="px-2.5 py-1 bg-white border border-slate-200 rounded-xl text-[11px] font-mono text-slate-700 w-full sm:w-32 focus:outline-none">
                 </div>
             `).join('');
         }
 
-        function toggleChecklistItem(idx) {
+        function toggleOSChecklistItem(idx) {
             const os = ordensServico.find(o => o.id === activeOSId);
-            if (os) {
-                os.checklist[idx].feito = !os.checklist[idx].feito;
-                renderOSChecklist(os);
-            }
+            if (!os || !os.checklist[idx]) return;
+            os.checklist[idx].feito = !os.checklist[idx].feito;
+            renderOSChecklist(os);
         }
 
-        function updateChecklistMedicao(idx, val) {
+        function updateOSChecklistMedicao(idx, valor) {
             const os = ordensServico.find(o => o.id === activeOSId);
-            if (os) os.checklist[idx].medicao = val;
+            if (!os || !os.checklist[idx]) return;
+            os.checklist[idx].medicao = valor;
+        }
+
+        function handleCotacaoModeChange() {
+            const mode = document.getElementById('modalCotacaoMode')?.value || 'COM_MATERIAL';
+            const os = ordensServico.find(o => o.id === activeOSId);
+            if (os) os.cotacaoModo = mode;
+
+            const controlsEl = document.getElementById('modalMaterialControlsWrapper');
+            const noticeEl = document.getElementById('modalNoMaterialNotice');
+            if (mode === 'SEM_MATERIAL') {
+                if (controlsEl) controlsEl.classList.add('hidden');
+                if (noticeEl) noticeEl.classList.remove('hidden');
+            } else {
+                if (controlsEl) controlsEl.classList.remove('hidden');
+                if (noticeEl) noticeEl.classList.add('hidden');
+            }
+            if (os) renderOSMaterials(os);
+        }
+
+        function onModalMaterialCategoriaChange() {
+            const cat = document.getElementById('modalMaterialCategoria')?.value || 'Elétrica';
+            const subSel = document.getElementById('modalMaterialSubcategoria');
+            if (!subSel) return;
+
+            const subs = subcategoriasPorCategoriaAlmox[cat] || ['Geral'];
+            subSel.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join('');
+            onModalMaterialSubcategoriaChange();
+        }
+
+        function onModalMaterialSubcategoriaChange() {
+            const cat = document.getElementById('modalMaterialCategoria')?.value || 'Elétrica';
+            const sub = document.getElementById('modalMaterialSubcategoria')?.value || '';
+            const matSel = document.getElementById('modalMaterialSelect');
+            if (!matSel) return;
+
+            const porSub = almoxarifado.filter(m => m.categoria === cat && m.subcategoria === sub);
+            const porCat = almoxarifado.filter(m => m.categoria === cat);
+            const lista = porSub.length > 0 ? porSub : (porCat.length > 0 ? porCat : almoxarifado);
+
+            matSel.innerHTML = lista.map(m =>
+                `<option value="${m.id}">${m.nome} • ${m.subcategoria} (Saldo: ${m.saldo} ${m.unidade})</option>`
+            ).join('');
         }
 
         function populateAlmoxarifadoSelect() {
-            const sel = document.getElementById('modalMaterialSelect');
-            if (!sel) return;
-            sel.innerHTML = almoxarifado.map(m => `<option value="${m.id}">${m.nome} (Saldo: ${m.saldo} ${m.unidade})</option>`).join('');
+            onModalMaterialCategoriaChange();
         }
 
         function renderOSMaterials(os) {
             const list = document.getElementById('modalMaterialsList');
             if (!list) return;
+            const mode = os.cotacaoModo || 'COM_MATERIAL';
+            if (mode === 'SEM_MATERIAL' && os.materiais.length === 0) {
+                list.innerHTML = '<p class="text-forest-800 font-medium">Cotação configurada: Sem material.</p>';
+                return;
+            }
             list.innerHTML = os.materiais.length === 0
                 ? '<p class="text-slate-400 italic">Nenhum material baixado nesta OS.</p>'
                 : os.materiais.map(m => `<div class="flex justify-between bg-white px-3 py-2 rounded-xl border border-slate-200/70"><span>${m.nome}</span><strong class="font-mono">${m.qtd} ${m.unidade}</strong></div>`).join('');
         }
 
         function addMaterialToCurrentOS() {
+            const mode = document.getElementById('modalCotacaoMode')?.value || 'COM_MATERIAL';
+            if (mode === 'SEM_MATERIAL') {
+                showToast('A cotação está marcada como "Sem material". Altere para "Com material" para baixar itens.', 'error');
+                return;
+            }
+
             const os = ordensServico.find(o => o.id === activeOSId);
             const matId = document.getElementById('modalMaterialSelect').value;
             const qty = parseInt(document.getElementById('modalMaterialQty').value, 10) || 1;
@@ -3168,7 +3303,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
             }
             mat.saldo -= qty;
             os.materiais.push({ matId: mat.id, nome: mat.nome, qtd: qty, unidade: mat.unidade });
-            populateAlmoxarifadoSelect();
+            onModalMaterialSubcategoriaChange();
             renderOSMaterials(os);
             renderAllViews();
             showToast(`Baixa de ${qty}x ${mat.nome} registrada!`, 'success');
@@ -3239,6 +3374,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 tecnico,
                 iniciais: tecnico.split(' ').map(n => n[0]).join('').slice(0, 2),
                 sla: prioridade === 'CRITICA' ? 'SLA: 2h' : 'SLA: 6h',
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: itemCatalogo
                     ? [
                         { id: 1, texto: itemCatalogo.procedimento, medicao: '', feito: false },
@@ -3284,6 +3420,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 tecnico: 'Plantão 24h Acionado',
                 iniciais: 'SO',
                 sla: 'SLA CRÍTICO: 2h',
+                cotacaoModo: 'COM_MATERIAL',
                 checklist: [{ id: 1, texto: 'Isolar área de risco e estabilizar sistema imediatamente', medicao: '', feito: false }],
                 materiais: [],
                 assinaturaSalva: false
