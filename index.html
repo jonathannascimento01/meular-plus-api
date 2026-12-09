@@ -104,7 +104,7 @@
 <body class="text-slate-800 font-sans antialiased selection:bg-forest-100 selection:text-forest-900">
 
     <!-- ===================================================================== -->
-    <!-- AMBIENTE 1: TELA DE ACESSO / LOGIN SEPARADA DO SISTEMA                -->
+    <!-- AMBIENTE 1: TELA PRINCIPAL (CAPA + LOGIN E CADASTRO)                  -->
     <!-- ===================================================================== -->
     <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-canvas">
         <div class="w-full max-w-5xl bg-white rounded-[2rem] shadow-card border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
@@ -261,11 +261,11 @@
                     </button>
                 </div>
 
-                <!-- Botão de retorno rápido caso o usuário já esteja autenticado e tenha clicado no logo MeuLar+ -->
+                <!-- Botão de retorno rápido caso haja sessão salva ou usuário tenha clicado no logo MeuLar+ -->
                 <div id="returnToDashboardBar" class="hidden mt-4 pt-4 border-t border-slate-100">
                     <button type="button" onclick="returnToActiveDashboard()" class="w-full py-2.5 px-4 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-900 font-display font-bold text-xs border border-forest-200 flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span>Voltar para o Painel Operacional Ativo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>Continuar Sessão no Painel Operacional</span>
                     </button>
                 </div>
             </div>
@@ -1763,14 +1763,21 @@
         let hasSignature = false;
 
         // =====================================================================
-        // INICIALIZAÇÃO & AUTENTICAÇÃO
+        // INICIALIZAÇÃO & AUTENTICAÇÃO (SEMPRE ABRE LOGIN/CADASTRO PRIMEIRO)
         // =====================================================================
         window.onload = async function() {
             initSignatureCanvas();
             renderAllViews();
             await checkBackendHealth();
+
+            // Garante que a tela de Login e Cadastro abra sempre primeiro
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('mainAppShell').classList.add('hidden');
+
+            // Se já houver token salvo de sessão anterior, exibe atalho opcional para continuar
             if (API_CONFIG.token && API_CONFIG.imovelId) {
-                enterMainApp(true);
+                const returnBar = document.getElementById('returnToDashboardBar');
+                if (returnBar) returnBar.classList.remove('hidden');
             }
         };
 
@@ -1928,8 +1935,11 @@
         }
 
         function returnToActiveDashboard() {
-            document.getElementById('authScreen').classList.add('hidden');
-            document.getElementById('mainAppShell').classList.remove('hidden');
+            if (API_CONFIG.token && API_CONFIG.imovelId) {
+                enterMainApp(true);
+            } else {
+                enterMainApp(false);
+            }
         }
 
         function logoutSession() {
@@ -2048,6 +2058,8 @@
         function switchCondominio(nome) {
             API_CONFIG.condominioAtivo = nome;
             document.getElementById('condominioSelector').value = nome;
+            const activeLabel = document.getElementById('activeCondoLabel');
+            if (activeLabel) activeLabel.textContent = nome;
             showToast(`Condomínio ativo: ${nome}`, 'success');
         }
 
@@ -2110,8 +2122,8 @@
                 const tipoBadge = {
                     PREVENTIVA: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-forest-50 text-forest-800 border border-forest-200">Preventiva</span>',
                     CORRETIVA: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Corretiva</span>',
-                    INSPECAO: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border-sky-200">Inspeção</span>',
-                    PREDITIVA: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border-purple-200">Preditiva</span>'
+                    INSPECAO: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">Inspeção</span>',
+                    PREDITIVA: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">Preditiva</span>'
                 }[item.tipo] || item.tipo;
 
                 const prioLabel = {
