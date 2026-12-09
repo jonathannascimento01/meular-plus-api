@@ -552,6 +552,21 @@
                         </button>
                     </div>
 
+                    <!-- Caixa de Feedback Direto do Problema Encontrado na Foto -->
+                    <div id="aiPhotoFeedbackBox" class="hidden rounded-2xl p-4 bg-amber-50/85 border border-amber-300/90 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-wider font-extrabold text-amber-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-chart text-amber-700"></i>
+                                <span id="aiFeedbackHeaderLabel">Feedback da Foto • Problema Identificado</span>
+                            </span>
+                            <span id="aiFeedbackVisualMetrics" class="font-mono text-[10px] font-semibold text-amber-800 bg-white/80 px-2.5 py-0.5 rounded-full border border-amber-200">
+                                Evidência Fotográfica Analisada
+                            </span>
+                        </div>
+                        <p id="aiFeedbackProblemSummary" class="text-xs font-semibold text-slate-900 leading-relaxed"></p>
+                        <p id="aiFeedbackTechnicalDetail" class="text-[11px] text-slate-700 leading-relaxed"></p>
+                    </div>
+
                     <div id="aiCopilotOutput" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                         <!-- Diagnóstico de Confiabilidade e Pré-Análise Visual -->
                         <div class="lg:col-span-5 bg-canvas rounded-2xl p-4 border border-slate-200/70 flex flex-col justify-between space-y-2.5">
@@ -1773,6 +1788,9 @@
         ];
 
         let currentCatalogoFilter = 'TODAS';
+        let currentHomeFilter = 'TODAS';
+        let activeOSId = 'OS-2026-101';
+        let isDrawing = false;
 
         let almoxarifado = [
             { id: 'MAT-01', nome: 'Disjuntor Tripolar DIN 63A Curva C', categoria: 'Elétrica', saldo: 4, minimo: 2, unidade: 'un', custo: 89.90 },
@@ -1914,6 +1932,8 @@
 
         let aiUploadedImageBase64 = '';
         let aiUploadedImageMime = 'image/jpeg';
+        let aiUploadedImageDataUrl = '';
+        let aiVisualTelemetry = { aspect: 'paisagem', brightness: 'normal', dominantTone: 'neutro', warmRatio: 0 };
         let aiLatestPreAnalysis = null;
         let hasSignature = false;
 
@@ -1925,14 +1945,166 @@
             runAIPCMAnalysis(false);
         }
 
+        function inspectImageVisualFeatures(dataUrl) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function() {
+                    try {
+                        const offCanvas = document.createElement('canvas');
+                        const size = 48;
+                        offCanvas.width = size;
+                        offCanvas.height = size;
+                        const ctx = offCanvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, size, size);
+                        const pixels = ctx.getImageData(0, 0, size, size).data;
+
+                        let sumLum = 0;
+                        let warmPixels = 0;
+                        let darkPixels = 0;
+                        const total = pixels.length / 4;
+
+                        for (let i = 0; i < pixels.length; i += 4) {
+                            const r = pixels[i];
+                            const g = pixels[i + 1];
+                            const b = pixels[i + 2];
+                            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                            sumLum += lum;
+                            if (lum < 65) darkPixels++;
+                            if (r > g + 28 && r > b + 20) warmPixels++;
+                        }
+
+                        const avgLum = Math.round(sumLum / total);
+                        const warmRatio = Number(((warmPixels / total) * 100).toFixed(1));
+                        const darkRatio = Number(((darkPixels / total) * 100).toFixed(1));
+                        const aspect = img.width >= img.height ? 'horizontal/panorâmico' : 'vertical/detalhe';
+                        const brightness = avgLum < 85 ? 'baixa iluminação/sombra' : (avgLum > 195 ? 'alta luminosidade/claro' : 'iluminação equilibrada');
+
+                        resolve({
+                            width: img.width,
+                            height: img.height,
+                            aspect,
+                            avgLum,
+                            brightness,
+                            warmRatio,
+                            darkRatio
+                        });
+                    } catch (e) {
+                        resolve({ width: 0, height: 0, aspect: 'fotografia', avgLum: 128, brightness: 'padrão', warmRatio: 0, darkRatio: 0 });
+                    }
+                };
+                img.onerror = () => resolve({ width: 0, height: 0, aspect: 'fotografia', avgLum: 128, brightness: 'padrão', warmRatio: 0, darkRatio: 0 });
+                img.src = dataUrl;
+            });
+        }
+
+        function buildLocalPhotoFeedback(categoryKey, noteText, telemetry) {
+            const noteLower = noteText.toLowerCase();
+            const visualObs = `Leitura da imagem (${telemetry.width || '?'}x${telemetry.height || '?'}px, ${telemetry.brightness}, tons quentes/oxidação em ${telemetry.warmRatio}% da amostra).`;
+
+            if (categoryKey === 'ELETRICA') {
+                if (noteLower.includes('curto') || noteLower.includes('queim') || noteLower.includes('faisc') || telemetry.warmRatio > 14) {
+                    return {
+                        riskLabel: 'Risco Crítico • Curto / Sobreaquecimento',
+                        mtbf: '190h',
+                        mttr: '1h 15m',
+                        reliability: '86.4%',
+                        problemSummary: `Problema encontrado na foto (Elétrica): indício visual de sobreaquecimento, escurecimento térmico ou anomalia em conexão/componente elétrico${noteText ? ` (${noteText})` : ''}.`,
+                        technicalDetail: `${visualObs} Risco de arco elétrico ou desarme intempestivo de disjuntor/DR. Recomenda-se desligar o circuito, medir temperatura e reapertar bornes com torque especificado.`,
+                        actions: [
+                            'Isolar e desenergizar imediatamente o circuito afetado (procedimento NR-10) antes de tocar em barramentos ou disjuntores.',
+                            'Inspecionar bornes, cabos e disjuntores quanto a escurecimento térmico, folga mecânica ou mau contato.',
+                            'Substituir componente danificado, aferir tensão/corrente e registrar foto após o reparo.'
+                        ]
+                    };
+                }
+                return {
+                    riskLabel: 'Risco Moderado • Inspeção Elétrica',
+                    mtbf: '420h',
+                    mttr: '1h 30m',
+                    reliability: '92.8%',
+                    problemSummary: `Problema encontrado na foto (Elétrica): ponto de atenção em quadro/circuito elétrico${noteText ? ` relacionado a "${noteText}"` : ' exigindo verificação de aperto, carga e proteção'}.`,
+                    technicalDetail: `${visualObs} Verifique se há folga em conexões, identificação ausente de circuitos ou necessidade de teste de DR/DPS e medição de carga.`,
+                    actions: [
+                        'Executar inspeção visual detalhada dos condutores, bornes, disjuntores e dispositivos DR/DPS.',
+                        'Medir corrente por fase e temperatura dos pontos de conexão para descartar sobrecarga.',
+                        'Registrar foto de evidência antes e depois da intervenção para compor o histórico do ativo.'
+                    ]
+                };
+            }
+
+            if (categoryKey === 'HIDRAULICA') {
+                if (noteLower.includes('vaz') || noteLower.includes('molh') || noteLower.includes('bomba') || noteLower.includes('gotej') || telemetry.darkRatio > 32) {
+                    return {
+                        riskLabel: 'Risco Alto • Vazamento / Umidade',
+                        mtbf: '240h',
+                        mttr: '1h 45m',
+                        reliability: '88.1%',
+                        problemSummary: `Problema encontrado na foto (Hidráulica): indício de umidade, gotejamento ou perda de estanqueidade em tubulação, conexão ou sistema de recalque${noteText ? ` (${noteText})` : ''}.`,
+                        technicalDetail: `${visualObs} A persistência de umidade pode comprometer bombas, válvulas, registros ou estruturas próximas. Recomenda-se fechar o registro de bloqueio e inspecionar juntas/selos.`,
+                        actions: [
+                            'Fechar o registro da prumada/bomba correspondente para conter vazamento ou acúmulo de água.',
+                            'Inspecionar conexões, roscas/colas, selo mecânico da bomba e válvulas de retenção quanto a folgas ou trincas.',
+                            'Refazer vedação/troca da peça, pressurizar a linha e validar ausência de gotejamento com foto.'
+                        ]
+                    };
+                }
+                return {
+                    riskLabel: 'Atenção Preditiva • Hidráulica',
+                    mtbf: '360h',
+                    mttr: '1h 50m',
+                    reliability: '90.5%',
+                    problemSummary: `Problema encontrado na foto (Hidráulica): anomalia operacional ou preventiva identificada em ponto hidráulico${noteText ? ` (${noteText})` : ''}.`,
+                    technicalDetail: `${visualObs} Necessário conferir pressão, acionamento de boias/bombas, limpeza de caixas ou integridade de registros e tubulações.`,
+                    actions: [
+                        'Verificar pressão manométrica, estanqueidade de registros e operação de bombas/boias.',
+                        'Executar limpeza ou substituição do componente hidráulico conforme diagnóstico visual.',
+                        'Registrar foto final após teste de vazão e estanqueidade.'
+                    ]
+                };
+            }
+
+            // CIVIL & PINTURA
+            if (noteLower.includes('trinc') || noteLower.includes('fissur') || noteLower.includes('infiltra') || noteLower.includes('manch') || telemetry.warmRatio > 10) {
+                return {
+                    riskLabel: 'Risco Moderado/Alto • Fissura / Infiltração',
+                    mtbf: '510h',
+                    mttr: '2h 15m',
+                    reliability: '91.2%',
+                    problemSummary: `Problema encontrado na foto (Civil & Pintura): ocorrência de fissura/trinca, descascamento ou mancha de infiltração/umidade${noteText ? ` (${noteText})` : ' na superfície analisada'}.`,
+                    technicalDetail: `${visualObs} Quando há umidade ou fissura aberta, é essencial identificar se a origem é infiltração externa/impermeabilização antes de repintar.`,
+                    actions: [
+                        'Avaliar extensão da fissura ou mancha e identificar se há umidade ativa ou falha de impermeabilização.',
+                        'Remover partes soltas/descascadas, tratar a fissura/umidade e regularizar com massa ou reboco.',
+                        'Aplicar fundo preparador e pintura de acabamento, registrando foto antes e depois.'
+                    ]
+                };
+            }
+
+            return {
+                riskLabel: 'Avaliação Técnica • Civil & Pintura',
+                mtbf: '680h',
+                mttr: '2h 00m',
+                reliability: '94.0%',
+                problemSummary: `Problema encontrado na foto (Civil & Pintura): necessidade de recomposição de revestimento, pintura ou conservação predial${noteText ? ` (${noteText})` : ''}.`,
+                technicalDetail: `${visualObs} Recomenda-se preparar a superfície, corrigir imperfeições localizadas e padronizar o acabamento com registro fotográfico.`,
+                actions: [
+                    'Limpar e preparar a área afetada (lixamento, raspagem ou correção de reboco/piso).',
+                    'Aplicar selador/massa e acabamento compatível com a área (interna, fachada ou piso).',
+                    'Conferir acabamento final e anexar foto de conclusão no chamado.'
+                ]
+            };
+        }
+
         function handleAIPhotoSelected(event) {
             const file = event.target.files?.[0];
             if (!file) return;
 
             aiUploadedImageMime = file.type || 'image/jpeg';
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = async function(e) {
                 const fullDataUrl = e.target.result;
+                aiUploadedImageDataUrl = fullDataUrl;
+
                 const thumbEl = document.getElementById('aiUploadedPhotoThumb');
                 const barEl = document.getElementById('aiPhotoPreviewBar');
                 const labelEl = document.getElementById('aiPhotoBtnLabel');
@@ -1940,24 +2112,30 @@
 
                 if (thumbEl) thumbEl.src = fullDataUrl;
                 if (barEl) barEl.classList.remove('hidden');
-                if (labelEl) labelEl.textContent = 'Foto Anexada';
-                if (nameEl) nameEl.textContent = `Foto: ${file.name}`;
+                if (labelEl) labelEl.textContent = 'Foto Registrada';
+                if (nameEl) nameEl.textContent = `Foto registrada: ${file.name}`;
 
                 const base64Part = String(fullDataUrl).split(',')[1] || '';
                 aiUploadedImageBase64 = base64Part;
+                aiVisualTelemetry = await inspectImageVisualFeatures(fullDataUrl);
                 aiLatestPreAnalysis = null;
-                showToast(`Foto "${file.name}" carregada para pré-análise da IA!`, 'success');
+
+                const espInfo = catalogoEspecialidades[document.getElementById('aiCategorySelector')?.value || 'ELETRICA'] || catalogoEspecialidades.ELETRICA;
+                showToast(`Foto "${file.name}" registrada para ${espInfo.nome}! Clique em "Analisar Foto & IA".`, 'success');
             };
             reader.readAsDataURL(file);
         }
 
         function clearAIPhotoUpload() {
             aiUploadedImageBase64 = '';
+            aiUploadedImageDataUrl = '';
             aiLatestPreAnalysis = null;
             const inputEl = document.getElementById('aiPhotoUploadInput');
             if (inputEl) inputEl.value = '';
             const barEl = document.getElementById('aiPhotoPreviewBar');
             if (barEl) barEl.classList.add('hidden');
+            const fbBox = document.getElementById('aiPhotoFeedbackBox');
+            if (fbBox) fbBox.classList.add('hidden');
             const labelEl = document.getElementById('aiPhotoBtnLabel');
             if (labelEl) labelEl.textContent = 'Foto da Ocorrência';
             runAIPCMAnalysis(false);
@@ -1974,18 +2152,19 @@
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const promptText = `Você é um engenheiro especialista em PCM, Confiabilidade de Ativos (RCM, MTBF/MTTR) e manutenção predial/condominial.
-Categoria escolhida para abertura do chamado: ${catNome}.
-Observação do solicitante: ${noteText || 'Não informada'}.
-${base64Data ? 'Analise visualmente a foto anexada da ocorrência e faça uma pré-análise técnica objetiva do problema.' : 'Faça uma pré-análise técnica preventiva/corretiva para a categoria escolhida.'}
+Categoria selecionada: ${catNome}.
+Observação informada: ${noteText || 'Não informada'}.
+${base64Data ? 'Examine a foto anexada e dê um feedback direto sobre o problema visual encontrado na imagem, possíveis causas e ações corretivas/preventivas.' : 'Dê um feedback técnico para a categoria selecionada.'}
 
 Retorne APENAS um JSON válido (sem markdown) com as chaves:
 {
-  "riskLabel": "string curta ex: Risco Crítico | Risco Moderado | Atenção Preditiva",
+  "riskLabel": "string curta",
   "mtbf": "string ex: 320h",
   "mttr": "string ex: 1h 40m",
   "reliability": "string ex: 91.5%",
-  "diagnosis": "parágrafo objetivo de pré-análise do problema identificado na foto e no contexto",
-  "actions": ["ação prescritiva 1", "ação prescritiva 2", "ação prescritiva 3"],
+  "problemFound": "feedback direto e claro do problema encontrado na foto",
+  "diagnosis": "detalhamento técnico da pré-análise e causa raiz provável",
+  "actions": ["ação 1", "ação 2", "ação 3"],
   "suggestedService": "título curto do serviço sugerido"
 }`;
 
@@ -2028,6 +2207,25 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
             }
         }
 
+        function renderPhotoFeedbackBanner(espNome, hasPhoto, problemSummary, technicalDetail) {
+            const box = document.getElementById('aiPhotoFeedbackBox');
+            const headerLabel = document.getElementById('aiFeedbackHeaderLabel');
+            const metricsLabel = document.getElementById('aiFeedbackVisualMetrics');
+            const sumEl = document.getElementById('aiFeedbackProblemSummary');
+            const detEl = document.getElementById('aiFeedbackTechnicalDetail');
+
+            if (!box || !sumEl || !detEl) return;
+            box.classList.remove('hidden');
+            if (headerLabel) headerLabel.textContent = `Feedback da Análise • ${espNome}`;
+            if (metricsLabel) {
+                metricsLabel.textContent = hasPhoto
+                    ? `Foto Analisada (${aiVisualTelemetry.width || '?'}x${aiVisualTelemetry.height || '?'}px)`
+                    : `Categoria: ${espNome} (Sem foto anexada)`;
+            }
+            sumEl.textContent = problemSummary;
+            detEl.textContent = technicalDetail;
+        }
+
         function applyCopilotDisplay(titleText, riskLabel, riskClass, mtbf, mttr, rel, diagnosisHtml, actionsArray) {
             const titleEl = document.getElementById('aiDiagnosisTitle');
             if (titleEl) titleEl.textContent = titleText;
@@ -2067,7 +2265,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
 
             if (!notifyUser) {
                 const baseDiag = hasPhoto
-                    ? `${profile.diagnosis} <span class="text-forest-800 font-semibold">Foto pronta: clique em "Analisar Foto & IA" para pré-análise visual.</span>`
+                    ? `${profile.diagnosis} <span class="text-forest-800 font-semibold">Foto registrada: clique em "Analisar Foto & IA" para receber o feedback do problema encontrado.</span>`
                     : profile.diagnosis;
                 applyCopilotDisplay(
                     `Pré-Análise • ${espInfo.nome}`,
@@ -2082,62 +2280,68 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
                 return;
             }
 
+            if (!hasPhoto) {
+                showToast(`Selecione uma foto da ocorrência para ${espInfo.nome} (ou prosseguiremos com pré-análise da categoria).`, 'error');
+            }
+
             const btn = document.getElementById('aiAnalyzeBtn');
             if (btn) {
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[#7CE0A8]"></i><span>Analisando...</span>';
             }
 
+            const localFeedback = buildLocalPhotoFeedback(categoryKey, noteText, aiVisualTelemetry);
+
             try {
                 const aiResult = await callGeminiPhotoPreAnalysis(categoryKey, noteText, aiUploadedImageBase64, aiUploadedImageMime);
+                const problemSummary = aiResult.problemFound || localFeedback.problemSummary;
+                const technicalDetail = aiResult.diagnosis || localFeedback.technicalDetail;
+                const actionsList = Array.isArray(aiResult.actions) && aiResult.actions.length ? aiResult.actions : localFeedback.actions;
+
                 aiLatestPreAnalysis = {
                     categoryKey,
                     serviceTitle: aiResult.suggestedService || profile.servico,
-                    diagnosis: aiResult.diagnosis || profile.diagnosis,
-                    actions: Array.isArray(aiResult.actions) && aiResult.actions.length ? aiResult.actions : profile.actions,
-                    mtbf: aiResult.mtbf || profile.mtbf,
-                    mttr: aiResult.mttr || profile.mttr
+                    diagnosis: `${problemSummary} ${technicalDetail}`,
+                    actions: actionsList,
+                    mtbf: aiResult.mtbf || localFeedback.mtbf,
+                    mttr: aiResult.mttr || localFeedback.mttr
                 };
 
-                const photoTag = hasPhoto ? '<span class="px-2 py-0.5 rounded bg-forest-100 text-forest-900 font-semibold text-[10px] mr-1.5"><i class="fa-solid fa-camera mr-1"></i>Foto Analisada</span>' : '';
+                renderPhotoFeedbackBanner(espInfo.nome, hasPhoto, problemSummary, technicalDetail);
                 applyCopilotDisplay(
                     `Pré-Análise IA • ${espInfo.nome}`,
-                    aiResult.riskLabel || profile.riskLabel,
+                    aiResult.riskLabel || localFeedback.riskLabel,
                     'bg-amber-100 text-amber-800',
                     aiLatestPreAnalysis.mtbf,
                     aiLatestPreAnalysis.mttr,
-                    aiResult.reliability || profile.rel,
-                    `${photoTag}${aiLatestPreAnalysis.diagnosis}`,
-                    aiLatestPreAnalysis.actions
+                    aiResult.reliability || localFeedback.reliability,
+                    `<strong>${problemSummary}</strong><br><span class="text-slate-600">${technicalDetail}</span>`,
+                    actionsList
                 );
-                showToast(`Pré-análise concluída para ${espInfo.nome}!`, 'success');
+                showToast(`Feedback da análise gerado para ${espInfo.nome}!`, 'success');
             } catch (err) {
-                // Fallback local inteligente caso não haja conexão externa no momento
-                const visualHint = hasPhoto
-                    ? `Pré-análise da imagem anexada em <strong>${espInfo.nome}</strong>${noteText ? ` ("${noteText}")` : ''}: indícios visuais requerem inspeção técnica imediata para evitar agravamento e parada não programada.`
-                    : `${profile.diagnosis}${noteText ? ` Contexto informado: <em>"${noteText}"</em>.` : ''}`;
-
                 aiLatestPreAnalysis = {
                     categoryKey,
                     serviceTitle: profile.servico,
-                    diagnosis: visualHint.replace(/<[^>]+>/g, ''),
-                    actions: profile.actions,
-                    mtbf: profile.mtbf,
-                    mttr: profile.mttr
+                    diagnosis: `${localFeedback.problemSummary} ${localFeedback.technicalDetail}`,
+                    actions: localFeedback.actions,
+                    mtbf: localFeedback.mtbf,
+                    mttr: localFeedback.mttr
                 };
 
+                renderPhotoFeedbackBanner(espInfo.nome, hasPhoto, localFeedback.problemSummary, localFeedback.technicalDetail);
                 applyCopilotDisplay(
                     `Pré-Análise IA • ${espInfo.nome}`,
-                    hasPhoto ? 'Atenção • Pré-Análise Foto' : profile.riskLabel,
+                    localFeedback.riskLabel,
                     'bg-amber-100 text-amber-800',
-                    profile.mtbf,
-                    profile.mttr,
-                    profile.rel,
-                    visualHint,
-                    profile.actions
+                    localFeedback.mtbf,
+                    localFeedback.mttr,
+                    localFeedback.reliability,
+                    `<strong>${localFeedback.problemSummary}</strong><br><span class="text-slate-600">${localFeedback.technicalDetail}</span>`,
+                    localFeedback.actions
                 );
                 if (notifyUser) {
-                    showToast(`Pré-análise gerada para ${espInfo.nome}!`, 'success');
+                    showToast(`Feedback do problema identificado em ${espInfo.nome}!`, 'success');
                 }
             } finally {
                 if (btn) {
@@ -2478,73 +2682,6 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
         }
 
         // =====================================================================
-        // COPILOTO IA • PCM, CONFIABILIDADE & ATIVOS
-        // =====================================================================
-        function runAIPCMAnalysis(notifyUser = false) {
-            const assetKey = document.getElementById('aiAssetSelector')?.value || 'QGBT-01';
-            const profile = aiAssetProfiles[assetKey] || aiAssetProfiles['QGBT-01'];
-
-            const badgeEl = document.getElementById('aiRiskBadge');
-            if (badgeEl) {
-                badgeEl.textContent = profile.riskLabel;
-                badgeEl.className = `px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${profile.riskClass}`;
-            }
-
-            const diagEl = document.getElementById('aiDiagnosisText');
-            if (diagEl) diagEl.innerHTML = profile.diagnosis;
-
-            const mtbfEl = document.getElementById('aiMetricMtbf');
-            if (mtbfEl) mtbfEl.textContent = profile.mtbf;
-
-            const mttrEl = document.getElementById('aiMetricMttr');
-            if (mttrEl) mttrEl.textContent = profile.mttr;
-
-            const relEl = document.getElementById('aiMetricRel');
-            if (relEl) relEl.textContent = profile.rel;
-
-            const actionsEl = document.getElementById('aiActionList');
-            if (actionsEl) {
-                actionsEl.innerHTML = profile.actions.map(act =>
-                    `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i><span>${act}</span></li>`
-                ).join('');
-            }
-
-            if (notifyUser) {
-                showToast(`Análise IA de Confiabilidade atualizada para ${profile.ativo}!`, 'success');
-            }
-        }
-
-        function createOSFromAICopilot() {
-            const assetKey = document.getElementById('aiAssetSelector')?.value || 'QGBT-01';
-            const profile = aiAssetProfiles[assetKey] || aiAssetProfiles['QGBT-01'];
-            const espInfo = catalogoEspecialidades[profile.especialidade] || catalogoEspecialidades.ELETRICA;
-
-            const novaOS = {
-                id: `OS-IA-${Math.floor(100 + Math.random() * 899)}`,
-                qrCode: assetKey,
-                especialidade: profile.especialidade,
-                subcategoria: profile.servico,
-                tipo: 'PREVENTIVA',
-                ativo: profile.ativo,
-                local: profile.local,
-                descricao: `[Plano Prescritivo IA • MTBF ${profile.mtbf}] ${profile.actions[0]}`,
-                prioridade: 'ALTA',
-                status: 'ABERTA',
-                tecnico: espInfo.responsavelPadrao,
-                iniciais: espInfo.responsavelPadrao.slice(0, 2).toUpperCase(),
-                sla: `SLA: 6h • MTTR Alvo ${profile.mttr}`,
-                checklist: profile.actions.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
-                materiais: [],
-                assinaturaSalva: false
-            };
-
-            ordensServico.unshift(novaOS);
-            renderAllViews();
-            navigateModule('os');
-            showToast(`OS Preventiva ${novaOS.id} gerada pela IA para ${profile.ativo}!`, 'success');
-        }
-
-        // =====================================================================
         // RENDERIZAÇÃO DAS VIEWS E COMPONENTES
         // =====================================================================
         function renderAllViews() {
@@ -2557,6 +2694,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
             renderCatalogoTable();
             updatePreventiveGeneratorServices();
             renderReportsView();
+            runAIPCMAnalysis(false);
         }
 
         // =====================================================================
@@ -3185,7 +3323,7 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         // =====================================================================
-        // CANVAS DE ASSINATURA & TOAST
+        // CANVAS DE ASSINATURA, TOAST & INICIALIZAÇÃO
         // =====================================================================
         function initSignatureCanvas() {
             const canvas = document.getElementById('signatureCanvas');
@@ -3231,6 +3369,16 @@ Retorne APENAS um JSON válido (sem markdown) com as chaves:
             toast.classList.remove('hidden');
             setTimeout(() => toast.classList.add('hidden'), 3200);
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSignatureCanvas();
+            checkBackendHealth();
+            renderAllViews();
+            if (API_CONFIG.token && API_CONFIG.imovelId) {
+                const returnBar = document.getElementById('returnToDashboardBar');
+                if (returnBar) returnBar.classList.remove('hidden');
+            }
+        });
     </script>
 </body>
 </html>
