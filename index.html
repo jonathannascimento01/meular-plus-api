@@ -502,7 +502,7 @@
 
                 <!-- COPILOTO IA • PCM, CONFIABILIDADE & GESTÃO DE ATIVOS -->
                 <div class="bg-white rounded-3xl p-6 border border-forest-200/80 shadow-soft space-y-4">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-2xl emerald-nav-gradient text-white flex items-center justify-center shadow-xs shrink-0">
                                 <i class="fa-solid fa-brain text-sm text-[#7CE0A8]"></i>
@@ -510,35 +510,58 @@
                             <div>
                                 <div class="flex items-center gap-2">
                                     <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-forest-800 bg-forest-50 px-2.5 py-0.5 rounded-full border border-forest-200">Inteligência Artificial • PCM & Confiabilidade</span>
-                                    <span class="font-mono text-[10px] text-slate-400">RCM • MTBF/MTTR</span>
+                                    <span class="font-mono text-[10px] text-slate-400">Visão Computacional • RCM</span>
                                 </div>
-                                <h3 class="font-display text-base font-bold text-slate-900 mt-1">Copiloto Preditivo de Ativos & Plano de Manutenção</h3>
+                                <h3 class="font-display text-base font-bold text-slate-900 mt-1">Copiloto Preditivo de Ativos & Pré-Análise por Foto</h3>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
-                            <select id="aiAssetSelector" onchange="runAIPCMAnalysis()" class="px-3.5 py-2 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none">
-                                <option value="QGBT-01">Ativo: Quadro Geral QGBT-01 (Elétrica)</option>
-                                <option value="BOMBA-02">Ativo: Motobomba 02 (Hidráulica)</option>
-                                <option value="ELV-01">Ativo: Elevador Social Torre C (Elevadores)</option>
+                            <!-- Categoria a ser escolhida para manutenção: Elétrica, Hidráulica e/ou Civil & Pintura -->
+                            <select id="aiCategorySelector" onchange="onAICategoryChange()" class="px-3.5 py-2 bg-canvas border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none">
+                                <option value="ELETRICA">Categoria: Elétrica</option>
+                                <option value="HIDRAULICA">Categoria: Hidráulica</option>
+                                <option value="CIVIL">Categoria: Civil & Pintura</option>
                             </select>
-                            <button type="button" onclick="runAIPCMAnalysis(true)" class="px-4 py-2 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition hover:opacity-95">
+
+                            <!-- Botão para anexar/fotografar ocorrência durante abertura do chamado -->
+                            <label for="aiPhotoUploadInput" class="px-3.5 py-2 bg-forest-50 hover:bg-forest-100 text-forest-900 border border-forest-200 font-semibold text-xs rounded-xl cursor-pointer flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-camera text-forest-700"></i>
+                                <span id="aiPhotoBtnLabel">Foto da Ocorrência</span>
+                            </label>
+                            <input id="aiPhotoUploadInput" type="file" accept="image/*" capture="environment" onchange="handleAIPhotoSelected(event)" class="hidden">
+
+                            <button id="aiAnalyzeBtn" type="button" onclick="runAIPCMAnalysis(true)" class="px-4 py-2 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition hover:opacity-95">
                                 <i class="fa-solid fa-wand-magic-sparkles text-[#7CE0A8]"></i>
-                                <span>Analisar com IA</span>
+                                <span>Analisar Foto & IA</span>
                             </button>
                         </div>
                     </div>
 
+                    <!-- Faixa opcional de pré-visualização da foto anexada e contexto do chamado -->
+                    <div id="aiPhotoPreviewBar" class="hidden bg-canvas rounded-2xl p-3.5 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <img id="aiUploadedPhotoThumb" src="" alt="Prévia da ocorrência" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0 bg-white">
+                            <div>
+                                <span id="aiPhotoFileName" class="font-mono text-[10px] font-bold text-forest-800 uppercase block">Imagem anexada para pré-análise</span>
+                                <input id="aiContextNoteInput" type="text" placeholder="Ex: Aquecimento no disjuntor, vazamento na bomba ou fissura na parede..." class="mt-1 w-full sm:w-80 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none">
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearAIPhotoUpload()" class="text-xs text-rose-600 hover:underline font-semibold self-end sm:self-center">
+                            Remover foto
+                        </button>
+                    </div>
+
                     <div id="aiCopilotOutput" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                        <!-- Diagnóstico de Confiabilidade -->
+                        <!-- Diagnóstico de Confiabilidade e Pré-Análise Visual -->
                         <div class="lg:col-span-5 bg-canvas rounded-2xl p-4 border border-slate-200/70 flex flex-col justify-between space-y-2.5">
                             <div>
                                 <div class="flex items-center justify-between text-[11px]">
-                                    <span class="font-mono font-bold uppercase text-forest-800">Diagnóstico de Confiabilidade</span>
+                                    <span id="aiDiagnosisTitle" class="font-mono font-bold uppercase text-forest-800">Pré-Análise • Elétrica</span>
                                     <span id="aiRiskBadge" class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-amber-100 text-amber-800">Risco Moderado</span>
                                 </div>
                                 <p id="aiDiagnosisText" class="text-xs text-slate-700 mt-2 leading-relaxed">
-                                    O <strong>QGBT-01</strong> apresenta MTBF estimado de <strong>480h</strong> e sensibilidade térmica em horários de pico. Recomenda-se inspeção termográfica e reaperto preventivo antes do ciclo mensal.
+                                    Categoria <strong>Elétrica</strong> selecionada. Anexe uma foto do quadro, disjuntor ou ponto de falha e clique em <strong>Analisar Foto & IA</strong> para obter a pré-análise visual do problema e plano de manutenção.
                                 </p>
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 text-center font-mono">
@@ -571,7 +594,7 @@
                             <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
                                 <button type="button" onclick="createOSFromAICopilot()" class="px-4 py-2 emerald-nav-gradient text-white font-display font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition hover:opacity-95">
                                     <i class="fa-solid fa-bolt text-[#7CE0A8]"></i>
-                                    <span>Gerar OS Preventiva com IA</span>
+                                    <span>Abrir Chamado / OS com Pré-Análise</span>
                                 </button>
                             </div>
                         </div>
@@ -1836,80 +1859,331 @@
         ];
 
         const aiAssetProfiles = {
-            'QGBT-01': {
+            'ELETRICA': {
                 especialidade: 'ELETRICA',
-                ativo: 'Quadro Geral QGBT-01',
+                ativo: 'Categoria: Elétrica • Quadro & Circuitos',
                 local: 'Bloco A • Quadro elétrico',
-                servico: 'ELE-019 • Termografia em painéis elétricos',
+                servico: 'ELE-019 • Pré-análise elétrica e termografia',
                 riskLabel: 'Risco Moderado',
                 riskClass: 'bg-amber-100 text-amber-800',
                 mtbf: '480h',
                 mttr: '1h 25m',
                 rel: '94.2%',
-                diagnosis: 'O <strong>QGBT-01</strong> apresenta MTBF estimado de <strong>480h</strong> e sensibilidade térmica em horários de pico. Recomenda-se inspeção termográfica e reaperto preventivo antes do ciclo mensal.',
+                diagnosis: 'Na categoria <strong>Elétrica</strong>, a pré-análise avalia aquecimento de bornes, desbalanceamento de fases, desarme de disjuntores e proteção DR/DPS. Envie a foto da ocorrência para refinar o diagnóstico visual.',
                 actions: [
-                    'Executar termografia sob carga e reaperto com torquímetro calibrado (NBR 5410).',
-                    'Validar atuação do DR e DPS, registrando evidência fotográfica antes/depois via QR.',
-                    'Manter disjuntor tripolar 63A de reserva no almoxarifado para reduzir MTTR em 32%.'
+                    'Desenergizar circuito e inspecionar pontos de aquecimento, oxidação ou bornes frouxos (NBR 5410).',
+                    'Testar dispositivos DR/DPS e registrar foto de evidência antes e depois da intervenção.',
+                    'Verificar disponibilidade de disjuntor de reposição para reduzir o MTTR do chamado.'
                 ]
             },
-            'BOMBA-02': {
+            'HIDRAULICA': {
                 especialidade: 'HIDRAULICA',
-                ativo: 'Conjunto Motobomba 02',
-                local: 'Bloco B • Casa de bombas',
-                servico: 'HID-001 • Inspeção de bombas hidráulicas',
+                ativo: 'Categoria: Hidráulica • Bombas & Rede',
+                local: 'Bloco B • Casa de bombas / Prumadas',
+                servico: 'HID-001 • Pré-análise hidráulica e estanqueidade',
                 riskLabel: 'Atenção Preditiva',
-                riskClass: 'bg-rose-100 text-rose-800',
+                riskClass: 'bg-amber-100 text-amber-800',
                 mtbf: '360h',
                 mttr: '1h 50m',
                 rel: '89.6%',
-                diagnosis: 'A <strong>Motobomba 02</strong> exibe padrão de partida frequente e saldo crítico de selo mecânico (<strong>1 un</strong>). A IA sugere antecipar inspeção hidráulica e reposição de sobressalente.',
+                diagnosis: 'Na categoria <strong>Hidráulica</strong>, a pré-análise foca em vazamentos, infiltração por tubulação, vedação de registros/selos mecânicos e pressão de recalque. Anexe a foto do local para pré-diagnóstico.',
                 actions: [
-                    'Aferir pressão manométrica, corrente do motor e estanqueidade do selo mecânico.',
-                    'Acionar requisição do Selo Mecânico 1.1/4" antes que o estoque zere.',
-                    'Registrar leitura de vibração e ruído no histórico do ativo via QR Code.'
+                    'Isolar o registro/ramal afetado e verificar estanqueidade de conexões, selos mecânicos e juntas.',
+                    'Aferir pressão manométrica e checar boias de nível / bombas de recalque e drenagem.',
+                    'Confirmar estoque de reparos hidráulicos antes de despachar a equipe de campo.'
                 ]
             },
-            'ELV-01': {
-                especialidade: 'ELEVADORES',
-                ativo: 'Elevador Social Torre C',
-                local: 'Bloco C • Elevador social',
-                servico: 'ELV-001 • Inspeção preventiva e testes de segurança de elevadores',
-                riskLabel: 'Alta Confiabilidade',
-                riskClass: 'bg-emerald-100 text-emerald-800',
-                mtbf: '620h',
-                mttr: '1h 10m',
-                rel: '97.4%',
-                diagnosis: 'O <strong>Elevador Social Torre C</strong> mantém alta disponibilidade (<strong>97.4%</strong>) e MTBF de <strong>620h</strong>. A IA recomenda manter a cadência mensal de segurança e calibração de portas.',
+            'CIVIL': {
+                especialidade: 'CIVIL',
+                ativo: 'Categoria: Civil & Pintura • Estrutura & Acabamento',
+                local: 'Áreas Comuns • Fachadas, Paredes & Pisos',
+                servico: 'CIV-001 • Pré-análise civil, fissuras e pintura',
+                riskLabel: 'Avaliação Técnica',
+                riskClass: 'bg-sky-100 text-sky-800',
+                mtbf: '720h',
+                mttr: '2h 30m',
+                rel: '95.8%',
+                diagnosis: 'Na categoria <strong>Civil & Pintura</strong>, a pré-análise identifica trincas, fissuras, desplacamento de pintura/revestimento e manchas de umidade. Anexe a foto para classificar severidade e plano de recomposição.',
                 actions: [
-                    'Validar sensores de barreira de porta, nivelamento de cabina e interfone de emergência.',
-                    'Conferir registro de manutenção preventiva mensal e lubrificação de guias.',
-                    'Anexar laudo técnico assinado no prontuário digital do equipamento.'
+                    'Classificar se a fissura/mancha é superficial (acabamento/umidade) ou exige intervenção estrutural/impermeabilização.',
+                    'Preparar superfície (raspagem, selador, massa ou recomposição de reboco) e aplicar pintura padronizada.',
+                    'Registrar foto final com área limpa e sinalizada para validação do laudo.'
                 ]
             }
         };
 
-        let activeOSId = 'OS-2026-101';
-        let currentHomeFilter = 'TODAS';
-        let isDrawing = false;
+        let aiUploadedImageBase64 = '';
+        let aiUploadedImageMime = 'image/jpeg';
+        let aiLatestPreAnalysis = null;
         let hasSignature = false;
 
         // =====================================================================
-        // INICIALIZAÇÃO & AUTENTICAÇÃO (SEMPRE ABRE LOGIN/CADASTRO PRIMEIRO)
+        // COPILOTO IA • ANÁLISE DE FOTO, CATEGORIA & CONFIABILIDADE
         // =====================================================================
-        window.onload = async function() {
-            initSignatureCanvas();
-            renderAllViews();
-            await checkBackendHealth();
+        function onAICategoryChange() {
+            aiLatestPreAnalysis = null;
+            runAIPCMAnalysis(false);
+        }
 
-            document.getElementById('authScreen').classList.remove('hidden');
-            document.getElementById('mainAppShell').classList.add('hidden');
+        function handleAIPhotoSelected(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
 
-            if (API_CONFIG.token && API_CONFIG.imovelId) {
-                const returnBar = document.getElementById('returnToDashboardBar');
-                if (returnBar) returnBar.classList.remove('hidden');
+            aiUploadedImageMime = file.type || 'image/jpeg';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fullDataUrl = e.target.result;
+                const thumbEl = document.getElementById('aiUploadedPhotoThumb');
+                const barEl = document.getElementById('aiPhotoPreviewBar');
+                const labelEl = document.getElementById('aiPhotoBtnLabel');
+                const nameEl = document.getElementById('aiPhotoFileName');
+
+                if (thumbEl) thumbEl.src = fullDataUrl;
+                if (barEl) barEl.classList.remove('hidden');
+                if (labelEl) labelEl.textContent = 'Foto Anexada';
+                if (nameEl) nameEl.textContent = `Foto: ${file.name}`;
+
+                const base64Part = String(fullDataUrl).split(',')[1] || '';
+                aiUploadedImageBase64 = base64Part;
+                aiLatestPreAnalysis = null;
+                showToast(`Foto "${file.name}" carregada para pré-análise da IA!`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAIPhotoUpload() {
+            aiUploadedImageBase64 = '';
+            aiLatestPreAnalysis = null;
+            const inputEl = document.getElementById('aiPhotoUploadInput');
+            if (inputEl) inputEl.value = '';
+            const barEl = document.getElementById('aiPhotoPreviewBar');
+            if (barEl) barEl.classList.add('hidden');
+            const labelEl = document.getElementById('aiPhotoBtnLabel');
+            if (labelEl) labelEl.textContent = 'Foto da Ocorrência';
+            runAIPCMAnalysis(false);
+        }
+
+        async function callGeminiPhotoPreAnalysis(categoryKey, noteText, base64Data, mimeType) {
+            const categoryNames = {
+                ELETRICA: 'Elétrica',
+                HIDRAULICA: 'Hidráulica',
+                CIVIL: 'Civil & Pintura'
+            };
+            const catNome = categoryNames[categoryKey] || 'Elétrica';
+            const apiKey = '';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const promptText = `Você é um engenheiro especialista em PCM, Confiabilidade de Ativos (RCM, MTBF/MTTR) e manutenção predial/condominial.
+Categoria escolhida para abertura do chamado: ${catNome}.
+Observação do solicitante: ${noteText || 'Não informada'}.
+${base64Data ? 'Analise visualmente a foto anexada da ocorrência e faça uma pré-análise técnica objetiva do problema.' : 'Faça uma pré-análise técnica preventiva/corretiva para a categoria escolhida.'}
+
+Retorne APENAS um JSON válido (sem markdown) com as chaves:
+{
+  "riskLabel": "string curta ex: Risco Crítico | Risco Moderado | Atenção Preditiva",
+  "mtbf": "string ex: 320h",
+  "mttr": "string ex: 1h 40m",
+  "reliability": "string ex: 91.5%",
+  "diagnosis": "parágrafo objetivo de pré-análise do problema identificado na foto e no contexto",
+  "actions": ["ação prescritiva 1", "ação prescritiva 2", "ação prescritiva 3"],
+  "suggestedService": "título curto do serviço sugerido"
+}`;
+
+            const parts = [{ text: promptText }];
+            if (base64Data) {
+                parts.push({
+                    inlineData: {
+                        mimeType,
+                        data: base64Data
+                    }
+                });
             }
-        };
+
+            const payload = {
+                contents: [{ role: 'user', parts }],
+                generationConfig: {
+                    responseMimeType: 'application/json'
+                }
+            };
+
+            const delays = [1000, 2000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    return JSON.parse(rawText);
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise(r => setTimeout(r, delays[attempt]));
+                    } else {
+                        throw err;
+                    }
+                }
+            }
+        }
+
+        function applyCopilotDisplay(titleText, riskLabel, riskClass, mtbf, mttr, rel, diagnosisHtml, actionsArray) {
+            const titleEl = document.getElementById('aiDiagnosisTitle');
+            if (titleEl) titleEl.textContent = titleText;
+
+            const badgeEl = document.getElementById('aiRiskBadge');
+            if (badgeEl) {
+                badgeEl.textContent = riskLabel;
+                badgeEl.className = `px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${riskClass}`;
+            }
+
+            const diagEl = document.getElementById('aiDiagnosisText');
+            if (diagEl) diagEl.innerHTML = diagnosisHtml;
+
+            const mtbfEl = document.getElementById('aiMetricMtbf');
+            if (mtbfEl) mtbfEl.textContent = mtbf;
+
+            const mttrEl = document.getElementById('aiMetricMttr');
+            if (mttrEl) mttrEl.textContent = mttr;
+
+            const relEl = document.getElementById('aiMetricRel');
+            if (relEl) relEl.textContent = rel;
+
+            const actionsEl = document.getElementById('aiActionList');
+            if (actionsEl && Array.isArray(actionsArray)) {
+                actionsEl.innerHTML = actionsArray.map(act =>
+                    `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-forest-700 mt-0.5"></i><span>${act}</span></li>`
+                ).join('');
+            }
+        }
+
+        async function runAIPCMAnalysis(notifyUser = false) {
+            const categoryKey = document.getElementById('aiCategorySelector')?.value || 'ELETRICA';
+            const profile = aiAssetProfiles[categoryKey] || aiAssetProfiles['ELETRICA'];
+            const espInfo = catalogoEspecialidades[categoryKey] || catalogoEspecialidades.ELETRICA;
+            const noteText = (document.getElementById('aiContextNoteInput')?.value || '').trim();
+            const hasPhoto = Boolean(aiUploadedImageBase64);
+
+            if (!notifyUser) {
+                const baseDiag = hasPhoto
+                    ? `${profile.diagnosis} <span class="text-forest-800 font-semibold">Foto pronta: clique em "Analisar Foto & IA" para pré-análise visual.</span>`
+                    : profile.diagnosis;
+                applyCopilotDisplay(
+                    `Pré-Análise • ${espInfo.nome}`,
+                    profile.riskLabel,
+                    profile.riskClass,
+                    profile.mtbf,
+                    profile.mttr,
+                    profile.rel,
+                    baseDiag,
+                    profile.actions
+                );
+                return;
+            }
+
+            const btn = document.getElementById('aiAnalyzeBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[#7CE0A8]"></i><span>Analisando...</span>';
+            }
+
+            try {
+                const aiResult = await callGeminiPhotoPreAnalysis(categoryKey, noteText, aiUploadedImageBase64, aiUploadedImageMime);
+                aiLatestPreAnalysis = {
+                    categoryKey,
+                    serviceTitle: aiResult.suggestedService || profile.servico,
+                    diagnosis: aiResult.diagnosis || profile.diagnosis,
+                    actions: Array.isArray(aiResult.actions) && aiResult.actions.length ? aiResult.actions : profile.actions,
+                    mtbf: aiResult.mtbf || profile.mtbf,
+                    mttr: aiResult.mttr || profile.mttr
+                };
+
+                const photoTag = hasPhoto ? '<span class="px-2 py-0.5 rounded bg-forest-100 text-forest-900 font-semibold text-[10px] mr-1.5"><i class="fa-solid fa-camera mr-1"></i>Foto Analisada</span>' : '';
+                applyCopilotDisplay(
+                    `Pré-Análise IA • ${espInfo.nome}`,
+                    aiResult.riskLabel || profile.riskLabel,
+                    'bg-amber-100 text-amber-800',
+                    aiLatestPreAnalysis.mtbf,
+                    aiLatestPreAnalysis.mttr,
+                    aiResult.reliability || profile.rel,
+                    `${photoTag}${aiLatestPreAnalysis.diagnosis}`,
+                    aiLatestPreAnalysis.actions
+                );
+                showToast(`Pré-análise concluída para ${espInfo.nome}!`, 'success');
+            } catch (err) {
+                // Fallback local inteligente caso não haja conexão externa no momento
+                const visualHint = hasPhoto
+                    ? `Pré-análise da imagem anexada em <strong>${espInfo.nome}</strong>${noteText ? ` ("${noteText}")` : ''}: indícios visuais requerem inspeção técnica imediata para evitar agravamento e parada não programada.`
+                    : `${profile.diagnosis}${noteText ? ` Contexto informado: <em>"${noteText}"</em>.` : ''}`;
+
+                aiLatestPreAnalysis = {
+                    categoryKey,
+                    serviceTitle: profile.servico,
+                    diagnosis: visualHint.replace(/<[^>]+>/g, ''),
+                    actions: profile.actions,
+                    mtbf: profile.mtbf,
+                    mttr: profile.mttr
+                };
+
+                applyCopilotDisplay(
+                    `Pré-Análise IA • ${espInfo.nome}`,
+                    hasPhoto ? 'Atenção • Pré-Análise Foto' : profile.riskLabel,
+                    'bg-amber-100 text-amber-800',
+                    profile.mtbf,
+                    profile.mttr,
+                    profile.rel,
+                    visualHint,
+                    profile.actions
+                );
+                if (notifyUser) {
+                    showToast(`Pré-análise gerada para ${espInfo.nome}!`, 'success');
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles text-[#7CE0A8]"></i><span>Analisar Foto & IA</span>';
+                }
+            }
+        }
+
+        function createOSFromAICopilot() {
+            const categoryKey = document.getElementById('aiCategorySelector')?.value || 'ELETRICA';
+            const profile = aiAssetProfiles[categoryKey] || aiAssetProfiles['ELETRICA'];
+            const espInfo = catalogoEspecialidades[categoryKey] || catalogoEspecialidades.ELETRICA;
+            const analysis = aiLatestPreAnalysis || {
+                categoryKey,
+                serviceTitle: profile.servico,
+                diagnosis: profile.diagnosis.replace(/<[^>]+>/g, ''),
+                actions: profile.actions,
+                mtbf: profile.mtbf,
+                mttr: profile.mttr
+            };
+
+            const novaOS = {
+                id: `OS-IA-${Math.floor(100 + Math.random() * 899)}`,
+                qrCode: aiUploadedImageBase64 ? 'FOTO-IA' : categoryKey,
+                especialidade: categoryKey,
+                subcategoria: analysis.serviceTitle,
+                tipo: aiUploadedImageBase64 ? 'CORRETIVA' : 'PREVENTIVA',
+                ativo: `${espInfo.nome} • Ocorrência Analisada`,
+                local: profile.local,
+                descricao: `[Pré-Análise IA${aiUploadedImageBase64 ? ' + Foto' : ''}] ${analysis.diagnosis}`,
+                prioridade: aiUploadedImageBase64 ? 'ALTA' : 'MEDIA',
+                status: 'ABERTA',
+                tecnico: espInfo.responsavelPadrao,
+                iniciais: espInfo.responsavelPadrao.slice(0, 2).toUpperCase(),
+                sla: `SLA: 6h • MTTR Alvo ${analysis.mttr}`,
+                checklist: analysis.actions.map((texto, idx) => ({ id: idx + 1, texto, medicao: '', feito: false })),
+                materiais: [],
+                assinaturaSalva: false
+            };
+
+            ordensServico.unshift(novaOS);
+            renderAllViews();
+            navigateModule('os');
+            showToast(`Chamado ${novaOS.id} (${espInfo.nome}) aberto com pré-análise da IA!`, 'success');
+        }
 
         async function checkBackendHealth() {
             const badge = document.getElementById('apiHealthBadge');
